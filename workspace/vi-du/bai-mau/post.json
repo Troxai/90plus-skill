@@ -1,0 +1,8 @@
+{
+  "title": "Tiêu đề chung (dự phòng)",
+  "description": "Mô tả chung (dự phòng)",
+  "hashtags": ["#BongDa", "#90Plus"],
+  "ai_label": false,
+  "youtube": {"title": "Tiêu đề YouTube ≤ 70 ký tự, từ khoá ở đầu", "description": "3–5 câu mô tả\n\nNguồn: ...\n\n#BongDa #90Plus #Shorts", "tags": ["bóng đá", "premier league"]},
+  "facebook": {"title": "Tiêu đề ngắn", "description": "Câu mở gây tò mò…\n\nTheo bạn thì sao? 👇\n\n#BongDa #90Plus"}
+}
