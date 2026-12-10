@@ -284,15 +284,15 @@ export const ARSVideo: React.FC = () => {
 			<Paper>
 				{/* SCENE 1 (line 0): Hook 19 bàn phá kỷ lục + BigNum 16 -> 19 + Gabriel */}
 				<Scene t={t} start={0} end={s(1)}>
-					<ClubBadge x={70} y={130} t={t} a={0.05} name="ARSENAL" />
-					<BigNum t={t} a={0.05} txt="16" to="19" roll={r(0, 0.32)} y={300} size={500} />
-					<Circle x={540} y={1280} r={340} c={RED} t={t} a={0.12} />
-					<Fig n="ars_gabriel" x={540} y={1820} h={1180} t={t} a={0.08} from="up" />
-					<Ground y={1820} t={t} a={0.1} />
-					<Stamp x={550} y={240} t={t} a={r(0, 0.45)} text="KỶ LỤC 25/26" />
-					<S x={70} y={790} t={t} a={r(0, 0.25)} size={58} w={940}>
+					<ClubBadge x={70} y={100} t={t} a={0.05} name="ARSENAL" />
+					<Stamp x={490} y={105} t={t} a={r(0, 0.45)} text="KỶ LỤC 25/26" rot={-5} />
+					<S x={70} y={240} t={t} a={r(0, 0.2)} size={62} w={940}>
 						<B>19 bàn</B> từ phạt góc · phá kỷ lục Ngoại hạng Anh
 					</S>
+					<BigNum t={t} a={0.05} txt="16" to="19" roll={r(0, 0.32)} y={445} size={460} />
+					<Circle x={540} y={1320} r={330} c={RED} t={t} a={0.12} />
+					<Fig n="ars_gabriel" x={540} y={1840} h={1100} t={t} a={0.08} from="up" />
+					<Ground y={1840} t={t} a={0.1} />
 				</Scene>
 
 				{/* SCENE 2 (lines 1-2): Nghịch lý Top 5 phạt góc (216 quả) + Hiệu suất 11,4 quả/bàn */}
