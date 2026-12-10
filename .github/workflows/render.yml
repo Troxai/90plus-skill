@@ -19,6 +19,10 @@ on:
         description: "Optional repo path to commit rendered MP4 back to branch (e.g. workspace/arsenal-phat-goc/ars_v1_540p.mp4)"
         required: false
         default: ""
+      upscale_1080:
+        description: "Upscale rendered video to 1080x1920 with ffmpeg Lanczos (true/false)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -56,6 +60,15 @@ jobs:
             --crf=22 \
             $FRAMES_ARG
           ls -lh "out/${{ github.event.inputs.composition }}.mp4"
+          if [ "${{ github.event.inputs.upscale_1080 }}" = "true" ]; then
+            ffmpeg -y -i "out/${{ github.event.inputs.composition }}.mp4" \
+              -vf "scale=1080:1920:flags=lanczos" \
+              -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -movflags +faststart \
+              -c:a aac -b:a 192k \
+              "out/${{ github.event.inputs.composition }}_1080.mp4"
+            mv "out/${{ github.event.inputs.composition }}_1080.mp4" "out/${{ github.event.inputs.composition }}.mp4"
+            ls -lh "out/${{ github.event.inputs.composition }}.mp4"
+          fi
           # Ensure under GitHub 100MB single-file limit
           SIZE_BYTES=$(stat -c%s "out/${{ github.event.inputs.composition }}.mp4")
           if [ "$SIZE_BYTES" -gt 85000000 ]; then
