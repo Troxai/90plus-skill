@@ -15,6 +15,13 @@ on:
         description: "Limit lines for quick test (leave empty for full script)"
         required: false
         default: ""
+      out_dir:
+        description: "Optional repo path to commit voice.wav & timeline.json back to branch (e.g. workspace/remotion/public/ars)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
 
 jobs:
   tts:
@@ -50,6 +57,19 @@ jobs:
             SRC_MD="out_voice/sample.md"
           fi
           python3 workspace/scripts/tts_build.py "$SRC_MD" out_voice "$PHON_IN"
+
+      - name: Commit voice files to branch (if out_dir specified)
+        if: ${{ github.event.inputs.out_dir != '' }}
+        env:
+          OUT_DIR: ${{ github.event.inputs.out_dir }}
+        run: |
+          mkdir -p "$OUT_DIR"
+          cp out_voice/voice.wav out_voice/timeline.json "$OUT_DIR/"
+          git config user.name "90plus-bot"
+          git config user.email "90plus-bot@users.noreply.github.com"
+          git add "$OUT_DIR/voice.wav" "$OUT_DIR/timeline.json"
+          git commit -m "Build VieNeu-TTS voice & timeline in $OUT_DIR" || true
+          git push origin HEAD
 
       - name: Upload generated voice.wav and timeline.json
         uses: actions/upload-artifact@v4

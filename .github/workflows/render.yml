@@ -12,9 +12,16 @@ on:
         required: true
         default: "0.5"
       frames:
-        description: "Khoáº£ng frame (Ä‘á»ƒ trá»‘ng = render cáº£ bÃ i, vd: 0-90 Ä‘á»ƒ test nhanh)"
+        description: "Khoang frame (de trong = render ca bai, vd: 0-90 de test nhanh)"
         required: false
         default: ""
+      out_path:
+        description: "Optional repo path to commit rendered MP4 back to branch (e.g. workspace/arsenal-phat-goc/ars_v1_540p.mp4)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
 
 jobs:
   render:
@@ -47,6 +54,20 @@ jobs:
             --gl=swangle \
             --scale="${{ github.event.inputs.scale }}" \
             $FRAMES_ARG
+
+      - name: Commit rendered MP4 to branch (if out_path specified)
+        if: ${{ github.event.inputs.out_path != '' }}
+        env:
+          OUT_PATH: ${{ github.event.inputs.out_path }}
+          COMP: ${{ github.event.inputs.composition }}
+        run: |
+          mkdir -p "$(dirname "$OUT_PATH")"
+          cp "workspace/remotion/out/${COMP}.mp4" "$OUT_PATH"
+          git config user.name "90plus-bot"
+          git config user.email "90plus-bot@users.noreply.github.com"
+          git add "$OUT_PATH"
+          git commit -m "Render ${COMP} to ${OUT_PATH}" || true
+          git push origin HEAD
 
       - name: Upload rendered MP4
         uses: actions/upload-artifact@v4

@@ -56,17 +56,17 @@ Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). 
 - VieNeu trên máy: `scripts/tts_build.py` (xem mục 0). Mỗi câu 1 file, cắt lặng (|s|<300), nối nghỉ 0,32s, ghi timeline T, ghép WAV.
 - Tăng tốc: `ffmpeg -af atempo=1.15`; trong Remotion `const SPD=1.15; T = T0/SPD`.
 - Phiên âm (eSpeak: gạch nối gộp âm → viết âm tiết cách nhau): Man Diu nai tịt / Man Diu, Ôn Tra phót, Bon mớt, Bờ ru nô Phéc nan đét, Li xan đrô Mác ti nết, Mai cồn Ca rích, Phơ gu xơn, Mô ri nhô, Xôn sa, Ten Hác, A mô rim, Moi, Van Ga, Gờ lây dơ, Gim Rát clíp, Ghe ri Ne vin, Gie xần Uyn cốc, Ti lơ manh, Ba lê ba, An đrây Xan tốt, Át lê ti cô Ma đrít, Chen xi, Át tơn Vi la, Cô mô, Lít, Chem pi ần Lích, Pri mia Lích, derby→đác bi, pressing→prét xinh, Ri an Man rít (Real Madrid). Từ điển đầy đủ: `90-plus/mau-giong/TU_DIEN_PHIEN_AM.md` — cập nhật khi có tên mới.
-- Tên mới chưa chắc: làm file nghe thử ngắn gửi anh trước.
+- Tên mới chưa chắc: **luôn check Wikipedia tiếng Việt (`vi.wikipedia.org`) trước** để dùng tên gọi và cách đọc tự nhiên, dễ hiểu nhất với khán giả Việt Nam (vd ưu tiên "Ngoại hạng Anh", gọi tên cầu thủ theo thói quen báo chí/Wiki Việt); nếu cần thì làm file nghe thử ngắn gửi anh trước.
 
-## 4. Hình ảnh (Flow, phong cách poster đỏ–đen)
+## 4. Hình ảnh (Flow / `generate_image`, phong cách poster đỏ–đen, phông xanh lá cây)
 - Tiền tố prompt cố định: `Vintage screen-print poster style, two-tone duotone (deep red and black on off-white), bold graphic shapes, coarse halftone grain (clearly a printed poster artwork).`
-- Nhân vật: `FULL-BODY figure, head to shoes fully visible with margin. Plain flat off-white background with no shapes behind the figure, no text, no logos, no crest, no sponsor. Vertical 9:16. Subject: …` (áo đỏ trơn, không logo). Luôn tạo toàn thân; khi dựng tự cắt nửa người.
-- Cảnh nền: chọn tỉ lệ 16:9 trong menu model (click nút "Nano Banana · ▯"), `No people / faces not identifiable, no text, no logos`. Đạo cụ (ghế dugout, băng đội trưởng, hợp đồng, xấp tiền, bảng chiến thuật) 9:16 nền trơn.
-- Tải: lưu `window.OLD` = src ảnh cũ trước khi gửi prompt; sau ~30s fetch các src mới (naturalWidth>300), tải cách 2,5s; thứ tự lưới = mới nhất trước. Ảnh 768px → phóng ×2 Lanczos rồi `rembg` model **u2net** (u2net_human_seg cắt hỏng tranh).
+- Nhân vật (Phương án B — chuẩn kênh 90+): **vẽ đúng ngoại hình cầu thủ/HLV thật** (gương mặt, màu da, kiểu tóc, râu, vóc dáng), mặc đúng màu áo đội và **có huy hiệu/logo CLB** trên ngực áo. Luôn dùng **nền xanh lá cây đồng nhất (`#00FF00` chroma-key green screen)** để tách nền cực sạch bằng `scripts/chroma_key.py` (tránh mất chi tiết tay áo/quần trắng): `FULL-BODY figure, head to shoes fully visible with margin. Solid bright chroma-key green background (#00FF00) with no shapes, no shadows, no text behind the figure. Vertical 9:16. Subject: …` Luôn tạo toàn thân; khi dựng tự cắt nửa người.
+- Cảnh nền: chọn tỉ lệ 16:9, `No people / faces not identifiable, no text`. Đạo cụ (ghế dugout, băng đội trưởng, hợp đồng, xấp tiền, bảng chiến thuật) 9:16 nền xanh lá cây trơn `#00FF00`.
+- Tải & tách nền: với ảnh phông xanh lá cây dùng `scripts/chroma_key.py` (despill xanh + crop gọn); nếu ảnh nền trơn khác thì phóng ×2 Lanczos rồi `rembg` model **u2net** (u2net_human_seg cắt hỏng tranh).
 - Logo ngôi sao Gemini ở góc dưới phải ảnh nền: Bg phóng `scale(1.16+)` với `transformOrigin: 30% 30%` để đẩy ra khỏi khung.
 
-## 5. Giới hạn an toàn (giữ nguyên)
-- Em KHÔNG tự tải ảnh/footage người thật từ web (kể cả Commons/Pinterest), không tạo ảnh AI giả-như-thật người thật, không xóa watermark/né Content ID, không vẽ/chèn huy hiệu CLB (dùng thẻ tên CLB riêng của 90+). Tranh poster AI người thật được dùng vì nhìn rõ là tranh; khung cuối ghi "hình minh hoạ · nguồn: …".
+## 5. Giới hạn an toàn
+- Em KHÔNG tự tải ảnh/footage người thật có bản quyền từ web, không tạo ảnh AI giả-như-thật người thật, không xóa watermark/né Content ID. Tranh poster in lụa đỏ–đen vẽ nhân vật thật kèm logo CLB được dùng vì nhìn rõ là tranh minh hoạ; khung cuối ghi "hình minh hoạ · nguồn: …".
 - Ảnh thật chỉ khi anh tự cung cấp (CC BY/BY-SA có ghi nguồn hoặc đã mua).
 
 ## 6. Dựng Remotion (16:9, 1920×1080, 30fps) — xem `template/MUL.tsx`
