@@ -8,11 +8,15 @@ description: "Dựng video bóng đá kênh 90+ (16:9 bản dài + 9:16 Shorts) 
 Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). Kênh: **90+ · Bên kia bảng tỷ số**. Video phân tích / kể chuyện bóng đá.
 
 ## 0. Môi trường (macOS & Antigravity Cloud / Linux) — đọc trước
-- **Nếu chạy trên Antigravity Cloud / Linux (không có macOS / không có Google Flow):**
-  - Workspace có thể dùng ngay thư mục `workspace/` trong repo (hoặc `~/90plus` sau khi chạy `bash install-linux.sh`).
-  - **Tạo ảnh:** Dùng trực tiếp subagent **`image-generator`** tích hợp sẵn của Antigravity thay cho `flow_generate.mjs` (giữ nguyên tiền tố prompt poster đỏ–đen ở mục 4, lưu trực tiếp vào `<chu-de>/anh/<id>.png`, không cần đăng nhập Google Flow).
-  - **Giọng đọc:** Chạy `python3 scripts/tts_build.py <chu-de>/voice.md <chu-de>/voice <chu-de>/phon.json` — dùng **VieNeu-TTS** (bản CPU ONNX `pip install vieneu` + `espeak-ng`, giọng "Hải Đăng") và tự động fallback sang `edge-tts` (`vi-VN-NamMinhNeural`) nếu máy chưa cài `vieneu`.
-  - **Render Remotion trên Linux headless:** Dùng `--gl=swangle` (thay cho `--gl=angle`), ví dụ: `npx remotion render <ID> out/<ep>.mp4 --gl=swangle --scale=0.5`.
+- **QUY TẮC BẮT BUỘC khi chạy trên Antigravity Cloud (Remote Conversations / Sandbox):**
+  - **KHÔNG** chạy `install-linux.sh`, `apt-get`, `pip install`, `npm install`, `rembg`, `ffmpeg`, `tts_build.py` hay `npx remotion render` trực tiếp trong VM sandbox (VM không có mạng ngoài để tải gói).
+  - **Luôn chạy theo luồng Cloud + GitHub Actions:**
+    1. Nghiên cứu báo bằng tool search tích hợp sẵn, gửi anh duyệt hướng kịch bản → viết `voice.md`, `phon.json`, code Remotion `workspace/remotion/src/<EP>.tsx` và đăng ký trong `src/Root.tsx`.
+    2. Tạo ảnh poster đỏ–đen trực tiếp bằng tool tạo ảnh tích hợp sẵn (`generate_image` / `image-generator`) thay cho `flow_generate.mjs`, lưu ảnh vào `workspace/remotion/public/<ep>/`.
+    3. Push lên GitHub rồi chạy các bước nặng trên **GitHub Actions** qua `gh workflow run`:
+       - **Tách nền / trộn SFX:** `gh workflow run media-tools.yml -f task=rembg -f input_dir=workspace/remotion/public/<ep>` (tự commit ảnh cutout về repo; hỗ trợ `rembg`, `chroma`, `sfx`).
+       - **Tạo giọng Hải Đăng (VieNeu-TTS API):** `gh workflow run tts-vieneu.yml -f voice_md=<path> -f phon_json=<path>` → tải `voice.wav` + `timeline.json` bằng `gh run download`.
+       - **Render video 540p / 1080p:** `gh workflow run render.yml -f composition=<ID> -f scale=0.5` (hoặc `1`) → tải `.mp4` bằng `gh run download` rồi upload thẳng lên thư mục Google Drive của Project cho anh xem.
 - **Nếu chạy trên macOS (gốc):**
 - Workspace: `~/90plus` (cài bằng `install.sh` của repo). Trong tài liệu này `90-plus/…` = `~/90plus/…`.
   - `template/` (MUL/MU2/MUT/MUV/MUI.tsx, sfx), `10_KHUNG_SUON_SCRIPT.md`, `mau-giong/TU_DIEN_PHIEN_AM.md`, `anh-that/` (thư viện ảnh, tự xây dần: `minh-hoa/`, `canh/`, `_cutout/`).
