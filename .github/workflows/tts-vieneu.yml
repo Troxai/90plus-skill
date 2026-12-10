@@ -28,23 +28,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install system deps (ffmpeg + espeak-ng)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - name: Install ffmpeg and Python deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy edge-tts
 
-      - name: Cache pip and VieNeu models
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/pip
-            ~/.cache/huggingface
-            ~/.cache/vieneu
-          key: vieneu-models-v1
-
-      - name: Install VieNeu-TTS (CPU ONNX) and deps
-        run: pip install -q vieneu numpy edge-tts
-
-      - name: Synthesize voice with VieNeu-TTS
+      - name: Synthesize voice with VieNeu-TTS API
         env:
+          VNTTS_API_KEY: ${{ secrets.VNTTS_API_KEY }}
+          VNTTS_BASE_URL: ${{ secrets.VNTTS_BASE_URL }}
+          VNTTS_MODEL: "vieneu-tts"
+          VNTTS_VOICE: "Hải Đăng"
           SRC_MD_IN: ${{ github.event.inputs.voice_md }}
           PHON_IN: ${{ github.event.inputs.phon_json }}
           MAX_LINES: ${{ github.event.inputs.max_lines }}
