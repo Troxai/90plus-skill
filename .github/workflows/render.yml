@@ -57,7 +57,6 @@ jobs:
           npx remotion render src/index.ts "${{ github.event.inputs.composition }}" "out/${{ github.event.inputs.composition }}.mp4" \
             --gl=swangle \
             --scale="${{ github.event.inputs.scale }}" \
-            --crf=22 \
             $FRAMES_ARG
           ls -lh "out/${{ github.event.inputs.composition }}.mp4"
           if [ "${{ github.event.inputs.upscale_1080 }}" = "true" ]; then
