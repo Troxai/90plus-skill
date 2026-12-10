@@ -1,0 +1,53 @@
+name: Publish 90+ Video to Facebook Page
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_path:
+        description: "Đường dẫn file video .mp4 trong repo"
+        required: true
+      post_json:
+        description: "Đường dẫn file post.json trong repo"
+        required: true
+      mode:
+        description: "Loại đăng: auto (≤90s Reels, >90s Video), reel, hoặc video"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - reel
+          - video
+      scheduled_unix:
+        description: "Hẹn giờ đăng dạng Unix timestamp (để trống = đăng công khai ngay)"
+        required: false
+        default: ""
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg and requests
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q requests
+
+      - name: Publish Video/Reel to Facebook Page (90 Plus)
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_API: "v21.0"
+          VIDEO_PATH: ${{ github.event.inputs.video_path }}
+          POST_JSON: ${{ github.event.inputs.post_json }}
+          MODE: ${{ github.event.inputs.mode }}
+          SCHED_TS: ${{ github.event.inputs.scheduled_unix }}
+        run: |
+          python3 workspace/scripts/publish_facebook.py "$VIDEO_PATH" "$POST_JSON" "$MODE" "$SCHED_TS"
