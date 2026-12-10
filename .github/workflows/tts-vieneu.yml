@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       voice_md:
-        description: "ÄÆ°á»ng dáº«n file voice.md (máº·c Ä‘á»‹nh: bÃ i máº«u)"
+        description: "Path to voice.md (default: sample)"
         required: true
         default: "workspace/vi-du/bai-mau/voice.md"
       phon_json:
-        description: "ÄÆ°á»ng dáº«n file phon.json"
+        description: "Path to phon.json"
         required: true
         default: "workspace/vi-du/bai-mau/phon.json"
       max_lines:
-        description: "Giá»›i háº¡n sá»‘ dÃ²ng Ä‘á»ƒ test nhanh (Ä‘á»ƒ trá»‘ng = Ä‘á»c cáº£ bÃ i)"
+        description: "Limit lines for quick test (leave empty for full script)"
         required: false
         default: ""
 
@@ -27,15 +27,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: "pip"
 
       - name: Install system deps (ffmpeg + espeak-ng)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
 
-      - name: Cache VieNeu / HuggingFace models
+      - name: Cache pip and VieNeu models
         uses: actions/cache@v4
         with:
           path: |
+            ~/.cache/pip
             ~/.cache/huggingface
             ~/.cache/vieneu
           key: vieneu-models-v1
@@ -44,16 +44,20 @@ jobs:
         run: pip install -q vieneu numpy edge-tts
 
       - name: Synthesize voice with VieNeu-TTS
+        env:
+          SRC_MD_IN: ${{ github.event.inputs.voice_md }}
+          PHON_IN: ${{ github.event.inputs.phon_json }}
+          MAX_LINES: ${{ github.event.inputs.max_lines }}
         run: |
           mkdir -p out_voice
-          SRC_MD="${{ github.event.inputs.voice_md }}"
-          if [ -n "${{ github.event.inputs.max_lines }}" ]; then
-            head -n "${{ github.event.inputs.max_lines }}" "$SRC_MD" > out_voice/sample.md
+          SRC_MD="$SRC_MD_IN"
+          if [ -n "$MAX_LINES" ]; then
+            head -n "$MAX_LINES" "$SRC_MD" > out_voice/sample.md
             SRC_MD="out_voice/sample.md"
           fi
-          python3 workspace/scripts/tts_build.py "$SRC_MD" out_voice "${{ github.event.inputs.phon_json }}"
+          python3 workspace/scripts/tts_build.py "$SRC_MD" out_voice "$PHON_IN"
 
-      - name: Upload generated voice.wav & timeline.json
+      - name: Upload generated voice.wav and timeline.json
         uses: actions/upload-artifact@v4
         with:
           name: 90plus-voice
