@@ -1,0 +1,9 @@
+{
+  "youtube": {
+    "platform": "youtube",
+    "id": "G0JjwoVcmoI",
+    "url": "https://youtube.com/watch?v=G0JjwoVcmoI"
+  },
+  "youtube_thumb": "{\"platform\": \"youtube\", \"id\": \"G0JjwoVcmoI\", \"ok\": true}",
+  "facebook_error": "Command '['python3', 'workspace/scripts/publish_facebook.py', 'workspace/arsenal-phat-goc/arsenal_phat_goc_final_1080p.mp4', 'workspace/arsenal-phat-goc/post.json', 'reel']' returned non-zero exit status 1.\nTraceback (most recent call last):\n  File \"/home/runner/work/90plus-skill/90plus-skill/workspace/scripts/publish_facebook.py\", line 16, in <module>\n    r = requests.post(G, data={'upload_phase': 'start', 'access_token': TOKEN}, timeout=60); r.raise_for_status(); vid = r.json()['video_id']\n                                                                                             ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py\", line 1167, in raise_for_status\n    raise HTTPError(http_error_msg, response=self)\nrequests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.facebook.com/v21.0/109774625447799/video_reels\n"
+}
