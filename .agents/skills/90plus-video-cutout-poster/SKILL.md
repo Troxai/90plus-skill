@@ -27,7 +27,10 @@ Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). 
 - Ảnh Flow: `node scripts/flow_generate.mjs prompts.json <thu_muc>` (prompts.json = `[{"id","prompt"}]`; với poster đỏ–đen viết tiền tố poster ngay trong prompt). Tỉ lệ: `FLOW_RATIO=16:9` cho cảnh nền, mặc định 9:16 cho nhân vật/đạo cụ (trong `config/env`). Mỗi prompt ra `<id>_0.jpg`, `<id>_1.jpg`. Exit 3 = cần đăng nhập Google (mở Chrome profile Flow, đăng nhập lại); exit 4 = giao diện Flow đổi; exit 2 = chạy lại cùng lệnh. KHÔNG chạy 2 lệnh flow cùng lúc.
 - Tách nền: `rembg i -m u2net in.png out.png` (sau khi phóng ×2 Lanczos); nền trơn thì có `scripts/chroma_key.py`.
 - Logo ✦ của Flow ở góc dưới phải: crop `crop=iw*0.94:ih*0.94:0:0` hoặc scale như mục 4.
-- Đăng bài (sau khi người dùng duyệt): `python3 scripts/publish_youtube.py <video> <post.json>` và `python3 scripts/publish_facebook.py <video> <post.json> [reel|video]` (tự đọc `~/90plus/secrets`, không in token). Kiểm key: `python3 scripts/check_auth.py`. TikTok: đăng tay.
+- Đăng bài (sau khi người dùng duyệt):
+  - **Thumbnail bắt buộc 2 tỉ lệ cho mọi tập** (khuôn `Thumbs.tsx`, nền xanh navy chấm halftone `#182756` + chân đen `#111111` + dải trắng nghiêng + cutout có viền sáng): **3:4 (`1080×1440`) cho TikTok** và **9:16 (`1080×1920`) cho YouTube & Facebook**.
+  - **YouTube & Facebook:** Tự động đăng qua GitHub Actions `.github/workflows/publish.yml` (dùng GitHub Secrets `YOUTUBE_CLIENT_JSON`, `YOUTUBE_TOKEN_JSON`, `FB_PAGE_ID`, `FB_PAGE_TOKEN` → gọi `publish_youtube.py`, `publish_facebook.py`, `set_thumbnail.py`).
+  - **TikTok (đăng tay):** Khi giao/báo kết quả đăng bài, **luôn gửi kèm thumbnail 3:4 + caption + bộ hashtag TikTok sẵn sàng copy** (và lưu vào `90plus Cloud / 06_Thumbnail-Va-Dang-Bai`).
 - `post.json`: `{"title","description","hashtags":[…],"ai_label":false,"youtube":{"title","description","tags":[…]},"facebook":{"title","description"}}`. Video dọc ≤ 3:00 thì thêm `#Shorts` vào mô tả YouTube.
 
 ## 1. Nghiên cứu (luôn làm TRƯỚC mọi thứ)
@@ -60,17 +63,21 @@ Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). 
 - VieNeu trên máy: `scripts/tts_build.py` (xem mục 0). Mỗi câu 1 file, cắt lặng (|s|<300), nối nghỉ 0,32s, ghi timeline T, ghép WAV.
 - Tăng tốc: `ffmpeg -af atempo=1.15`; trong Remotion `const SPD=1.15; T = T0/SPD`.
 - Phiên âm (eSpeak: gạch nối gộp âm → viết âm tiết cách nhau): Man Diu nai tịt / Man Diu, Ôn Tra phót, Bon mớt, Bờ ru nô Phéc nan đét, Li xan đrô Mác ti nết, Mai cồn Ca rích, Phơ gu xơn, Mô ri nhô, Xôn sa, Ten Hác, A mô rim, Moi, Van Ga, Gờ lây dơ, Gim Rát clíp, Ghe ri Ne vin, Gie xần Uyn cốc, Ti lơ manh, Ba lê ba, An đrây Xan tốt, Át lê ti cô Ma đrít, Chen xi, Át tơn Vi la, Cô mô, Lít, Chem pi ần Lích, Pri mia Lích, derby→đác bi, pressing→prét xinh, Ri an Man rít (Real Madrid). Từ điển đầy đủ: `90-plus/mau-giong/TU_DIEN_PHIEN_AM.md` — cập nhật khi có tên mới.
-- Tên mới chưa chắc: làm file nghe thử ngắn gửi anh trước.
+- Tên mới chưa chắc: **luôn check Wikipedia tiếng Việt (`vi.wikipedia.org`) trước** để dùng tên gọi và cách đọc tự nhiên, dễ hiểu nhất với khán giả Việt Nam (vd ưu tiên "Ngoại hạng Anh", gọi tên cầu thủ theo thói quen báo chí/Wiki Việt); nếu cần thì làm file nghe thử ngắn gửi anh trước.
 
-## 4. Hình ảnh (Flow, phong cách poster đỏ–đen)
+## 4. Hình ảnh (Flow / `generate_image`, phong cách poster đỏ–đen, phông xanh lá cây)
 - Tiền tố prompt cố định: `Vintage screen-print poster style, two-tone duotone (deep red and black on off-white), bold graphic shapes, coarse halftone grain (clearly a printed poster artwork).`
-- Nhân vật: `FULL-BODY figure, head to shoes fully visible with margin. Plain flat off-white background with no shapes behind the figure, no text, no logos, no crest, no sponsor. Vertical 9:16. Subject: …` (áo đỏ trơn, không logo). Luôn tạo toàn thân; khi dựng tự cắt nửa người.
-- Cảnh nền: chọn tỉ lệ 16:9 trong menu model (click nút "Nano Banana · ▯"), `No people / faces not identifiable, no text, no logos`. Đạo cụ (ghế dugout, băng đội trưởng, hợp đồng, xấp tiền, bảng chiến thuật) 9:16 nền trơn.
-- Tải: lưu `window.OLD` = src ảnh cũ trước khi gửi prompt; sau ~30s fetch các src mới (naturalWidth>300), tải cách 2,5s; thứ tự lưới = mới nhất trước. Ảnh 768px → phóng ×2 Lanczos rồi `rembg` model **u2net** (u2net_human_seg cắt hỏng tranh).
+- Nhân vật (Phương án B — chuẩn kênh 90+): **vẽ đúng ngoại hình cầu thủ/HLV thật** (gương mặt, màu da, kiểu tóc, râu, vóc dáng), mặc đúng màu áo đội và **có huy hiệu/logo CLB** trên ngực áo. Luôn dùng **nền xanh lá cây đồng nhất (`#00FF00` chroma-key green screen)** để tách nền cực sạch bằng `scripts/chroma_key.py` (tránh mất chi tiết tay áo/quần trắng): `FULL-BODY figure, head to shoes fully visible with margin. Solid bright chroma-key green background (#00FF00) with no shapes, no shadows, no text behind the figure. Vertical 9:16. Subject: …` Luôn tạo toàn thân; khi dựng tự cắt nửa người.
+- Cảnh nền: chọn tỉ lệ 16:9, `No people / faces not identifiable, no text`. Đạo cụ (ghế dugout, băng đội trưởng, hợp đồng, xấp tiền, bảng chiến thuật) 9:16 nền xanh lá cây trơn `#00FF00`.
+- Tải & tách nền: với ảnh phông xanh lá cây dùng `scripts/chroma_key.py` (despill xanh + crop gọn); nếu ảnh nền trơn khác thì phóng ×2 Lanczos rồi `rembg` model **u2net** (u2net_human_seg cắt hỏng tranh).
+- **Chống nghẽn tạo ảnh (3 tầng ưu tiên):**
+  1. **Tầng 1 — Tái sử dụng thư viện (`90plus Cloud / 04_Thu-Vien-Anh`):** Luôn kiểm tra trước xem cầu thủ/HLV đã có cutout lưu trên Drive chưa; mỗi ảnh mới tạo xong phải upload lưu vào `04_Thu-Vien-Anh` để dùng lại cho các tập sau.
+  2. **Tầng 2 — Gọi `generate_image` tuần tự:** Chỉ tạo **1 ảnh/lần** (không gọi 3–4 ảnh song song) để tránh quá tải stub.
+  3. **Tầng 3 — Fallback qua GitHub Actions (`.github/workflows/img-gen.yml` + `scripts/img_build.py`):** Khi `generate_image` báo `No capacity available`, chạy `gh workflow run img-gen.yml` dùng GitHub Secrets (`GEMINI_API_KEY` / `OPENAI_API_KEY` / `FAL_KEY`) → tự sinh ảnh phông xanh + tự tách nền `chroma_key.py` + commit thẳng về nhánh.
 - Logo ngôi sao Gemini ở góc dưới phải ảnh nền: Bg phóng `scale(1.16+)` với `transformOrigin: 30% 30%` để đẩy ra khỏi khung.
 
-## 5. Giới hạn an toàn (giữ nguyên)
-- Em KHÔNG tự tải ảnh/footage người thật từ web (kể cả Commons/Pinterest), không tạo ảnh AI giả-như-thật người thật, không xóa watermark/né Content ID, không vẽ/chèn huy hiệu CLB (dùng thẻ tên CLB riêng của 90+). Tranh poster AI người thật được dùng vì nhìn rõ là tranh; khung cuối ghi "hình minh hoạ · nguồn: …".
+## 5. Giới hạn an toàn
+- Em KHÔNG tự tải ảnh/footage người thật có bản quyền từ web, không tạo ảnh AI giả-như-thật người thật, không xóa watermark/né Content ID. Tranh poster in lụa đỏ–đen vẽ nhân vật thật kèm logo CLB được dùng vì nhìn rõ là tranh minh hoạ; khung cuối ghi "hình minh hoạ · nguồn: …".
 - Ảnh thật chỉ khi anh tự cung cấp (CC BY/BY-SA có ghi nguồn hoặc đã mua).
 
 ## 6. Dựng Remotion (16:9, 1920×1080, 30fps) — xem `template/MUL.tsx`
