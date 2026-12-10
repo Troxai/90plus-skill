@@ -11,7 +11,7 @@ Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). 
 - **Nếu chạy trên Antigravity Cloud / Linux (không có macOS / không có Google Flow):**
   - Workspace có thể dùng ngay thư mục `workspace/` trong repo (hoặc `~/90plus` sau khi chạy `bash install-linux.sh`).
   - **Tạo ảnh:** Dùng trực tiếp subagent **`image-generator`** tích hợp sẵn của Antigravity thay cho `flow_generate.mjs` (giữ nguyên tiền tố prompt poster đỏ–đen ở mục 4, lưu trực tiếp vào `<chu-de>/anh/<id>.png`, không cần đăng nhập Google Flow).
-  - **Giọng đọc:** Chạy `python3 scripts/tts_build.py <chu-de>/voice.md <chu-de>/voice <chu-de>/phon.json` — script sẽ tự động fallback sang `edge-tts` (`vi-VN-NamMinhNeural`, miễn phí, không cần tải model nặng) nếu máy chưa cài `VieNeu-TTS`.
+  - **Giọng đọc:** Chạy `python3 scripts/tts_build.py <chu-de>/voice.md <chu-de>/voice <chu-de>/phon.json` — dùng **VieNeu-TTS** (bản CPU ONNX `pip install vieneu` + `espeak-ng`, giọng "Hải Đăng") và tự động fallback sang `edge-tts` (`vi-VN-NamMinhNeural`) nếu máy chưa cài `vieneu`.
   - **Render Remotion trên Linux headless:** Dùng `--gl=swangle` (thay cho `--gl=angle`), ví dụ: `npx remotion render <ID> out/<ep>.mp4 --gl=swangle --scale=0.5`.
 - **Nếu chạy trên macOS (gốc):**
 - Workspace: `~/90plus` (cài bằng `install.sh` của repo). Trong tài liệu này `90-plus/…` = `~/90plus/…`.

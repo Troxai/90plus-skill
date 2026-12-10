@@ -1,0 +1,63 @@
+name: 90+ VieNeu-TTS Voice Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice_md:
+        description: "ÄÆ°á»ng dáº«n file voice.md (máº·c Ä‘á»‹nh: bÃ i máº«u)"
+        required: true
+        default: "workspace/vi-du/bai-mau/voice.md"
+      phon_json:
+        description: "ÄÆ°á»ng dáº«n file phon.json"
+        required: true
+        default: "workspace/vi-du/bai-mau/phon.json"
+      max_lines:
+        description: "Giá»›i háº¡n sá»‘ dÃ²ng Ä‘á»ƒ test nhanh (Ä‘á»ƒ trá»‘ng = Ä‘á»c cáº£ bÃ i)"
+        required: false
+        default: ""
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system deps (ffmpeg + espeak-ng)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+
+      - name: Cache VieNeu / HuggingFace models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/vieneu
+          key: vieneu-models-v1
+
+      - name: Install VieNeu-TTS (CPU ONNX) and deps
+        run: pip install -q vieneu numpy edge-tts
+
+      - name: Synthesize voice with VieNeu-TTS
+        run: |
+          mkdir -p out_voice
+          SRC_MD="${{ github.event.inputs.voice_md }}"
+          if [ -n "${{ github.event.inputs.max_lines }}" ]; then
+            head -n "${{ github.event.inputs.max_lines }}" "$SRC_MD" > out_voice/sample.md
+            SRC_MD="out_voice/sample.md"
+          fi
+          python3 workspace/scripts/tts_build.py "$SRC_MD" out_voice "${{ github.event.inputs.phon_json }}"
+
+      - name: Upload generated voice.wav & timeline.json
+        uses: actions/upload-artifact@v4
+        with:
+          name: 90plus-voice
+          path: |
+            out_voice/voice.wav
+            out_voice/timeline.json
+          retention-days: 7
