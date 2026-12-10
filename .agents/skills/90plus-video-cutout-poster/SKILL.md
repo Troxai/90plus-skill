@@ -63,6 +63,10 @@ Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). 
 - Nhân vật (Phương án B — chuẩn kênh 90+): **vẽ đúng ngoại hình cầu thủ/HLV thật** (gương mặt, màu da, kiểu tóc, râu, vóc dáng), mặc đúng màu áo đội và **có huy hiệu/logo CLB** trên ngực áo. Luôn dùng **nền xanh lá cây đồng nhất (`#00FF00` chroma-key green screen)** để tách nền cực sạch bằng `scripts/chroma_key.py` (tránh mất chi tiết tay áo/quần trắng): `FULL-BODY figure, head to shoes fully visible with margin. Solid bright chroma-key green background (#00FF00) with no shapes, no shadows, no text behind the figure. Vertical 9:16. Subject: …` Luôn tạo toàn thân; khi dựng tự cắt nửa người.
 - Cảnh nền: chọn tỉ lệ 16:9, `No people / faces not identifiable, no text`. Đạo cụ (ghế dugout, băng đội trưởng, hợp đồng, xấp tiền, bảng chiến thuật) 9:16 nền xanh lá cây trơn `#00FF00`.
 - Tải & tách nền: với ảnh phông xanh lá cây dùng `scripts/chroma_key.py` (despill xanh + crop gọn); nếu ảnh nền trơn khác thì phóng ×2 Lanczos rồi `rembg` model **u2net** (u2net_human_seg cắt hỏng tranh).
+- **Chống nghẽn tạo ảnh (3 tầng ưu tiên):**
+  1. **Tầng 1 — Tái sử dụng thư viện (`90plus Cloud / 04_Thu-Vien-Anh`):** Luôn kiểm tra trước xem cầu thủ/HLV đã có cutout lưu trên Drive chưa; mỗi ảnh mới tạo xong phải upload lưu vào `04_Thu-Vien-Anh` để dùng lại cho các tập sau.
+  2. **Tầng 2 — Gọi `generate_image` tuần tự:** Chỉ tạo **1 ảnh/lần** (không gọi 3–4 ảnh song song) để tránh quá tải stub.
+  3. **Tầng 3 — Fallback qua GitHub Actions (`.github/workflows/img-gen.yml` + `scripts/img_build.py`):** Khi `generate_image` báo `No capacity available`, chạy `gh workflow run img-gen.yml` dùng GitHub Secrets (`GEMINI_API_KEY` / `OPENAI_API_KEY` / `FAL_KEY`) → tự sinh ảnh phông xanh + tự tách nền `chroma_key.py` + commit thẳng về nhánh.
 - Logo ngôi sao Gemini ở góc dưới phải ảnh nền: Bg phóng `scale(1.16+)` với `transformOrigin: 30% 30%` để đẩy ra khỏi khung.
 
 ## 5. Giới hạn an toàn

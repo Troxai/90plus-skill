@@ -1,0 +1,59 @@
+name: 90+ Image Gen & Chroma-Key Cutout
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompts_json:
+        description: "Path to prompts.json (e.g. workspace/arsenal-phat-goc/prompts.json)"
+        required: true
+      out_dir:
+        description: "Repo output directory for transparent PNGs (e.g. workspace/remotion/public/ars)"
+        required: true
+      sizes_json:
+        description: "Optional path to write image dimensions JSON (e.g. workspace/remotion/src/ars_sizes.json)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps (Pillow, numpy)
+        run: pip install -q pillow numpy
+
+      - name: Generate green-screen posters and chroma-key cutouts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          PROMPTS_JSON: ${{ github.event.inputs.prompts_json }}
+          OUT_DIR: ${{ github.event.inputs.out_dir }}
+          SIZES_JSON: ${{ github.event.inputs.sizes_json }}
+        run: |
+          python3 workspace/scripts/img_build.py "$PROMPTS_JSON" "$OUT_DIR" "$SIZES_JSON"
+          rm -rf "$OUT_DIR/_raw"
+
+      - name: Commit cutouts to branch
+        env:
+          OUT_DIR: ${{ github.event.inputs.out_dir }}
+          SIZES_JSON: ${{ github.event.inputs.sizes_json }}
+        run: |
+          git config user.name "90plus-bot"
+          git config user.email "90plus-bot@users.noreply.github.com"
+          git add "$OUT_DIR"
+          if [ -n "$SIZES_JSON" ] && [ -f "$SIZES_JSON" ]; then
+            git add "$SIZES_JSON"
+          fi
+          git commit -m "Generate green-screen poster cutouts in $OUT_DIR" || true
+          git push origin HEAD
