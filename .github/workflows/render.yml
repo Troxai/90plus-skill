@@ -50,18 +50,22 @@ jobs:
           if [ -n "${{ github.event.inputs.frames }}" ]; then
             FRAMES_ARG="--frames=${{ github.event.inputs.frames }}"
           fi
-          npx remotion render src/index.ts "${{ github.event.inputs.composition }}" "out/${{ github.event.inputs.composition }}_raw.mp4" \
+          npx remotion render src/index.ts "${{ github.event.inputs.composition }}" "out/${{ github.event.inputs.composition }}.mp4" \
             --gl=swangle \
             --scale="${{ github.event.inputs.scale }}" \
-            --image-format=jpeg \
-            --jpeg-quality=90 \
-            --concurrency=4 \
+            --crf=22 \
             $FRAMES_ARG
-          ffmpeg -y -i "out/${{ github.event.inputs.composition }}_raw.mp4" \
-            -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -movflags +faststart \
-            -c:a aac -b:a 192k \
-            "out/${{ github.event.inputs.composition }}.mp4"
           ls -lh "out/${{ github.event.inputs.composition }}.mp4"
+          # Ensure under GitHub 100MB single-file limit
+          SIZE_BYTES=$(stat -c%s "out/${{ github.event.inputs.composition }}.mp4")
+          if [ "$SIZE_BYTES" -gt 85000000 ]; then
+            ffmpeg -y -i "out/${{ github.event.inputs.composition }}.mp4" \
+              -c:v libx264 -preset medium -crf 24 -pix_fmt yuv420p -movflags +faststart \
+              -c:a aac -b:a 192k \
+              "out/${{ github.event.inputs.composition }}_opt.mp4"
+            mv "out/${{ github.event.inputs.composition }}_opt.mp4" "out/${{ github.event.inputs.composition }}.mp4"
+            ls -lh "out/${{ github.event.inputs.composition }}.mp4"
+          fi
 
       - name: Commit rendered MP4 to branch (if out_path specified)
         if: ${{ github.event.inputs.out_path != '' }}
