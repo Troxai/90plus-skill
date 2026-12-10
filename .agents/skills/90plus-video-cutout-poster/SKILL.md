@@ -23,7 +23,10 @@ Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). 
 - Ảnh Flow: `node scripts/flow_generate.mjs prompts.json <thu_muc>` (prompts.json = `[{"id","prompt"}]`; với poster đỏ–đen viết tiền tố poster ngay trong prompt). Tỉ lệ: `FLOW_RATIO=16:9` cho cảnh nền, mặc định 9:16 cho nhân vật/đạo cụ (trong `config/env`). Mỗi prompt ra `<id>_0.jpg`, `<id>_1.jpg`. Exit 3 = cần đăng nhập Google (mở Chrome profile Flow, đăng nhập lại); exit 4 = giao diện Flow đổi; exit 2 = chạy lại cùng lệnh. KHÔNG chạy 2 lệnh flow cùng lúc.
 - Tách nền: `rembg i -m u2net in.png out.png` (sau khi phóng ×2 Lanczos); nền trơn thì có `scripts/chroma_key.py`.
 - Logo ✦ của Flow ở góc dưới phải: crop `crop=iw*0.94:ih*0.94:0:0` hoặc scale như mục 4.
-- Đăng bài (sau khi người dùng duyệt): `python3 scripts/publish_youtube.py <video> <post.json>` và `python3 scripts/publish_facebook.py <video> <post.json> [reel|video]` (tự đọc `~/90plus/secrets`, không in token). Kiểm key: `python3 scripts/check_auth.py`. TikTok: đăng tay.
+- Đăng bài (sau khi người dùng duyệt):
+  - **Thumbnail bắt buộc 2 tỉ lệ cho mọi tập** (khuôn `Thumbs.tsx`, nền xanh navy chấm halftone `#182756` + chân đen `#111111` + dải trắng nghiêng + cutout có viền sáng): **3:4 (`1080×1440`) cho TikTok** và **9:16 (`1080×1920`) cho YouTube & Facebook**.
+  - **YouTube & Facebook:** Tự động đăng qua GitHub Actions `.github/workflows/publish.yml` (dùng GitHub Secrets `YOUTUBE_CLIENT_JSON`, `YOUTUBE_TOKEN_JSON`, `FB_PAGE_ID`, `FB_PAGE_TOKEN` → gọi `publish_youtube.py`, `publish_facebook.py`, `set_thumbnail.py`).
+  - **TikTok (đăng tay):** Khi giao/báo kết quả đăng bài, **luôn gửi kèm thumbnail 3:4 + caption + bộ hashtag TikTok sẵn sàng copy** (và lưu vào `90plus Cloud / 06_Thumbnail-Va-Dang-Bai`).
 - `post.json`: `{"title","description","hashtags":[…],"ai_label":false,"youtube":{"title","description","tags":[…]},"facebook":{"title","description"}}`. Video dọc ≤ 3:00 thì thêm `#Shorts` vào mô tả YouTube.
 
 ## 1. Nghiên cứu (luôn làm TRƯỚC mọi thứ)

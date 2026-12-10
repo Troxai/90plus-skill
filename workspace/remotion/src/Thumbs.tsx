@@ -1,24 +1,161 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useVideoConfig} from 'remotion';
+import '@fontsource/playfair-display/vietnamese-400.css';
+import '@fontsource/playfair-display/latin-400.css';
 import '@fontsource/playfair-display/vietnamese-700-italic.css';
 import '@fontsource/playfair-display/latin-700-italic.css';
-import '@fontsource/playfair-display/vietnamese-900.css';
-import '@fontsource/playfair-display/latin-900.css';
 import '@fontsource/jetbrains-mono/vietnamese-700.css';
 import '@fontsource/jetbrains-mono/latin-700.css';
-const RED = '#C62828', INK = '#141414';
-export type ThumbProps = {bg?: string; figs: {src: string; x: number; h: number; y?: number}[]; kicker: string; l1: string; l2: string; score?: string; logos?: string[]};
-export const Thumb: React.FC<ThumbProps> = ({bg, figs, kicker, l1, l2, score, logos = []}) => <AbsoluteFill style={{background: '#e9e9e7'}}>
-	<Img src={staticFile('mz/paper.jpg')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', opacity: 0.55, mixBlendMode: 'multiply'}} />
-	{bg && <Img src={staticFile(bg)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.12)', transformOrigin: '30% 30%'}} />}
-	<div style={{position: 'absolute', left: 540 - 430, top: 820, width: 860, height: 860, borderRadius: '50%', background: RED, opacity: bg ? 0 : 0.9, filter: 'blur(2px)'}} />
-	{figs.map((f, k) => <Img key={k} src={staticFile(f.src)} style={{position: 'absolute', left: f.x, bottom: f.y ?? 0, height: f.h, filter: 'drop-shadow(-20px 4px 0 rgba(0,0,0,.3))'}} />)}
-	{logos.map((l, k) => <Img key={l} src={staticFile(l)} style={{position: 'absolute', left: k ? 800 : 40, top: 660, width: 240, filter: 'drop-shadow(6px 8px 0 rgba(0,0,0,.25))'}} />)}
-	<div style={{position: 'absolute', left: 50, top: 110, width: 980, padding: '30px 36px', background: '#faf8f2', boxShadow: '14px 16px 0 rgba(0,0,0,.25)', borderTop: `12px solid ${RED}`}}>
-		<div style={{fontFamily: 'JetBrains Mono', fontWeight: 700, fontSize: 34, letterSpacing: 4, color: RED}}>{kicker}</div>
-		<div style={{fontFamily: 'Playfair Display', fontWeight: 900, fontSize: 112, lineHeight: 1.02, color: INK, marginTop: 10}}>{l1}</div>
-		<div style={{fontFamily: 'Playfair Display', fontWeight: 700, fontStyle: 'italic', fontSize: 104, lineHeight: 1.05, color: RED}}>{l2}</div>
-		{score && <div style={{fontFamily: 'JetBrains Mono', fontWeight: 700, fontSize: 80, color: INK, marginTop: 12}}>{score}</div>}
-	</div>
-	<Img src={staticFile('mu/logo.png')} style={{position: 'absolute', right: 40, bottom: 40, width: 120, borderRadius: '50%'}} />
-</AbsoluteFill>;
+
+const NAVY = '#182756', RED = '#C62828', CORAL = '#E85C5C', FOOTER = '#111111';
+
+export type ThumbProps = {
+	kicker: string;
+	w1: string;
+	w2: string;
+	r1: string;
+	r2?: string;
+	strip: string;
+	fig: string;
+	foot1: string;
+	foot2: string;
+};
+
+export const Thumb: React.FC<ThumbProps> = ({kicker, w1, w2, r1, r2, strip, fig, foot1, foot2}) => {
+	const {height} = useVideoConfig();
+	const isTall = height >= 1700; // 9:16 (1080x1920) vs 3:4 (1080x1440)
+	const footerH = isTall ? 380 : 290;
+	const headSize = isTall ? 150 : 128;
+	const figH = isTall ? 780 : 620;
+	const stripBottom = footerH + (isTall ? 92 : 74);
+
+	return (
+		<AbsoluteFill style={{background: NAVY, overflow: 'hidden'}}>
+			{/* Halftone dot grid */}
+			<AbsoluteFill
+				style={{
+					backgroundImage: 'radial-gradient(rgba(255,255,255,0.16) 2.2px, transparent 2.4px)',
+					backgroundSize: '26px 26px',
+				}}
+			/>
+
+			{/* Top red kicker pill */}
+			<div
+				style={{
+					position: 'absolute',
+					left: 76,
+					top: isTall ? 115 : 85,
+					background: RED,
+					padding: '16px 34px',
+					fontFamily: 'JetBrains Mono',
+					fontWeight: 700,
+					fontSize: isTall ? 38 : 34,
+					letterSpacing: 6,
+					color: '#FFFFFF',
+					textTransform: 'uppercase',
+				}}
+			>
+				{kicker}
+			</div>
+
+			{/* Giant Playfair Bold Italic headline */}
+			<div
+				style={{
+					position: 'absolute',
+					left: 76,
+					top: isTall ? 255 : 205,
+					width: 930,
+					fontFamily: 'Playfair Display',
+					fontWeight: 700,
+					fontStyle: 'italic',
+					fontSize: headSize,
+					lineHeight: 1.08,
+					zIndex: 2,
+				}}
+			>
+				<div style={{color: '#FFFFFF'}}>{w1}</div>
+				<div style={{color: '#FFFFFF'}}>{w2}</div>
+				<div style={{color: CORAL}}>{r1}</div>
+				{r2 && <div style={{color: CORAL}}>{r2}</div>}
+			</div>
+
+			{/* Tilted white label strip */}
+			<div
+				style={{
+					position: 'absolute',
+					left: 72,
+					bottom: stripBottom,
+					background: '#FFFFFF',
+					padding: '18px 34px',
+					transform: 'rotate(-2.4deg)',
+					display: 'flex',
+					alignItems: 'center',
+					gap: 20,
+					boxShadow: '0 10px 26px rgba(0,0,0,0.35)',
+					zIndex: 3,
+				}}
+			>
+				<div style={{width: 34, height: 34, border: `4px solid ${RED}`, padding: 4, boxSizing: 'border-box', flexShrink: 0}}>
+					<div style={{width: '100%', height: '100%', background: RED}} />
+				</div>
+				<span
+					style={{
+						fontFamily: 'JetBrains Mono',
+						fontWeight: 700,
+						fontSize: isTall ? 40 : 36,
+						letterSpacing: 5,
+						color: RED,
+						textTransform: 'uppercase',
+						whiteSpace: 'nowrap',
+					}}
+				>
+					{strip}
+				</span>
+			</div>
+
+			{/* Character cutout on right with subtle white glow */}
+			<Img
+				src={staticFile(fig)}
+				style={{
+					position: 'absolute',
+					right: isTall ? 38 : 48,
+					bottom: footerH - 12,
+					height: figH,
+					filter: 'drop-shadow(0 0 18px rgba(255,255,255,0.42))',
+					zIndex: 4,
+				}}
+			/>
+
+			{/* Solid black footer band */}
+			<div
+				style={{
+					position: 'absolute',
+					left: 0,
+					right: 0,
+					bottom: 0,
+					height: footerH,
+					background: FOOTER,
+					display: 'flex',
+					alignItems: 'center',
+					justifyContent: 'space-between',
+					padding: '0 76px',
+					boxSizing: 'border-box',
+					zIndex: 5,
+				}}
+			>
+				<div style={{fontFamily: 'Playfair Display', fontSize: isTall ? 56 : 48, lineHeight: 1.2}}>
+					<div style={{color: '#FFFFFF', fontWeight: 400}}>{foot1}</div>
+					<div style={{color: CORAL, fontWeight: 700, fontStyle: 'italic'}}>{foot2}</div>
+				</div>
+				<Img
+					src={staticFile('mu/logo.png')}
+					style={{
+						width: isTall ? 156 : 138,
+						height: isTall ? 156 : 138,
+						borderRadius: '50%',
+					}}
+				/>
+			</div>
+		</AbsoluteFill>
+	);
+};
