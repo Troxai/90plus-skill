@@ -1,0 +1,56 @@
+name: Render 90+ Video (Remotion)
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Remotion Composition ID (vd: MUL, MU2, CRV, MUT, MUV, MUI)"
+        required: true
+        default: "MUL"
+      scale:
+        description: "Scale render (0.5 = 540p nhÃ¡p nhanh, 1 = 1080p final)"
+        required: true
+        default: "0.5"
+      frames:
+        description: "Khoáº£ng frame (Ä‘á»ƒ trá»‘ng = render cáº£ bÃ i, vd: 0-90 Ä‘á»ƒ test nhanh)"
+        required: false
+        default: ""
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install system deps (ffmpeg)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Remotion dependencies
+        working-directory: workspace/remotion
+        run: npm install
+
+      - name: Render video
+        working-directory: workspace/remotion
+        run: |
+          mkdir -p out
+          FRAMES_ARG=""
+          if [ -n "${{ github.event.inputs.frames }}" ]; then
+            FRAMES_ARG="--frames=${{ github.event.inputs.frames }}"
+          fi
+          npx remotion render src/index.ts "${{ github.event.inputs.composition }}" "out/${{ github.event.inputs.composition }}.mp4" \
+            --gl=swangle \
+            --scale="${{ github.event.inputs.scale }}" \
+            $FRAMES_ARG
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: 90plus-${{ github.event.inputs.composition }}
+          path: workspace/remotion/out/${{ github.event.inputs.composition }}.mp4
+          retention-days: 7

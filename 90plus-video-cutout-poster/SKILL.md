@@ -7,7 +7,13 @@ description: "Dựng video bóng đá kênh 90+ (16:9 bản dài + 9:16 Shorts) 
 
 Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). Kênh: **90+ · Bên kia bảng tỷ số**. Video phân tích / kể chuyện bóng đá.
 
-## 0. Môi trường (macOS) — đọc trước
+## 0. Môi trường (macOS & Antigravity Cloud / Linux) — đọc trước
+- **Nếu chạy trên Antigravity Cloud / Linux (không có macOS / không có Google Flow):**
+  - Workspace có thể dùng ngay thư mục `workspace/` trong repo (hoặc `~/90plus` sau khi chạy `bash install-linux.sh`).
+  - **Tạo ảnh:** Dùng trực tiếp subagent **`image-generator`** tích hợp sẵn của Antigravity thay cho `flow_generate.mjs` (giữ nguyên tiền tố prompt poster đỏ–đen ở mục 4, lưu trực tiếp vào `<chu-de>/anh/<id>.png`, không cần đăng nhập Google Flow).
+  - **Giọng đọc:** Chạy `python3 scripts/tts_build.py <chu-de>/voice.md <chu-de>/voice <chu-de>/phon.json` — script sẽ tự động fallback sang `edge-tts` (`vi-VN-NamMinhNeural`, miễn phí, không cần tải model nặng) nếu máy chưa cài `VieNeu-TTS`.
+  - **Render Remotion trên Linux headless:** Dùng `--gl=swangle` (thay cho `--gl=angle`), ví dụ: `npx remotion render <ID> out/<ep>.mp4 --gl=swangle --scale=0.5`.
+- **Nếu chạy trên macOS (gốc):**
 - Workspace: `~/90plus` (cài bằng `install.sh` của repo). Trong tài liệu này `90-plus/…` = `~/90plus/…`.
   - `template/` (MUL/MU2/MUT/MUV/MUI.tsx, sfx), `10_KHUNG_SUON_SCRIPT.md`, `mau-giong/TU_DIEN_PHIEN_AM.md`, `anh-that/` (thư viện ảnh, tự xây dần: `minh-hoa/`, `canh/`, `_cutout/`).
   - Remotion: `~/90plus/remotion`. Video mới: copy `src/MUL.tsx` (16:9) hoặc `src/MU2.tsx` (9:16) → `src/<EP>.tsx`, thêm Composition trong `src/Root.tsx`, ảnh vào `public/<ep>/`. `src/CRV.tsx` là ví dụ một video dọc hoàn chỉnh (BigNum).
