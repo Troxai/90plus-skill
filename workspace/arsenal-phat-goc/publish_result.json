@@ -1,0 +1,14 @@
+{
+  "tiktok_oauth": {
+    "ok": true,
+    "scope": "user.info.basic,video.publish,video.upload",
+    "refresh_expires_in": 31536000
+  },
+  "tiktok": {
+    "platform": "tiktok",
+    "mode": "draft",
+    "publish_id": "v_inbox_file~v2.7717852045197510674",
+    "status": "SEND_TO_USER_INBOX",
+    "fail_reason": ""
+  }
+}

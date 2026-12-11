@@ -1,0 +1,9 @@
+{
+  "tiktok": {
+    "platform": "tiktok",
+    "mode": "draft",
+    "publish_id": "v_inbox_file~v2.7717891903887230983",
+    "status": "SEND_TO_USER_INBOX",
+    "fail_reason": ""
+  }
+}
