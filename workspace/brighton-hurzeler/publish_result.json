@@ -1,0 +1,16 @@
+{
+  "youtube": {
+    "platform": "youtube",
+    "id": "KTflWPQtc5Q",
+    "url": "https://youtube.com/watch?v=KTflWPQtc5Q"
+  },
+  "youtube_thumb": "{\"platform\": \"youtube\", \"id\": \"KTflWPQtc5Q\", \"ok\": true}",
+  "facebook": {
+    "platform": "facebook",
+    "mode": "reel",
+    "id": "2437558937056177",
+    "url": "https://facebook.com/reel/2437558937056177/"
+  },
+  "facebook_thumb": "{\"platform\": \"facebook\", \"id\": \"2437558937056177\", \"ok\": true, \"error\": \"\"}",
+  "tiktok_error": "Command '['python3', 'workspace/scripts/publish_tiktok.py', 'workspace/brighton-hurzeler/brighton_hurzeler_final_1080p.mp4', 'workspace/brighton-hurzeler/post.json', 'draft']' returned non-zero exit status 1.\nTraceback (most recent call last):\n  File \"/home/runner/work/90plus-skill/90plus-skill/workspace/scripts/publish_tiktok.py\", line 194, in <module>\n    upload_video(video, post, mode)\n  File \"/home/runner/work/90plus-skill/90plus-skill/workspace/scripts/publish_tiktok.py\", line 134, in upload_video\n    raise RuntimeError(f\"TikTok init HTTP {r.status_code}: {r.text[:500]}\")\nRuntimeError: TikTok init HTTP 400: {\"error\":{\"code\":\"invalid_params\",\"message\":\"The total chunk count is invalid\",\"log_id\":\"2026121112004567901F8228E6D8480082\"}}\n"
+}
