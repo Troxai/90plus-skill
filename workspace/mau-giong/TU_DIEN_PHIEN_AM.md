@@ -36,3 +36,25 @@ Quy tắc: viết âm tiết tiếng Việt cách nhau, không dùng gạch nố
 | Ronaldo | Rô nan đô |
 | Pelé | Pê lê |
 | VAR | Vi Ây A |
+| Kylian Mbappe | Ki li an Em báp pê |
+| Lionel Messi | Li ô neo Mét xi |
+| Cristiano Ronaldo | Cờ rít xti a nô Rô nan đô |
+| Erling Haaland | Ơ linh Ha lan |
+| Jose Mourinho | Hô xê Mô ri nhô |
+| Emirates | Ê mi rết |
+| Bernabeu | Béc na bêu |
+| Federico Valverde | Phê đê ri cô Van véc đê |
+| Ezri Konsa | Ét ri Con xa |
+| Yan Diomande | Dan Đi ô man đê |
+| David Raya | Đa vít Ray a |
+| Vinicius | Vi ni xi út |
+| Lewandowski | Lê oan đốp xki |
+| Benzema | Ben dê ma |
+| Harry Kane | Ha ri Kên |
+| Sofascore | Xô pha xco |
+| Monaco | Mô na cô |
+| PSG | Pê Ét Giê |
+| Man City | Man Xi ti |
+| Barcelona | Bác xê lô na |
+| La Liga | La Li ga |
+
