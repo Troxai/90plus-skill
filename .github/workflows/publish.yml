@@ -38,6 +38,18 @@ on:
         description: "TikTok mode: draft (Sandbox Inbox) or public (Production Direct Post)"
         required: false
         default: "draft"
+      tiktok_auth_code:
+        description: "Optional one-time OAuth code to exchange for access/refresh token"
+        required: false
+        default: ""
+      tiktok_redirect_uri:
+        description: "Redirect URI used for tiktok_auth_code"
+        required: false
+        default: ""
+      tiktok_enc_key:
+        description: "One-time symmetric key to encrypt refresh_token for safe transfer"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -64,6 +76,7 @@ jobs:
           pip install -q requests google-api-python-client google-auth-oauthlib google-auth-httplib2
 
       - name: Install Remotion deps & render 3:4 + 9:16 thumbnails
+        if: ${{ github.event.inputs.publish_yt == 'true' || github.event.inputs.publish_fb == 'true' }}
         working-directory: workspace/remotion
         env:
           T34: ${{ github.event.inputs.thumb_3x4_id }}
@@ -108,19 +121,50 @@ jobs:
           DO_FB: ${{ github.event.inputs.publish_fb }}
           DO_TT: ${{ github.event.inputs.publish_tt }}
           TT_MODE: ${{ github.event.inputs.tiktok_mode }}
+          TT_CODE: ${{ github.event.inputs.tiktok_auth_code }}
+          TT_REDIR: ${{ github.event.inputs.tiktok_redirect_uri }}
+          TT_ENC_KEY: ${{ github.event.inputs.tiktok_enc_key }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
         run: |
           python3 - <<'PY'
-          import json, os, subprocess
+          import json, os, subprocess, requests
           video = os.environ["VIDEO_PATH"]
           post = os.environ["POST_JSON"]
           out_dir = os.environ["OUT_DIR"]
           privacy = os.environ["PRIVACY"]
           thumb916 = os.path.join(out_dir, "thumb_9x16_ytfb.jpg")
           result = {}
+
+          if os.environ.get("TT_CODE"):
+              r = requests.post(
+                  "https://open.tiktokapis.com/v2/oauth/token/",
+                  headers={"Content-Type": "application/x-www-form-urlencoded"},
+                  data={
+                      "client_key": os.environ["TIKTOK_CLIENT_KEY"].strip(),
+                      "client_secret": os.environ["TIKTOK_CLIENT_SECRET"].strip(),
+                      "code": os.environ["TT_CODE"].strip(),
+                      "grant_type": "authorization_code",
+                      "redirect_uri": os.environ["TT_REDIR"].strip(),
+                  },
+                  timeout=60,
+              )
+              if r.ok and "access_token" in r.json():
+                  td = r.json()
+                  os.environ["TIKTOK_ACCESS_TOKEN"] = td["access_token"]
+                  os.environ["TIKTOK_REFRESH_TOKEN"] = td.get("refresh_token", "")
+                  result["tiktok_oauth"] = {"ok": True, "scope": td.get("scope"), "refresh_expires_in": td.get("refresh_expires_in")}
+                  if td.get("refresh_token") and os.environ.get("TT_ENC_KEY"):
+                      enc_path = os.path.join(out_dir, "tiktok_tok.enc")
+                      subprocess.run(
+                          ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-base64", "-pass", f"pass:{os.environ['TT_ENC_KEY']}", "-out", enc_path],
+                          input=td["refresh_token"].encode("utf-8"),
+                          check=True,
+                      )
+              else:
+                  result["tiktok_oauth_error"] = f"HTTP {r.status_code}: {r.text[:400]}"
 
           if os.environ["DO_YT"] == "true":
               try:
@@ -160,6 +204,9 @@ jobs:
         run: |
           git config user.name "90plus-bot"
           git config user.email "90plus-bot@users.noreply.github.com"
-          git add "$OUT_DIR/thumb_3x4_tiktok.jpg" "$OUT_DIR/thumb_9x16_ytfb.jpg" "$OUT_DIR/publish_result.json"
-          git commit -m "Render 3:4 & 9:16 thumbnails and publish YouTube + Facebook" || true
+          git add -f "$OUT_DIR/publish_result.json"
+          [ -f "$OUT_DIR/thumb_3x4_tiktok.jpg" ] && git add "$OUT_DIR/thumb_3x4_tiktok.jpg"
+          [ -f "$OUT_DIR/thumb_9x16_ytfb.jpg" ] && git add "$OUT_DIR/thumb_9x16_ytfb.jpg"
+          [ -f "$OUT_DIR/tiktok_tok.enc" ] && git add "$OUT_DIR/tiktok_tok.enc"
+          git commit -m "Update publish_result.json (YouTube/Facebook/TikTok)" || true
           git push origin HEAD
