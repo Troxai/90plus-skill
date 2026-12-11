@@ -608,41 +608,24 @@ def build_card_html(m: Dict[str, Any], logo90_uri: str, date_label: str) -> str:
 """
 
 
-def find_chrome() -> str:
-    for candidate in ("google-chrome", "google-chrome-stable", "chromium-browser", "chromium"):
-        p = shutil.which(candidate)
-        if p:
-            return p
-    raise RuntimeError("No Chrome/Chromium binary found for HTML-to-PNG rendering")
+def render_cards_batch(jobs: List[Tuple[str, Path]]) -> None:
+    """Render a list of (html_str, out_png) pairs cleanly via Playwright."""
+    from playwright.sync_api import sync_playwright
 
-
-def render_html_to_png(chrome_bin: str, html_str: str, out_png: Path) -> None:
-    out_png.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as tf:
-        tf.write(html_str)
-        html_path = tf.name
-    try:
-        cmd = [
-            chrome_bin,
-            "--headless=new",
-            "--no-sandbox",
-            "--disable-gpu",
-            "--disable-dev-shm-usage",
-            "--hide-scrollbars",
-            "--window-size=1080,1080",
-            "--force-device-scale-factor=1",
-            "--virtual-time-budget=3500",
-            f"--screenshot={out_png}",
-            f"file://{html_path}",
-        ]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-        if res.returncode != 0 or not out_png.exists():
-            raise RuntimeError(f"Chrome render failed ({res.returncode}): {res.stderr[:400]}")
-    finally:
+    with sync_playwright() as p:
         try:
-            os.unlink(html_path)
-        except OSError:
-            pass
+            browser = p.chromium.launch(channel="chrome", headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+        except Exception:
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+        page = browser.new_page(viewport={"width": 1080, "height": 1080}, device_scale_factor=1)
+        for html_str, out_png in jobs:
+            out_png.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                page.set_content(html_str, wait_until="networkidle", timeout=8000)
+            except Exception:
+                page.set_content(html_str, wait_until="domcontentloaded", timeout=8000)
+            page.screenshot(path=str(out_png), type="png")
+        browser.close()
 
 
 def publish_facebook_album(page_id: str, page_token: str, api_ver: str, photo_paths: List[Path], caption: str) -> Dict[str, Any]:
@@ -722,7 +705,6 @@ def main() -> None:
         print(json.dumps({"ok": True, "posted": [], "message": "No new finished matches found."}, ensure_ascii=False))
         return
 
-    chrome_bin = find_chrome()
     logo90_uri = load_local_logo_uri()
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -739,12 +721,14 @@ def main() -> None:
         for chunk_idx in range(0, len(matches), 10):
             chunk = matches[chunk_idx : chunk_idx + 10]
             photo_paths: List[Path] = []
+            render_jobs: List[Tuple[str, Path]] = []
             for m in chunk:
                 png_path = out_dir / f"{lkey}_{m['id']}.png"
                 html_str = build_card_html(m, logo90_uri, date_label)
-                render_html_to_png(chrome_bin, html_str, png_path)
+                render_jobs.append((html_str, png_path))
                 photo_paths.append(png_path)
                 print(f"[RENDER] {png_path.name}: {m['home_name']} {m['home_score']}-{m['away_score']} {m['away_name']}", file=sys.stderr)
+            render_cards_batch(render_jobs)
 
             caption = build_album_caption(chunk)
             if args.dry_run:
