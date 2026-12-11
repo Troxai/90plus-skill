@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python deps
-        run: pip install -q requests
+        run: pip install -q requests playwright
 
       - name: Fetch scores, render 1080x1080 cards & publish Facebook album
         env:
@@ -40,6 +40,7 @@ jobs:
           DATE_ARG: ${{ github.event.inputs.date }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
+          mkdir -p workspace/scores/out
           ARGS="--out-dir workspace/scores/out"
           if [ -n "$DATE_ARG" ]; then
             ARGS="$ARGS --date $DATE_ARG"
