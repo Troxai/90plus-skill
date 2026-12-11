@@ -1,3 +1,9 @@
 {
-  "facebook_error": "Command '['python3', 'workspace/scripts/publish_facebook.py', 'workspace/arsenal-phat-goc/arsenal_phat_goc_final_1080p.mp4', 'workspace/arsenal-phat-goc/post.json', 'reel']' returned non-zero exit status 1.\n[WARN] video_reels start failed (400): {\"error\":{\"message\":\"Error validating access token: Session has expired on Thursday, 10-Dec-26 11:00:00 PST. The current time is Thursday, 10-Dec-26 16:35:54 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"ALV_m48kIcvCmGWR7i1arPp\"}} — trying /videos fallback...\nTraceback (most recent call last):\n  File \"/home/runner/work/90plus-skill/90plus-skill/workspace/scripts/publish_facebook.py\", line 31, in <module>\n    s = check_fb(requests.post(G, data={'upload_phase': 'start', 'file_size': size, 'access_token': TOKEN}, timeout=60), 'video-start').json()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/90plus-skill/90plus-skill/workspace/scripts/publish_facebook.py\", line 16, in check_fb\n    raise RuntimeError(f'Facebook {step} HTTP {resp.status_code}: {resp.text[:500]}')\nRuntimeError: Facebook video-start HTTP 400: {\"error\":{\"message\":\"Error validating access token: Session has expired on Thursday, 10-Dec-26 11:00:00 PST. The current time is Thursday, 10-Dec-26 16:35:54 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"A0XpE1K0VEwxolk_VuoLjDU\"}}\n"
+  "facebook": {
+    "platform": "facebook",
+    "mode": "reel",
+    "id": "1678207793997370",
+    "url": "https://facebook.com/reel/1678207793997370/"
+  },
+  "facebook_thumb": "{\"platform\": \"facebook\", \"id\": \"1678207793997370\", \"ok\": true, \"error\": \"\"}"
 }
