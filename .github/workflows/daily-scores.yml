@@ -1,0 +1,72 @@
+name: 90+ Daily Football Scoreboard Update (Facebook)
+
+on:
+  schedule:
+    # 06:30 AM Vietnam time (UTC+7) = 23:30 UTC every day
+    - cron: "30 23 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Optional specific date YYYYMMDD (UTC). Leave empty for automatic last 24h."
+        required: false
+        default: ""
+      dry_run:
+        description: "Render sample PNGs without posting to Facebook (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  scoreboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps
+        run: pip install -q requests
+
+      - name: Fetch scores, render 1080x1080 cards & publish Facebook album
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          DATE_ARG: ${{ github.event.inputs.date }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          ARGS="--out-dir workspace/scores/out"
+          if [ -n "$DATE_ARG" ]; then
+            ARGS="$ARGS --date $DATE_ARG"
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python3 workspace/scripts/score_update.py $ARGS | tee workspace/scores/last_run.json
+
+      - name: Commit posted_ids.json (or dry-run previews)
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          git config user.name "90plus-bot"
+          git config user.email "90plus-bot@users.noreply.github.com"
+          if [ "$DRY_RUN" = "true" ]; then
+            mkdir -p workspace/scores/preview
+            rm -f workspace/scores/preview/*.png
+            # Keep up to 4 sample preview cards for inspection
+            ls workspace/scores/out/*.png 2>/dev/null | head -n 4 | xargs -r -I{} cp "{}" workspace/scores/preview/
+            git add workspace/scores/preview workspace/scores/last_run.json
+            git commit -m "Preview daily scoreboard cards (dry-run)" || true
+            git push origin HEAD || true
+          else
+            if [ -f workspace/scores/posted_ids.json ]; then
+              git add workspace/scores/posted_ids.json workspace/scores/last_run.json
+              git commit -m "Update posted football match IDs" || true
+              git push origin HEAD || true
+            fi
+          fi
