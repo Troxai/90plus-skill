@@ -87,13 +87,16 @@ def upload_video(video_path: str, post_path: str, mode: str = "draft"):
     post = json.load(open(post_path, encoding="utf-8"))
     size = os.path.getsize(video_path)
 
-    # TikTok FILE_UPLOAD chunk rules: 5MB..64MB per chunk (or single chunk if <= 64MB)
+    # TikTok FILE_UPLOAD chunk rules:
+    # - Single chunk if <= 64MB
+    # - If > 64MB: chunk_size in [5MB, 64MB], total_chunk_count = floor(size / chunk_size),
+    #   and the final chunk absorbs the trailing remainder (up to 128MB).
     if size <= 64 * 1024 * 1024:
         chunk_size = size
         total_chunks = 1
     else:
         chunk_size = 10 * 1024 * 1024
-        total_chunks = math.ceil(size / chunk_size)
+        total_chunks = size // chunk_size
 
     headers = {
         "Authorization": f"Bearer {token}",
@@ -143,7 +146,8 @@ def upload_video(video_path: str, post_path: str, mode: str = "draft"):
         for i in range(total_chunks):
             start = i * chunk_size
             f.seek(start)
-            chunk = f.read(chunk_size)
+            read_len = (size - start) if (i == total_chunks - 1) else chunk_size
+            chunk = f.read(read_len)
             end = start + len(chunk) - 1
             ur = requests.put(
                 upload_url,
