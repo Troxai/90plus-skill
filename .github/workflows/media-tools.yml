@@ -1,0 +1,99 @@
+name: 90+ Media Tools (Cutout & SFX on GitHub Actions)
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Task: rembg (tách nền u2net), chroma (tách nền xanh), or sfx (chạy script trộn SFX)"
+        required: true
+        default: "rembg"
+        type: choice
+        options:
+          - rembg
+          - chroma
+          - sfx
+      input_dir:
+        description: "Thư mục chứa ảnh đầu vào trong repo (vd: workspace/remotion/public/ep01)"
+        required: false
+        default: "workspace/remotion/public"
+      script_cmd:
+        description: "Lệnh Python tuỳ chỉnh cho task=sfx (vd: python3 workspace/scripts/sfx_mix.py ...)"
+        required: false
+        default: ""
+      commit_back:
+        description: "Tự commit ảnh cutout/SFX kết quả ngược lại repo? (true/false)"
+        required: true
+        default: "true"
+
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system deps (ffmpeg)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Cache rembg models
+        if: ${{ github.event.inputs.task == 'rembg' }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: rembg-u2net-v1
+
+      - name: Run rembg cutout
+        if: ${{ github.event.inputs.task == 'rembg' }}
+        env:
+          IN_DIR: ${{ github.event.inputs.input_dir }}
+        run: |
+          pip install -q "rembg[cli]" pillow numpy
+          mkdir -p "$IN_DIR/_cutout"
+          for img in "$IN_DIR"/*.png "$IN_DIR"/*.jpg "$IN_DIR"/*.jpeg; do
+            [ -f "$img" ] || continue
+            base="$(basename "${img%.*}")"
+            rembg i -m u2net "$img" "$IN_DIR/_cutout/${base}.png"
+          done
+
+      - name: Run chroma_key cutout
+        if: ${{ github.event.inputs.task == 'chroma' }}
+        env:
+          IN_DIR: ${{ github.event.inputs.input_dir }}
+        run: |
+          pip install -q pillow numpy
+          mkdir -p "$IN_DIR/_cutout"
+          for img in "$IN_DIR"/*.png "$IN_DIR"/*.jpg "$IN_DIR"/*.jpeg; do
+            [ -f "$img" ] || continue
+            base="$(basename "${img%.*}")"
+            python3 workspace/scripts/chroma_key.py "$img" "$IN_DIR/_cutout/${base}.png"
+          done
+
+      - name: Run SFX mix command
+        if: ${{ github.event.inputs.task == 'sfx' }}
+        env:
+          SFX_CMD: ${{ github.event.inputs.script_cmd }}
+        run: |
+          pip install -q numpy scipy pillow
+          bash -c "$SFX_CMD"
+
+      - name: Commit outputs back to repo
+        if: ${{ github.event.inputs.commit_back == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Auto media-tools (${{ github.event.inputs.task }})" && git push)
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 90plus-media-${{ github.run_id }}
+          path: ${{ github.event.inputs.input_dir }}
+          retention-days: 7
