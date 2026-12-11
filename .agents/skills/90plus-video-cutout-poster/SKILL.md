@@ -24,9 +24,14 @@ Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). 
 - Tách nền: `rembg i -m u2net in.png out.png` (sau khi phóng ×2 Lanczos); nền trơn thì có `scripts/chroma_key.py`.
 - Logo ✦ của Flow ở góc dưới phải: crop `crop=iw*0.94:ih*0.94:0:0` hoặc scale như mục 4.
 - Đăng bài (sau khi người dùng duyệt):
-  - **Thumbnail bắt buộc 2 tỉ lệ cho mọi tập** (khuôn `Thumbs.tsx`, nền xanh navy chấm halftone `#182756` + chân đen `#111111` + dải trắng nghiêng + cutout có viền sáng): **3:4 (`1080×1440`) cho TikTok** và **9:16 (`1080×1920`) cho YouTube & Facebook**.
+  - **Thumbnail bắt buộc 2 tỉ lệ cho mọi tập** (**3:4 `1080×1440` cho TikTok** và **9:16 `1080×1920` cho YouTube & Facebook**) nhưng **PHẢI xoay vòng đa dạng 5 khuôn trong `Thumbs.tsx` (KHÔNG lặp khuôn của tập ngay trước để tránh cảm giác copy-paste trên lưới kênh)**, kèm đổi màu nhấn `accent` theo màu áo CLB:
+    1. `navy` — Poster Navy Halftone kinh điển (nền xanh chấm + chân đen).
+    2. `paper` — Bìa Tạp Chí Giấy Kem (nền giấy `#ECE8DF` + vòng tròn lớn sau nhân vật + tem đóng dấu).
+    3. `bignum` — Con Số Khổng Lồ (nền than tối `#0E1015` + số đinh khổng lồ phía sau nhân vật, vd `+16`, `17`, `51M`).
+    4. `versus` — Chia Đôi Đối Đầu (cắt chéo 2 mảng màu tương phản + 2 nhân vật + dấu `VS`).
+    5. `tactical` — Bảng Chiến Thuật Sân Cỏ (nền xanh sân bóng `#0B241E` + đường sân & mũi tên chấm phấn trắng).
   - **YouTube & Facebook:** Tự động đăng qua GitHub Actions `.github/workflows/publish.yml` (dùng GitHub Secrets `YOUTUBE_CLIENT_JSON`, `YOUTUBE_TOKEN_JSON`, `FB_PAGE_ID`, `FB_PAGE_TOKEN` → gọi `publish_youtube.py`, `publish_facebook.py`, `set_thumbnail.py`).
-  - **TikTok (đăng tay):** Khi giao/báo kết quả đăng bài, **luôn gửi kèm thumbnail 3:4 + caption + bộ hashtag TikTok sẵn sàng copy** (và lưu vào `90plus Cloud / 06_Thumbnail-Va-Dang-Bai`).
+  - **TikTok (Inbox/Drafts + đăng tay):** Đẩy thẳng video vào Hộp thư/Bản nháp TikTok qua `publish_tiktok.py`; đồng thời khi giao/báo kết quả đăng bài, **luôn gửi kèm thumbnail 3:4 + caption + bộ hashtag TikTok sẵn sàng copy** (và lưu vào `90plus Cloud / 06_Thumbnail-Va-Dang-Bai`).
 - `post.json`: `{"title","description","hashtags":[…],"ai_label":false,"youtube":{"title","description","tags":[…]},"facebook":{"title","description"}}`. Video dọc ≤ 3:00 thì thêm `#Shorts` vào mô tả YouTube.
 
 ## 1. Nghiên cứu (luôn làm TRƯỚC mọi thứ)
