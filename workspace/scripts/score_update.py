@@ -310,61 +310,123 @@ def fetch_matches_for_league(league: Dict[str, Any], dates: List[str]) -> List[D
     return matches
 
 
-def fetch_match_photo_url(league_slug: str, event_id: str, home_name: str = "", away_name: str = "") -> str:
-    """Fetch a real action photo of players from ESPN's match summary API."""
-    if not league_slug or not event_id:
-        return ""
-    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league_slug}/summary?event={event_id}"
+def _extract_og_image(article_url: str, headers: Dict[str, str]) -> str:
+    """Fetch a news article URL and extract its og:image / twitter:image meta tag."""
+    import re
+    import urllib.parse
+
+    # Unwrap Bing News redirect URL (?url=...)
+    parsed = urllib.parse.urlparse(article_url)
+    qs = urllib.parse.parse_qs(parsed.query)
+    if "url" in qs and qs["url"]:
+        article_url = qs["url"][0]
+
     try:
-        r = requests.get(url, timeout=15)
+        r = requests.get(article_url, headers=headers, timeout=12, allow_redirects=True)
         if not r.ok:
             return ""
-        data = r.json()
+        text = r.text[:60_000]
     except Exception:
         return ""
 
-    candidates: List[str] = []
-    # 1. Match recap article images (always specific to this match)
-    article = data.get("article") or {}
-    for img in article.get("images") or []:
-        u = img.get("url")
-        if u:
-            candidates.append(u)
-    # 2. Highlight video thumbnails (specific to this match)
-    for vid in data.get("videos") or []:
-        u = vid.get("thumbnail")
-        if u:
-            candidates.append(u)
-    # 3. Related news article images — only if headline mentions home or away team
-    keys = [k.lower() for k in (home_name, away_name) if k and len(k) >= 3]
-    news = data.get("news") or {}
-    for art in news.get("articles") or []:
-        hl = (art.get("headline") or "").lower()
-        if keys and not any(k in hl for k in keys):
-            continue
-        for img in art.get("images") or []:
-            u = img.get("url")
-            if u:
-                candidates.append(u)
-    # 4. Venue photo fallback
-    venue = (data.get("gameInfo") or {}).get("venue") or {}
-    for img in venue.get("images") or []:
-        u = img.get("href") or img.get("url")
-        if u:
-            candidates.append(u)
+    for pat in (
+        r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
+        r'<meta[^>]+content=["\'](https?://[^"\']+)["\'][^>]+property=["\']og:image["\']',
+        r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
+    ):
+        m = re.search(pat, text, re.IGNORECASE)
+        if m:
+            u = html.unescape(m.group(1)).strip()
+            ul = u.lower()
+            if any(b in ul for b in ("logo", "favicon", "default", "placeholder", "avatar", "icon")):
+                continue
+            try:
+                ir = requests.get(u, headers=headers, timeout=10)
+                if ir.ok and len(ir.content) >= 40_000 and "image/" in ir.headers.get("Content-Type", "").lower():
+                    return u
+            except Exception:
+                continue
+    return ""
 
-    return candidates[0] if candidates else ""
+
+def _search_match_news_photo(home_name: str, away_name: str, year: str) -> str:
+    """Find a real match-report article via Bing News RSS and extract its og:image."""
+    import urllib.parse
+    import xml.etree.ElementTree as ET
+
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    q = f"{home_name} {away_name} {year}"
+    rss_url = f"https://www.bing.com/news/search?q={urllib.parse.quote(q)}&format=rss"
+    try:
+        r = requests.get(rss_url, headers=headers, timeout=15)
+        if not r.ok:
+            return ""
+        root = ET.fromstring(r.content)
+    except Exception:
+        return ""
+
+    h_key = home_name.lower().split()[0] if home_name else ""
+    a_key = away_name.lower().split()[0] if away_name else ""
+
+    bad_article_hints = ("prediction", "preview", "odds", "lineup", "live stream", "how to watch", "sofascore", "fotmob", "flashscore", "whoscored", "livescore")
+    items = root.findall(".//item")
+    for item in items[:12]:
+        title = (item.findtext("title") or "").lower()
+        link = (item.findtext("link") or "").strip()
+        if not link:
+            continue
+        if any(b in title or b in link.lower() for b in bad_article_hints):
+            continue
+        # Ensure the news article is actually about this match (mentions both teams)
+        if h_key and a_key and not (h_key in title and a_key in title):
+            continue
+        img_url = _extract_og_image(link, headers)
+        if img_url:
+            return img_url
+    return ""
+
+
+def fetch_match_photo_url(m: Dict[str, Any]) -> str:
+    """Fetch a real action/celebration photo of players from the exact match."""
+    league_slug = m.get("league_slug", "")
+    event_id = m.get("id", "")
+    home_name = m.get("home_name", "")
+    away_name = m.get("away_name", "")
+    year = (m.get("date_iso") or "")[:4] or "2026"
+
+    # 1. Official ESPN match recap article photo (always specific to this match)
+    if league_slug and event_id:
+        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league_slug}/summary?event={event_id}"
+        try:
+            r = requests.get(url, timeout=15)
+            if r.ok:
+                data = r.json()
+                article = data.get("article") or {}
+                for img in article.get("images") or []:
+                    u = img.get("url")
+                    if u and (img.get("width") or 800) >= 600:
+                        return u
+        except Exception:
+            pass
+
+    # 2. Real match-report og:image via Bing News RSS (both teams must appear in headline)
+    found = _search_match_news_photo(home_name, away_name, year)
+    if found:
+        return found
+
+    return ""
 
 
 def build_card_html(m: Dict[str, Any], logo90_uri: str, date_label: str) -> str:
     home_logo_uri = fetch_image_data_uri(m["home_logo"])
     away_logo_uri = fetch_image_data_uri(m["away_logo"])
-    photo_url = fetch_match_photo_url(
-        m.get("league_slug", ""),
-        m.get("id", ""),
-        m.get("home_name", ""),
-        m.get("away_name", ""),
-    )
+    photo_url = fetch_match_photo_url(m)
     photo_uri = fetch_image_data_uri(photo_url) if photo_url else ""
 
     max_scorers = max(len(m["home_scorers"]), len(m["away_scorers"]), 1)
