@@ -1,1 +1,24 @@
-{"ok": true, "posted": [], "message": "No new finished matches found."}
+{
+  "ok": true,
+  "total_matches": 4,
+  "results": [
+    {
+      "league": "epl",
+      "post_id": "109774625447799_1106565169105723",
+      "url": "https://facebook.com/109774625447799_1106565169105723",
+      "photos": 1
+    },
+    {
+      "league": "laliga",
+      "post_id": "109774625447799_1106565265772380",
+      "url": "https://facebook.com/109774625447799_1106565265772380",
+      "photos": 1
+    },
+    {
+      "league": "seriea",
+      "post_id": "109774625447799_1106565425772364",
+      "url": "https://facebook.com/109774625447799_1106565425772364",
+      "photos": 2
+    }
+  ]
+}
