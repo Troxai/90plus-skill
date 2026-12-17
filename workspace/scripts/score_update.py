@@ -310,7 +310,7 @@ def fetch_matches_for_league(league: Dict[str, Any], dates: List[str]) -> List[D
     return matches
 
 
-def fetch_match_photo_url(league_slug: str, event_id: str) -> str:
+def fetch_match_photo_url(league_slug: str, event_id: str, home_name: str = "", away_name: str = "") -> str:
     """Fetch a real action photo of players from ESPN's match summary API."""
     if not league_slug or not event_id:
         return ""
@@ -324,24 +324,28 @@ def fetch_match_photo_url(league_slug: str, event_id: str) -> str:
         return ""
 
     candidates: List[str] = []
-    # 1. Match recap article images (usually high-res real match action photos)
+    # 1. Match recap article images (always specific to this match)
     article = data.get("article") or {}
     for img in article.get("images") or []:
         u = img.get("url")
         if u:
             candidates.append(u)
-    # 2. Related news article images
-    news = data.get("news") or {}
-    for art in news.get("articles") or []:
-        for img in art.get("images") or []:
-            u = img.get("url")
-            if u:
-                candidates.append(u)
-    # 3. Highlight video thumbnails
+    # 2. Highlight video thumbnails (specific to this match)
     for vid in data.get("videos") or []:
         u = vid.get("thumbnail")
         if u:
             candidates.append(u)
+    # 3. Related news article images — only if headline mentions home or away team
+    keys = [k.lower() for k in (home_name, away_name) if k and len(k) >= 3]
+    news = data.get("news") or {}
+    for art in news.get("articles") or []:
+        hl = (art.get("headline") or "").lower()
+        if keys and not any(k in hl for k in keys):
+            continue
+        for img in art.get("images") or []:
+            u = img.get("url")
+            if u:
+                candidates.append(u)
     # 4. Venue photo fallback
     venue = (data.get("gameInfo") or {}).get("venue") or {}
     for img in venue.get("images") or []:
@@ -355,7 +359,12 @@ def fetch_match_photo_url(league_slug: str, event_id: str) -> str:
 def build_card_html(m: Dict[str, Any], logo90_uri: str, date_label: str) -> str:
     home_logo_uri = fetch_image_data_uri(m["home_logo"])
     away_logo_uri = fetch_image_data_uri(m["away_logo"])
-    photo_url = fetch_match_photo_url(m.get("league_slug", ""), m.get("id", ""))
+    photo_url = fetch_match_photo_url(
+        m.get("league_slug", ""),
+        m.get("id", ""),
+        m.get("home_name", ""),
+        m.get("away_name", ""),
+    )
     photo_uri = fetch_image_data_uri(photo_url) if photo_url else ""
 
     max_scorers = max(len(m["home_scorers"]), len(m["away_scorers"]), 1)
