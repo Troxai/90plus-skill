@@ -310,10 +310,49 @@ def fetch_matches_for_league(league: Dict[str, Any], dates: List[str]) -> List[D
     return matches
 
 
-def _search_bing_match_photo(query: str) -> str:
-    """Search Bing Images for a large, non-watermarked real match celebration/action photo."""
+def _extract_og_image(article_url: str, headers: Dict[str, str]) -> str:
+    """Fetch a news article URL and extract its og:image / twitter:image meta tag."""
     import re
     import urllib.parse
+
+    # Unwrap Bing News redirect URL (?url=...)
+    parsed = urllib.parse.urlparse(article_url)
+    qs = urllib.parse.parse_qs(parsed.query)
+    if "url" in qs and qs["url"]:
+        article_url = qs["url"][0]
+
+    try:
+        r = requests.get(article_url, headers=headers, timeout=12, allow_redirects=True)
+        if not r.ok:
+            return ""
+        text = r.text[:60_000]
+    except Exception:
+        return ""
+
+    for pat in (
+        r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
+        r'<meta[^>]+content=["\'](https?://[^"\']+)["\'][^>]+property=["\']og:image["\']',
+        r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
+    ):
+        m = re.search(pat, text, re.IGNORECASE)
+        if m:
+            u = html.unescape(m.group(1)).strip()
+            ul = u.lower()
+            if any(b in ul for b in ("logo", "favicon", "default", "placeholder", "avatar", "icon")):
+                continue
+            try:
+                ir = requests.get(u, headers=headers, timeout=10)
+                if ir.ok and len(ir.content) >= 40_000 and "image/" in ir.headers.get("Content-Type", "").lower():
+                    return u
+            except Exception:
+                continue
+    return ""
+
+
+def _search_match_news_photo(home_name: str, away_name: str, year: str) -> str:
+    """Find a real match-report article via Bing News RSS and extract its og:image."""
+    import urllib.parse
+    import xml.etree.ElementTree as ET
 
     headers = {
         "User-Agent": (
@@ -322,49 +361,31 @@ def _search_bing_match_photo(query: str) -> str:
         ),
         "Accept-Language": "en-US,en;q=0.9",
     }
-    url = (
-        "https://www.bing.com/images/search?q="
-        + urllib.parse.quote(query)
-        + "&qft=+filterui:imagesize-large+filterui:photo-photo"
-    )
+    q = f"{home_name} {away_name} {year}"
+    rss_url = f"https://www.bing.com/news/search?q={urllib.parse.quote(q)}&format=rss"
     try:
-        r = requests.get(url, headers=headers, timeout=15)
+        r = requests.get(rss_url, headers=headers, timeout=15)
         if not r.ok:
             return ""
+        root = ET.fromstring(r.content)
     except Exception:
         return ""
 
-    bad_domains = (
-        "alamy.",
-        "shutterstock.",
-        "istockphoto.",
-        "dreamstime.",
-        "123rf.",
-        "depositphotos.",
-        "vecteezy.",
-        "freepik.",
-        "ytimg.com",
-        "youtube.com",
-        "tiktok.com",
-        "logo",
-        "crest",
-        "badge",
-    )
-    # Bing embeds direct image URLs as "murl":"https://..." (HTML-escaped &quot;murl&quot;:&quot;...&quot;)
-    raw_urls = re.findall(r'murl&quot;:&quot;(https?://[^&]+?)&quot;', r.text)
-    if not raw_urls:
-        raw_urls = re.findall(r'"murl":"(https?://[^"]+?)"', r.text)
+    h_key = home_name.lower().split()[0] if home_name else ""
+    a_key = away_name.lower().split()[0] if away_name else ""
 
-    for u in raw_urls[:12]:
-        ul = u.lower()
-        if any(b in ul for b in bad_domains):
+    items = root.findall(".//item")
+    for item in items[:10]:
+        title = (item.findtext("title") or "").lower()
+        link = (item.findtext("link") or "").strip()
+        if not link:
             continue
-        try:
-            hr = requests.get(u, headers=headers, timeout=10)
-            if hr.ok and len(hr.content) >= 45_000 and "image/" in hr.headers.get("Content-Type", "").lower():
-                return u
-        except Exception:
+        # Ensure the news article is actually about this match (mentions both teams)
+        if h_key and a_key and not (h_key in title and a_key in title):
             continue
+        img_url = _extract_og_image(link, headers)
+        if img_url:
+            return img_url
     return ""
 
 
@@ -391,30 +412,10 @@ def fetch_match_photo_url(m: Dict[str, Any]) -> str:
         except Exception:
             pass
 
-    # 2. Match-specific celebration/action photo via Bing large photo search
-    # Pick a goalscorer from the winning team (or home team) to bias toward celebration shots
-    scorers = (
-        m.get("home_scorers")
-        if m.get("home_winner")
-        else (m.get("away_scorers") if m.get("away_winner") else (m.get("home_scorers") or m.get("away_scorers")))
-    ) or []
-    top_scorer = ""
-    if scorers:
-        # Strip minutes like "W. Isidor 4'" -> "Isidor"
-        name_part = scorers[0].split(" ")[-2] if len(scorers[0].split(" ")) >= 2 else ""
-        if name_part and not any(ch.isdigit() for ch in name_part):
-            top_scorer = name_part
-
-    queries = []
-    if top_scorer:
-        queries.append(f'"{home_name}" "{away_name}" {year} {top_scorer} goal celebration')
-    queries.append(f'"{home_name}" "{away_name}" {year} celebration football')
-    queries.append(f'{home_name} vs {away_name} {year} match action')
-
-    for q in queries:
-        found = _search_bing_match_photo(q)
-        if found:
-            return found
+    # 2. Real match-report og:image via Bing News RSS (both teams must appear in headline)
+    found = _search_match_news_photo(home_name, away_name, year)
+    if found:
+        return found
 
     return ""
 
