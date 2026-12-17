@@ -4,28 +4,21 @@
   "results": [
     {
       "league": "epl",
-      "dry_run": true,
-      "photos": [
-        "workspace/scores/out/epl_401879205.png"
-      ],
-      "caption": "KẾT QUẢ NGOẠI HẠNG ANH RẠNG SÁNG NAY! 🔥⚽\n\n⚽ Hull 2 - 0 Spurs\n\nAnh em ấn tượng nhất với trận đấu nào đêm qua? Bình luận bên dưới nhé! 👇\n\n#90plus #NgoaiHangAnh #PremierLeague #BongDa"
+      "post_id": "109774625447799_1106573132438260",
+      "url": "https://facebook.com/109774625447799_1106573132438260",
+      "photos": 1
     },
     {
       "league": "laliga",
-      "dry_run": true,
-      "photos": [
-        "workspace/scores/out/laliga_401882772.png"
-      ],
-      "caption": "KẾT QUẢ LA LIGA RẠNG SÁNG NAY! 🇪🇸⚽\n\n⚽ Espanyol 1 - 1 Celta Vigo\n\nAnh em ấn tượng nhất với trận đấu nào đêm qua? Bình luận bên dưới nhé! 👇\n\n#90plus #LaLiga #BongDaTayBanNha #BongDa"
+      "post_id": "109774625447799_1106573262438247",
+      "url": "https://facebook.com/109774625447799_1106573262438247",
+      "photos": 1
     },
     {
       "league": "seriea",
-      "dry_run": true,
-      "photos": [
-        "workspace/scores/out/seriea_401875032.png",
-        "workspace/scores/out/seriea_401874783.png"
-      ],
-      "caption": "KẾT QUẢ SERIE A RẠNG SÁNG NAY! 🇮🇹⚽\n\n⚽ Atalanta 3 - 0 Genoa\n⚽ Juventus 1 - 2 Monza\n\nAnh em ấn tượng nhất với trận đấu nào đêm qua? Bình luận bên dưới nhé! 👇\n\n#90plus #SerieA #BongDaY #BongDa"
+      "post_id": "109774625447799_1106573445771562",
+      "url": "https://facebook.com/109774625447799_1106573445771562",
+      "photos": 2
     }
   ]
 }
