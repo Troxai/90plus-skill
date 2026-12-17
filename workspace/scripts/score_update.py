@@ -310,61 +310,119 @@ def fetch_matches_for_league(league: Dict[str, Any], dates: List[str]) -> List[D
     return matches
 
 
-def fetch_match_photo_url(league_slug: str, event_id: str, home_name: str = "", away_name: str = "") -> str:
-    """Fetch a real action photo of players from ESPN's match summary API."""
-    if not league_slug or not event_id:
-        return ""
-    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league_slug}/summary?event={event_id}"
+def _search_bing_match_photo(query: str) -> str:
+    """Search Bing Images for a large, non-watermarked real match celebration/action photo."""
+    import re
+    import urllib.parse
+
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    url = (
+        "https://www.bing.com/images/search?q="
+        + urllib.parse.quote(query)
+        + "&qft=+filterui:imagesize-large+filterui:photo-photo"
+    )
     try:
-        r = requests.get(url, timeout=15)
+        r = requests.get(url, headers=headers, timeout=15)
         if not r.ok:
             return ""
-        data = r.json()
     except Exception:
         return ""
 
-    candidates: List[str] = []
-    # 1. Match recap article images (always specific to this match)
-    article = data.get("article") or {}
-    for img in article.get("images") or []:
-        u = img.get("url")
-        if u:
-            candidates.append(u)
-    # 2. Highlight video thumbnails (specific to this match)
-    for vid in data.get("videos") or []:
-        u = vid.get("thumbnail")
-        if u:
-            candidates.append(u)
-    # 3. Related news article images — only if headline mentions home or away team
-    keys = [k.lower() for k in (home_name, away_name) if k and len(k) >= 3]
-    news = data.get("news") or {}
-    for art in news.get("articles") or []:
-        hl = (art.get("headline") or "").lower()
-        if keys and not any(k in hl for k in keys):
-            continue
-        for img in art.get("images") or []:
-            u = img.get("url")
-            if u:
-                candidates.append(u)
-    # 4. Venue photo fallback
-    venue = (data.get("gameInfo") or {}).get("venue") or {}
-    for img in venue.get("images") or []:
-        u = img.get("href") or img.get("url")
-        if u:
-            candidates.append(u)
+    bad_domains = (
+        "alamy.",
+        "shutterstock.",
+        "istockphoto.",
+        "dreamstime.",
+        "123rf.",
+        "depositphotos.",
+        "vecteezy.",
+        "freepik.",
+        "ytimg.com",
+        "youtube.com",
+        "tiktok.com",
+        "logo",
+        "crest",
+        "badge",
+    )
+    # Bing embeds direct image URLs as "murl":"https://..." (HTML-escaped &quot;murl&quot;:&quot;...&quot;)
+    raw_urls = re.findall(r'murl&quot;:&quot;(https?://[^&]+?)&quot;', r.text)
+    if not raw_urls:
+        raw_urls = re.findall(r'"murl":"(https?://[^"]+?)"', r.text)
 
-    return candidates[0] if candidates else ""
+    for u in raw_urls[:12]:
+        ul = u.lower()
+        if any(b in ul for b in bad_domains):
+            continue
+        try:
+            hr = requests.get(u, headers=headers, timeout=10)
+            if hr.ok and len(hr.content) >= 45_000 and "image/" in hr.headers.get("Content-Type", "").lower():
+                return u
+        except Exception:
+            continue
+    return ""
+
+
+def fetch_match_photo_url(m: Dict[str, Any]) -> str:
+    """Fetch a real action/celebration photo of players from the exact match."""
+    league_slug = m.get("league_slug", "")
+    event_id = m.get("id", "")
+    home_name = m.get("home_name", "")
+    away_name = m.get("away_name", "")
+    year = (m.get("date_iso") or "")[:4] or "2026"
+
+    # 1. Official ESPN match recap article photo (always specific to this match)
+    if league_slug and event_id:
+        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league_slug}/summary?event={event_id}"
+        try:
+            r = requests.get(url, timeout=15)
+            if r.ok:
+                data = r.json()
+                article = data.get("article") or {}
+                for img in article.get("images") or []:
+                    u = img.get("url")
+                    if u and (img.get("width") or 800) >= 600:
+                        return u
+        except Exception:
+            pass
+
+    # 2. Match-specific celebration/action photo via Bing large photo search
+    # Pick a goalscorer from the winning team (or home team) to bias toward celebration shots
+    scorers = (
+        m.get("home_scorers")
+        if m.get("home_winner")
+        else (m.get("away_scorers") if m.get("away_winner") else (m.get("home_scorers") or m.get("away_scorers")))
+    ) or []
+    top_scorer = ""
+    if scorers:
+        # Strip minutes like "W. Isidor 4'" -> "Isidor"
+        name_part = scorers[0].split(" ")[-2] if len(scorers[0].split(" ")) >= 2 else ""
+        if name_part and not any(ch.isdigit() for ch in name_part):
+            top_scorer = name_part
+
+    queries = []
+    if top_scorer:
+        queries.append(f'"{home_name}" "{away_name}" {year} {top_scorer} goal celebration')
+    queries.append(f'"{home_name}" "{away_name}" {year} celebration football')
+    queries.append(f'{home_name} vs {away_name} {year} match action')
+
+    for q in queries:
+        found = _search_bing_match_photo(q)
+        if found:
+            return found
+
+    return ""
 
 
 def build_card_html(m: Dict[str, Any], logo90_uri: str, date_label: str) -> str:
     home_logo_uri = fetch_image_data_uri(m["home_logo"])
     away_logo_uri = fetch_image_data_uri(m["away_logo"])
-    photo_url = fetch_match_photo_url(
-        m.get("league_slug", ""),
-        m.get("id", ""),
-        m.get("home_name", ""),
-        m.get("away_name", ""),
-    )
+    photo_url = fetch_match_photo_url(m)
     photo_uri = fetch_image_data_uri(photo_url) if photo_url else ""
 
     max_scorers = max(len(m["home_scorers"]), len(m["away_scorers"]), 1)
