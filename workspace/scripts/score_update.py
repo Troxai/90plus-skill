@@ -374,11 +374,14 @@ def _search_match_news_photo(home_name: str, away_name: str, year: str) -> str:
     h_key = home_name.lower().split()[0] if home_name else ""
     a_key = away_name.lower().split()[0] if away_name else ""
 
+    bad_article_hints = ("prediction", "preview", "odds", "lineup", "live stream", "how to watch", "sofascore", "fotmob", "flashscore", "whoscored", "livescore")
     items = root.findall(".//item")
-    for item in items[:10]:
+    for item in items[:12]:
         title = (item.findtext("title") or "").lower()
         link = (item.findtext("link") or "").strip()
         if not link:
+            continue
+        if any(b in title or b in link.lower() for b in bad_article_hints):
             continue
         # Ensure the news article is actually about this match (mentions both teams)
         if h_key and a_key and not (h_key in title and a_key in title):
