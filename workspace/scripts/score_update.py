@@ -285,6 +285,7 @@ def fetch_matches_for_league(league: Dict[str, Any], dates: List[str]) -> List[D
             matches.append(
                 {
                     "id": eid,
+                    "league_slug": league["slug"],
                     "league_key": league["key"],
                     "league_name": league["name_vi"],
                     "league_title": league["title_vi"],
@@ -309,21 +310,83 @@ def fetch_matches_for_league(league: Dict[str, Any], dates: List[str]) -> List[D
     return matches
 
 
+def fetch_match_photo_url(league_slug: str, event_id: str, home_name: str = "", away_name: str = "") -> str:
+    """Fetch a real action photo of players from ESPN's match summary API."""
+    if not league_slug or not event_id:
+        return ""
+    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league_slug}/summary?event={event_id}"
+    try:
+        r = requests.get(url, timeout=15)
+        if not r.ok:
+            return ""
+        data = r.json()
+    except Exception:
+        return ""
+
+    candidates: List[str] = []
+    # 1. Match recap article images (always specific to this match)
+    article = data.get("article") or {}
+    for img in article.get("images") or []:
+        u = img.get("url")
+        if u:
+            candidates.append(u)
+    # 2. Highlight video thumbnails (specific to this match)
+    for vid in data.get("videos") or []:
+        u = vid.get("thumbnail")
+        if u:
+            candidates.append(u)
+    # 3. Related news article images — only if headline mentions home or away team
+    keys = [k.lower() for k in (home_name, away_name) if k and len(k) >= 3]
+    news = data.get("news") or {}
+    for art in news.get("articles") or []:
+        hl = (art.get("headline") or "").lower()
+        if keys and not any(k in hl for k in keys):
+            continue
+        for img in art.get("images") or []:
+            u = img.get("url")
+            if u:
+                candidates.append(u)
+    # 4. Venue photo fallback
+    venue = (data.get("gameInfo") or {}).get("venue") or {}
+    for img in venue.get("images") or []:
+        u = img.get("href") or img.get("url")
+        if u:
+            candidates.append(u)
+
+    return candidates[0] if candidates else ""
+
+
 def build_card_html(m: Dict[str, Any], logo90_uri: str, date_label: str) -> str:
     home_logo_uri = fetch_image_data_uri(m["home_logo"])
     away_logo_uri = fetch_image_data_uri(m["away_logo"])
+    photo_url = fetch_match_photo_url(
+        m.get("league_slug", ""),
+        m.get("id", ""),
+        m.get("home_name", ""),
+        m.get("away_name", ""),
+    )
+    photo_uri = fetch_image_data_uri(photo_url) if photo_url else ""
 
     max_scorers = max(len(m["home_scorers"]), len(m["away_scorers"]), 1)
-    scorer_font = 25 if max_scorers <= 4 else (21 if max_scorers <= 6 else 18)
+    scorer_font = 24 if max_scorers <= 3 else (21 if max_scorers <= 5 else 18)
 
-    def render_scorers(items: List[str], align: str) -> str:
+    def render_scorers(items: List[str]) -> str:
         if not items:
-            return f'<div class="scorer-empty" style="text-align:{align}">—</div>'
-        rows = "".join(f'<div class="scorer-line">{html.escape(s)}</div>' for s in items[:8])
-        return f'<div class="scorer-list" style="text-align:{align};font-size:{scorer_font}px">{rows}</div>'
+            return ""
+        rows = "".join(f'<div class="scorer-line">{html.escape(s)}</div>' for s in items[:6])
+        return f'<div class="scorer-list" style="font-size:{scorer_font}px">{rows}</div>'
 
-    h_win_cls = "winner" if m["home_winner"] else ""
-    a_win_cls = "winner" if m["away_winner"] else ""
+    extra_badge = (
+        f'<div class="extra-pill">{html.escape(m["status_badge"])}</div>'
+        if m["status_badge"] != "FT"
+        else ""
+    )
+
+    bg_markup = (
+        f'<img class="bg-photo" src="{photo_uri}" />'
+        if photo_uri
+        else f'<div class="bg-fallback"><div class="bg-left"></div><div class="halftone"></div></div>'
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="vi">
@@ -331,7 +394,7 @@ def build_card_html(m: Dict[str, Any], logo90_uri: str, date_label: str) -> str:
 <meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,700;0,800;0,900;1,700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
@@ -339,7 +402,7 @@ def build_card_html(m: Dict[str, Any], logo90_uri: str, date_label: str) -> str:
     height: 1080px;
     overflow: hidden;
     font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: #0D1117;
+    background: #080A0F;
     color: #FFFFFF;
   }}
   .card {{
@@ -347,43 +410,59 @@ def build_card_html(m: Dict[str, Any], logo90_uri: str, date_label: str) -> str:
     width: 1080px;
     height: 1080px;
     overflow: hidden;
-    background: {m['away_color']};
+    background: #080A0F;
   }}
-  /* Diagonal club-color split */
+  /* Full-bleed real match action photo */
+  .bg-photo {{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    z-index: 1;
+  }}
+  /* Fallback club-color split when no match photo is available */
+  .bg-fallback {{
+    position: absolute;
+    inset: 0;
+    background: {m['away_color']};
+    z-index: 1;
+  }}
   .bg-left {{
     position: absolute;
     inset: 0;
     background: {m['home_color']};
     clip-path: polygon(0 0, 58% 0, 42% 100%, 0 100%);
   }}
-  /* Vignette + readability overlay */
-  .bg-scrim {{
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 50% 42%, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.62) 88%),
-      linear-gradient(180deg, rgba(10,12,18,0.68) 0%, rgba(10,12,18,0.18) 32%, rgba(10,12,18,0.82) 74%, rgba(8,10,15,0.96) 100%);
-  }}
-  /* 90+ Halftone dot texture */
   .halftone {{
     position: absolute;
     inset: 0;
     background-image: radial-gradient(rgba(255,255,255,0.12) 2px, transparent 2.2px);
     background-size: 24px 24px;
-    opacity: 0.55;
+    opacity: 0.5;
   }}
-  /* Subtle pitch geometry watermark */
-  .pitch-wm {{
+  /* Smooth bottom dark fade so upper 60% player photo stays crisp & bright */
+  .scrim {{
     position: absolute;
     inset: 0;
-    opacity: 0.14;
+    z-index: 2;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.28) 0%,
+      rgba(0, 0, 0, 0.0) 18%,
+      rgba(0, 0, 0, 0.04) 46%,
+      rgba(0, 0, 0, 0.72) 66%,
+      rgba(0, 0, 0, 0.94) 84%,
+      rgba(0, 0, 0, 0.99) 100%
+    );
   }}
-  /* Top bar */
+  /* Top-right 90+ channel badge + subtle top-left league pill */
   .top-bar {{
     position: absolute;
-    top: 48px;
-    left: 56px;
-    right: 56px;
+    top: 36px;
+    left: 44px;
+    right: 44px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -392,191 +471,136 @@ def build_card_html(m: Dict[str, Any], logo90_uri: str, date_label: str) -> str:
   .league-pill {{
     display: inline-flex;
     align-items: center;
-    gap: 14px;
-    background: rgba(12, 15, 22, 0.84);
-    border-left: 8px solid {m['league_accent']};
-    padding: 14px 28px;
+    background: rgba(8, 10, 15, 0.68);
+    backdrop-filter: blur(6px);
+    border-left: 6px solid {m['league_accent']};
+    padding: 10px 22px;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 800;
-    font-size: 28px;
-    letter-spacing: 3px;
+    font-size: 22px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+    color: #FFFFFF;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
   }}
   .logo90 {{
-    width: 96px;
-    height: 96px;
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
   }}
-  /* Main scoreboard row */
-  .board {{
+  /* Bottom scoreboard overlay (clean editorial style) */
+  .bottom-board {{
     position: absolute;
-    top: 230px;
-    left: 48px;
-    right: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    left: 44px;
+    right: 44px;
+    bottom: 48px;
     z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr 240px 1fr;
+    align-items: start;
+    gap: 12px;
   }}
   .team-col {{
-    width: 340px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
   }}
-  .crest-ring {{
-    width: 224px;
-    height: 224px;
+  .crest-circle {{
+    width: 214px;
+    height: 214px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.12);
-    border: 4px solid rgba(255,255,255,0.28);
-    backdrop-filter: blur(8px);
+    background: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 18px 42px rgba(0,0,0,0.48);
-    margin-bottom: 24px;
-  }}
-  .team-col.winner .crest-ring {{
-    border-color: #FBBF24;
-    box-shadow: 0 0 36px rgba(251, 191, 36, 0.42), 0 18px 42px rgba(0,0,0,0.48);
+    box-shadow: 0 0 0 6px rgba(255,255,255,0.22), 0 18px 40px rgba(0,0,0,0.72);
+    margin-bottom: 18px;
   }}
   .crest-img {{
-    width: 164px;
-    height: 164px;
+    width: 158px;
+    height: 158px;
     object-fit: contain;
-    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.35));
   }}
   .team-name {{
-    font-size: 36px;
+    font-size: 38px;
     font-weight: 800;
-    line-height: 1.18;
-    text-shadow: 0 4px 16px rgba(0,0,0,0.65);
-    max-width: 330px;
+    line-height: 1.15;
+    color: #FFFFFF;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.9);
+    margin-bottom: 8px;
+    max-width: 360px;
+  }}
+  .scorer-list {{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 700;
+    color: #E5E7EB;
+    line-height: 1.28;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.95);
   }}
   .score-col {{
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-width: 280px;
-    margin-top: -54px;
+    padding-top: 44px;
   }}
-  .ft-pill {{
+  .extra-pill {{
     background: #C62828;
     color: #FFFFFF;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 800;
-    font-size: 24px;
-    letter-spacing: 4px;
-    padding: 8px 24px;
+    font-size: 20px;
+    letter-spacing: 2px;
+    padding: 4px 16px;
     border-radius: 999px;
-    margin-bottom: 18px;
-    box-shadow: 0 8px 20px rgba(198,40,40,0.45);
+    margin-bottom: 8px;
+    box-shadow: 0 4px 14px rgba(198,40,40,0.55);
   }}
   .score-digits {{
     display: flex;
     align-items: center;
-    gap: 20px;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 800;
-    font-size: 132px;
+    justify-content: center;
+    gap: 14px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 900;
+    font-size: 118px;
     line-height: 1;
-    text-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    color: #FFFFFF;
+    text-shadow: 0 8px 28px rgba(0,0,0,0.95);
+    white-space: nowrap;
   }}
   .score-dash {{
-    color: rgba(255,255,255,0.55);
-    font-size: 96px;
+    font-size: 88px;
+    color: #FFFFFF;
+    opacity: 0.9;
   }}
-  /* Scorers panel */
-  .scorers-box {{
-    position: absolute;
-    left: 56px;
-    right: 56px;
-    bottom: 108px;
-    min-height: 230px;
-    max-height: 285px;
-    background: rgba(12, 15, 22, 0.78);
-    border: 2px solid rgba(255,255,255,0.14);
-    border-radius: 20px;
-    padding: 26px 40px;
-    display: grid;
-    grid-template-columns: 1fr 2px 1fr;
-    gap: 28px;
-    align-items: center;
-    z-index: 5;
-  }}
-  .divider {{
-    width: 2px;
-    height: 100%;
-    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.28), transparent);
-  }}
-  .scorer-list {{
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-weight: 700;
-    color: #F3F4F6;
-    line-height: 1.32;
-  }}
-  .scorer-empty {{
-    font-size: 28px;
-    color: rgba(255,255,255,0.3);
-    font-weight: 700;
-  }}
-  /* Footer */
-  .footer {{
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 76px;
-    background: #0A0C10;
-    border-top: 2px solid rgba(255,255,255,0.12);
-    padding: 0 56px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 700;
-    font-size: 22px;
-    letter-spacing: 3px;
-    color: #9CA3AF;
-    z-index: 6;
-  }}
-  .footer-brand {{ color: #FFFFFF; }}
-  .footer-brand span {{ color: #EF4444; }}
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="bg-left"></div>
-    <div class="halftone"></div>
-    <svg class="pitch-wm" viewBox="0 0 1080 1080">
-      <line x1="540" y1="0" x2="540" y2="1080" stroke="#FFFFFF" stroke-width="4" />
-      <circle cx="540" cy="430" r="180" fill="none" stroke="#FFFFFF" stroke-width="4" />
-      <circle cx="540" cy="430" r="10" fill="#FFFFFF" />
-    </svg>
-    <div class="bg-scrim"></div>
+    {bg_markup}
+    <div class="scrim"></div>
 
     <div class="top-bar">
       <div class="league-pill">{html.escape(m['league_name'])}</div>
       {f'<img class="logo90" src="{logo90_uri}" />' if logo90_uri else ''}
     </div>
 
-    <div class="board">
-      <div class="team-col {h_win_cls}">
-        <div class="crest-ring">
+    <div class="bottom-board">
+      <div class="team-col">
+        <div class="crest-circle">
           {f'<img class="crest-img" src="{home_logo_uri}" />' if home_logo_uri else ''}
         </div>
         <div class="team-name">{html.escape(m['home_name'])}</div>
+        {render_scorers(m['home_scorers'])}
       </div>
 
       <div class="score-col">
-        <div class="ft-pill">{html.escape(m['status_badge'])}</div>
+        {extra_badge}
         <div class="score-digits">
           <span>{html.escape(m['home_score'])}</span>
           <span class="score-dash">-</span>
@@ -584,23 +608,13 @@ def build_card_html(m: Dict[str, Any], logo90_uri: str, date_label: str) -> str:
         </div>
       </div>
 
-      <div class="team-col {a_win_cls}">
-        <div class="crest-ring">
+      <div class="team-col">
+        <div class="crest-circle">
           {f'<img class="crest-img" src="{away_logo_uri}" />' if away_logo_uri else ''}
         </div>
         <div class="team-name">{html.escape(m['away_name'])}</div>
+        {render_scorers(m['away_scorers'])}
       </div>
-    </div>
-
-    <div class="scorers-box">
-      {render_scorers(m['home_scorers'], 'right')}
-      <div class="divider"></div>
-      {render_scorers(m['away_scorers'], 'left')}
-    </div>
-
-    <div class="footer">
-      <div class="footer-brand">90<span>+</span> · BÊN KIA BẢNG TỶ SỐ</div>
-      <div>KẾT QUẢ · {html.escape(date_label)}</div>
     </div>
   </div>
 </body>
