@@ -1,1 +1,18 @@
-{"ok": true, "posted": [], "message": "No new finished matches found."}
+{
+  "ok": true,
+  "total_matches": 3,
+  "results": [
+    {
+      "league": "seriea",
+      "post_id": "109774625447799_1108748195554087",
+      "url": "https://facebook.com/109774625447799_1108748195554087",
+      "photos": 2
+    },
+    {
+      "league": "bundesliga",
+      "post_id": "109774625447799_1108748318887408",
+      "url": "https://facebook.com/109774625447799_1108748318887408",
+      "photos": 1
+    }
+  ]
+}
