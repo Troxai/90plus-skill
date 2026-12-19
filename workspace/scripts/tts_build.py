@@ -53,12 +53,19 @@ def synth_edge(text: str, out_wav: str) -> None:
 
 def synth_line(text: str, out_wav: str) -> None:
   global V
+  import time
   if VNTTS_API_KEY and ENGINE != 'edge':
-    try:
-      synth_vntts_api(text, out_wav)
-      return
-    except Exception as e:
-      print(f'[WARN] VNTTS API failed ({e}), falling back...', file=sys.stderr)
+    last_err = None
+    for attempt in range(5):
+      try:
+        synth_vntts_api(text, out_wav)
+        time.sleep(0.5)
+        return
+      except Exception as e:
+        last_err = e
+        print(f'[WARN] VNTTS API attempt {attempt+1}/5 failed ({e}), retrying...', file=sys.stderr)
+        time.sleep(5 * (attempt + 1))
+    print(f'[WARN] VNTTS API failed after 5 attempts ({last_err}), falling back...', file=sys.stderr)
   if os.environ.get('TTS_URL'):
     subprocess.run([
       'curl', '-sS', '-X', 'POST', os.environ['TTS_URL'],

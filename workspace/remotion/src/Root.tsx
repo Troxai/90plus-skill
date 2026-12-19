@@ -9,6 +9,7 @@ import {ARSVideo, ARS_DUR} from './ARS';
 import {BHAVideo, BHA_DUR} from './BHA';
 import {YMLVideo, YML_DUR} from './YML';
 import {CR9Video, CR9_DUR} from './CR9';
+import {MUPVideo, MUP_DUR} from './MUP';
 import {Thumb, ThumbProps} from './Thumbs';
 
 const ARS_THUMB_PROPS: ThumbProps = {
@@ -64,6 +65,20 @@ const CR9_THUMB_PROPS: ThumbProps = {
 	foot2: 'ở tuổi 41!',
 };
 
+const MUP_THUMB_PROPS: ThumbProps = {
+	variant: 'tactical',
+	accent: '#DA291C',
+	kicker: 'HẠNG 19 · 41,3% XUỐNG HẠNG',
+	w1: 'Man United',
+	w2: 'sụp đổ!',
+	r1: 'Pochettino hay',
+	r2: 'hàng thủ 4 năm?',
+	strip: '18 TRẬN KHÔNG SẠCH LƯỚI',
+	fig: 'mup/mup_pochettino.png',
+	foot1: 'Báo động đỏ',
+	foot2: 'trước đại chiến Arsenal',
+};
+
 export const Root: React.FC = () => <>
   <Composition id="MUL" component={MULVideo} durationInFrames={Math.round(MUL_DUR*30)} fps={30} width={1920} height={1080} />
   <Composition id="MU2" component={MU2Video} durationInFrames={Math.round(MU2_DUR*30)} fps={30} width={1080} height={1920} />
@@ -74,6 +89,7 @@ export const Root: React.FC = () => <>
   <Composition id="BHA" component={BHAVideo} durationInFrames={Math.round(BHA_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="YML" component={YMLVideo} durationInFrames={Math.round(YML_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="CR9" component={CR9Video} durationInFrames={Math.round(CR9_DUR*30)} fps={30} width={1080} height={1920} />
+  <Composition id="MUP" component={MUPVideo} durationInFrames={Math.round(MUP_DUR*30)} fps={30} width={1080} height={1920} />
   <Still id="TH-ARS-3x4" component={Thumb} width={1080} height={1440} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-ARS-9x16" component={Thumb} width={1080} height={1920} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-BHA-3x4" component={Thumb} width={1080} height={1440} defaultProps={BHA_THUMB_PROPS} />
@@ -82,4 +98,6 @@ export const Root: React.FC = () => <>
   <Still id="TH-YML-9x16" component={Thumb} width={1080} height={1920} defaultProps={YML_THUMB_PROPS} />
   <Still id="TH-CR9-3x4" component={Thumb} width={1080} height={1440} defaultProps={CR9_THUMB_PROPS} />
   <Still id="TH-CR9-9x16" component={Thumb} width={1080} height={1920} defaultProps={CR9_THUMB_PROPS} />
+  <Still id="TH-MUP-3x4" component={Thumb} width={1080} height={1440} defaultProps={MUP_THUMB_PROPS} />
+  <Still id="TH-MUP-9x16" component={Thumb} width={1080} height={1920} defaultProps={MUP_THUMB_PROPS} />
 </>;
