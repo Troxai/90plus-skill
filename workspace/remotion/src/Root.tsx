@@ -10,6 +10,7 @@ import {BHAVideo, BHA_DUR} from './BHA';
 import {YMLVideo, YML_DUR} from './YML';
 import {CR9Video, CR9_DUR} from './CR9';
 import {MUPVideo, MUP_DUR} from './MUP';
+import {MCIVideo, MCI_DUR} from './MCI';
 import {Thumb, ThumbProps} from './Thumbs';
 
 const ARS_THUMB_PROPS: ThumbProps = {
@@ -79,6 +80,22 @@ const MUP_THUMB_PROPS: ThumbProps = {
 	foot2: 'trước đại chiến Arsenal',
 };
 
+const MCI_THUMB_PROPS: ThumbProps = {
+	variant: 'versus',
+	accent: '#1E6091',
+	accent2: '#7F1D1D',
+	kicker: 'MAN CITY · 19/12/2026',
+	w1: 'Haaland',
+	w2: 'vs Gigio',
+	r1: '151 G+A',
+	r2: '· 5 lỗi?',
+	strip: 'THIÊN TÀI HAY THẢM HỌA?',
+	fig: 'mci/mci_haaland.png',
+	fig2: 'mci/mci_donnarumma.png',
+	foot1: 'Cùng một trận thắng Hull 2–1,',
+	foot2: 'hai thái cực điên rồ!',
+};
+
 export const Root: React.FC = () => <>
   <Composition id="MUL" component={MULVideo} durationInFrames={Math.round(MUL_DUR*30)} fps={30} width={1920} height={1080} />
   <Composition id="MU2" component={MU2Video} durationInFrames={Math.round(MU2_DUR*30)} fps={30} width={1080} height={1920} />
@@ -90,6 +107,7 @@ export const Root: React.FC = () => <>
   <Composition id="YML" component={YMLVideo} durationInFrames={Math.round(YML_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="CR9" component={CR9Video} durationInFrames={Math.round(CR9_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="MUP" component={MUPVideo} durationInFrames={Math.round(MUP_DUR*30)} fps={30} width={1080} height={1920} />
+  <Composition id="MCI" component={MCIVideo} durationInFrames={Math.round(MCI_DUR*30)} fps={30} width={1080} height={1920} />
   <Still id="TH-ARS-3x4" component={Thumb} width={1080} height={1440} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-ARS-9x16" component={Thumb} width={1080} height={1920} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-BHA-3x4" component={Thumb} width={1080} height={1440} defaultProps={BHA_THUMB_PROPS} />
@@ -100,4 +118,6 @@ export const Root: React.FC = () => <>
   <Still id="TH-CR9-9x16" component={Thumb} width={1080} height={1920} defaultProps={CR9_THUMB_PROPS} />
   <Still id="TH-MUP-3x4" component={Thumb} width={1080} height={1440} defaultProps={MUP_THUMB_PROPS} />
   <Still id="TH-MUP-9x16" component={Thumb} width={1080} height={1920} defaultProps={MUP_THUMB_PROPS} />
+  <Still id="TH-MCI-3x4" component={Thumb} width={1080} height={1440} defaultProps={MCI_THUMB_PROPS} />
+  <Still id="TH-MCI-9x16" component={Thumb} width={1080} height={1920} defaultProps={MCI_THUMB_PROPS} />
 </>;
