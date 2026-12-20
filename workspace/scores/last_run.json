@@ -4,27 +4,48 @@
   "results": [
     {
       "league": "epl",
-      "post_id": "109774625447799_1109844345444472",
-      "url": "https://facebook.com/109774625447799_1109844345444472",
-      "photos": 5
+      "dry_run": true,
+      "photos": [
+        "workspace/scores/out/epl_401879203.png",
+        "workspace/scores/out/epl_401878740.png",
+        "workspace/scores/out/epl_401879201.png",
+        "workspace/scores/out/epl_401879199.png",
+        "workspace/scores/out/epl_401879200.png"
+      ],
+      "caption": "KẾT QUẢ NGOẠI HẠNG ANH RẠNG SÁNG NAY! 🔥⚽\n\n⚽ Brentford 1 - 4 Newcastle\n⚽ Bournemouth 1 - 1 Coventry\n⚽ Leeds 3 - 0 Fulham\n⚽ Man City 2 - 1 Hull\n⚽ Liverpool 2 - 1 Spurs\n\nAnh em ấn tượng nhất với trận đấu nào đêm qua? Bình luận bên dưới nhé! 👇\n\n#90plus #NgoaiHangAnh #PremierLeague #BongDa"
     },
     {
       "league": "laliga",
-      "post_id": "109774625447799_1109844808777759",
-      "url": "https://facebook.com/109774625447799_1109844808777759",
-      "photos": 4
+      "dry_run": true,
+      "photos": [
+        "workspace/scores/out/laliga_401882758.png",
+        "workspace/scores/out/laliga_401882757.png",
+        "workspace/scores/out/laliga_401882760.png",
+        "workspace/scores/out/laliga_401882762.png"
+      ],
+      "caption": "KẾT QUẢ LA LIGA RẠNG SÁNG NAY! 🇪🇸⚽\n\n⚽ Sevilla 4 - 0 Racing\n⚽ Valencia 0 - 2 Espanyol\n⚽ Osasuna 1 - 3 Villarreal\n⚽ Barcelona 3 - 0 Real Sociedad\n\nAnh em ấn tượng nhất với trận đấu nào đêm qua? Bình luận bên dưới nhé! 👇\n\n#90plus #LaLiga #BongDaTayBanNha #BongDa"
     },
     {
       "league": "seriea",
-      "post_id": "109774625447799_1109845198777720",
-      "url": "https://facebook.com/109774625447799_1109845198777720",
-      "photos": 3
+      "dry_run": true,
+      "photos": [
+        "workspace/scores/out/seriea_401874973.png",
+        "workspace/scores/out/seriea_401875044.png",
+        "workspace/scores/out/seriea_401874813.png"
+      ],
+      "caption": "KẾT QUẢ SERIE A RẠNG SÁNG NAY! 🇮🇹⚽\n\n⚽ Sassuolo 4 - 1 Parma\n⚽ Milan 1 - 1 Como\n⚽ AS Roma 0 - 3 Juventus\n\nAnh em ấn tượng nhất với trận đấu nào đêm qua? Bình luận bên dưới nhé! 👇\n\n#90plus #SerieA #BongDaY #BongDa"
     },
     {
       "league": "bundesliga",
-      "post_id": "109774625447799_1109845605444346",
-      "url": "https://facebook.com/109774625447799_1109845605444346",
-      "photos": 5
+      "dry_run": true,
+      "photos": [
+        "workspace/scores/out/bundesliga_401884698.png",
+        "workspace/scores/out/bundesliga_401884696.png",
+        "workspace/scores/out/bundesliga_401884695.png",
+        "workspace/scores/out/bundesliga_401884692.png",
+        "workspace/scores/out/bundesliga_401884699.png"
+      ],
+      "caption": "KẾT QUẢ BUNDESLIGA RẠNG SÁNG NAY! 🇩🇪⚽\n\n⚽ Leverkusen 4 - 1 Frankfurt\n⚽ Augsburg 3 - 2 Paderborn\n⚽ Mainz 2 - 2 Cologne\n⚽ Elversberg 1 - 1 Hamburg\n⚽ RB Leipzig 2 - 0 Dortmund\n\nAnh em ấn tượng nhất với trận đấu nào đêm qua? Bình luận bên dưới nhé! 👇\n\n#90plus #Bundesliga #BongDaDuc #BongDa"
     }
   ]
 }
