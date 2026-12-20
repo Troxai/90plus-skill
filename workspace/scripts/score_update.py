@@ -310,6 +310,104 @@ def fetch_matches_for_league(league: Dict[str, Any], dates: List[str]) -> List[D
     return matches
 
 
+_BAD_PHOTO_KEYWORDS = (
+    # Logos, graphics, icons, placeholders
+    "logo", "favicon", "default", "placeholder", "avatar", "icon",
+    "crest", "badge", "emblem", "shield", "flag", "lineup", "formation",
+    "infographic", "scorecard", "graphic", "banner", "template",
+    # Watermarked stock sites
+    "shutterstock", "alamy", "istockphoto", "dreamstime", "123rf",
+    "depositphotos", "vecteezy",
+    # Empty stadium / pitch / venue shots (we want players in action)
+    "stadium", "arena", "venue", "pitch", "empty-seats", "empty_seats",
+    "stands", "tribune", "exterior", "aerial", "drone", "mestalla",
+    "red-bull-arena", "floodlight", "turf",
+)
+
+_TEAM_ALIASES: Dict[str, List[str]] = {
+    "cologne": ["cologne", "koln", "fc koln"],
+    "rb leipzig": ["leipzig", "rb leipzig"],
+    "bayern munich": ["bayern"],
+    "borussia dortmund": ["dortmund", "bvb"],
+    "bayer leverkusen": ["leverkusen"],
+    "eintracht frankfurt": ["frankfurt"],
+    "hamburger sv": ["hamburg", "hsv"],
+    "hamburg": ["hamburg", "hsv"],
+    "real sociedad": ["sociedad"],
+    "atletico madrid": ["atletico"],
+    "athletic club": ["athletic", "bilbao"],
+    "inter milan": ["inter"],
+    "ac milan": ["milan"],
+    "manchester united": ["man united", "manchester united", "man utd"],
+    "manchester city": ["man city", "manchester city"],
+    "tottenham hotspur": ["tottenham", "spurs"],
+    "newcastle united": ["newcastle"],
+    "west ham united": ["west ham"],
+    "wolverhampton wanderers": ["wolves", "wolverhampton"],
+    "nottingham forest": ["forest", "nottingham"],
+    "paris saint-germain": ["psg", "paris"],
+}
+
+_BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
+
+def _strip_accents(text: str) -> str:
+    import unicodedata
+
+    nfkd = unicodedata.normalize("NFKD", text or "")
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch)).lower()
+
+
+def _team_match_tokens(team_name: str) -> List[str]:
+    norm = _strip_accents(team_name).strip()
+    if not norm:
+        return []
+    if norm in _TEAM_ALIASES:
+        return _TEAM_ALIASES[norm]
+    tokens = [norm]
+    parts = [p for p in norm.split() if len(p) >= 3 and p not in ("fc", "cf", "sc", "sv", "rb", "ac", "as", "real", "club", "de", "la", "el")]
+    if parts:
+        tokens.append(parts[-1])
+        if parts[0] != parts[-1]:
+            tokens.append(parts[0])
+    return list(dict.fromkeys(tokens))
+
+
+def _is_bad_photo(url: str, meta_text: str = "") -> bool:
+    u = (url or "").lower()
+    if not u.startswith(("http://", "https://")):
+        return True
+    if u.endswith((".svg", ".gif", ".ico")):
+        return True
+    combined = f"{u} {_strip_accents(meta_text)}"
+    return any(kw in combined for kw in _BAD_PHOTO_KEYWORDS)
+
+
+def _validate_image_url(url: str, headers: Dict[str, str], min_bytes: int = 35_000) -> bool:
+    if _is_bad_photo(url):
+        return False
+    try:
+        ir = requests.get(url, headers=headers, timeout=10)
+        ctype = ir.headers.get("Content-Type", "").lower()
+        if (
+            ir.ok
+            and len(ir.content) >= min_bytes
+            and "image/" in ctype
+            and "svg" not in ctype
+            and "gif" not in ctype
+        ):
+            return True
+    except Exception:
+        pass
+    return False
+
+
 def _extract_og_image(article_url: str, headers: Dict[str, str]) -> str:
     """Fetch a news article URL and extract its og:image / twitter:image meta tag."""
     import re
@@ -337,15 +435,8 @@ def _extract_og_image(article_url: str, headers: Dict[str, str]) -> str:
         m = re.search(pat, text, re.IGNORECASE)
         if m:
             u = html.unescape(m.group(1)).strip()
-            ul = u.lower()
-            if any(b in ul for b in ("logo", "favicon", "default", "placeholder", "avatar", "icon")):
-                continue
-            try:
-                ir = requests.get(u, headers=headers, timeout=10)
-                if ir.ok and len(ir.content) >= 40_000 and "image/" in ir.headers.get("Content-Type", "").lower():
-                    return u
-            except Exception:
-                continue
+            if _validate_image_url(u, headers):
+                return u
     return ""
 
 
@@ -354,42 +445,104 @@ def _search_match_news_photo(home_name: str, away_name: str, year: str) -> str:
     import urllib.parse
     import xml.etree.ElementTree as ET
 
-    headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-        ),
-        "Accept-Language": "en-US,en;q=0.9",
-    }
+    h_tokens = _team_match_tokens(home_name)
+    a_tokens = _team_match_tokens(away_name)
+    bad_article_hints = (
+        "prediction", "preview", "odds", "lineup", "live stream",
+        "how to watch", "sofascore", "fotmob", "flashscore", "whoscored",
+        "livescore", "tickets", "stadium",
+    )
+
     q = f"{home_name} {away_name} {year}"
     rss_url = f"https://www.bing.com/news/search?q={urllib.parse.quote(q)}&format=rss"
     try:
-        r = requests.get(rss_url, headers=headers, timeout=15)
+        r = requests.get(rss_url, headers=_BROWSER_HEADERS, timeout=15)
         if not r.ok:
             return ""
         root = ET.fromstring(r.content)
     except Exception:
         return ""
 
-    h_key = home_name.lower().split()[0] if home_name else ""
-    a_key = away_name.lower().split()[0] if away_name else ""
-
-    bad_article_hints = ("prediction", "preview", "odds", "lineup", "live stream", "how to watch", "sofascore", "fotmob", "flashscore", "whoscored", "livescore")
     items = root.findall(".//item")
-    for item in items[:12]:
-        title = (item.findtext("title") or "").lower()
+    for item in items[:15]:
+        title_raw = item.findtext("title") or ""
+        title = _strip_accents(title_raw)
         link = (item.findtext("link") or "").strip()
         if not link:
             continue
         if any(b in title or b in link.lower() for b in bad_article_hints):
             continue
-        # Ensure the news article is actually about this match (mentions both teams)
-        if h_key and a_key and not (h_key in title and a_key in title):
-            continue
-        img_url = _extract_og_image(link, headers)
+        # Ensure the news article mentions both teams (using accent-insensitive aliases)
+        if h_tokens and a_tokens:
+            has_h = any(t in title for t in h_tokens)
+            has_a = any(t in title for t in a_tokens)
+            if not (has_h and has_a):
+                continue
+        img_url = _extract_og_image(link, _BROWSER_HEADERS)
         if img_url:
             return img_url
     return ""
+
+
+def _search_bing_images(query: str, max_candidates: int = 12) -> str:
+    """Search Bing Images (large photos only) and return the first valid player/action photo URL."""
+    import re
+    import urllib.parse
+
+    url = (
+        "https://www.bing.com/images/search"
+        f"?q={urllib.parse.quote(query)}"
+        "&qft=+filterui:imagesize-large+filterui:photo-photo"
+        "&form=IRFLTR"
+    )
+    try:
+        r = requests.get(url, headers=_BROWSER_HEADERS, timeout=15)
+        if not r.ok:
+            return ""
+        page_html = r.text
+    except Exception:
+        return ""
+
+    # Bing embeds image metadata JSON in m="{...&quot;murl&quot;:&quot;https://...&quot;...}"
+    matches = re.findall(r'murl&quot;:&quot;(https?://[^&]+?)&quot;', page_html)
+    seen = set()
+    for raw_u in matches[:max_candidates]:
+        u = html.unescape(raw_u).strip()
+        if u in seen:
+            continue
+        seen.add(u)
+        if _validate_image_url(u, _BROWSER_HEADERS):
+            return u
+    return ""
+
+
+def _pick_top_scorer(m: Dict[str, Any]) -> Tuple[str, str]:
+    """Return (player_name, team_name) for the most prominent goalscorer in the match."""
+    import re
+
+    candidates: List[Tuple[int, str, str]] = []
+    # Prefer winning team's scorers first
+    sides = (
+        [(m.get("home_scorers") or [], m.get("home_name", ""), 2 if m.get("home_winner") else 1)]
+        + [(m.get("away_scorers") or [], m.get("away_name", ""), 2 if m.get("away_winner") else 1)]
+    )
+    for scorers, team_name, team_weight in sides:
+        for entry in scorers:
+            if "(OG)" in entry:
+                continue
+            # Entry looks like "G. Mikautadze 31', 35'" or "Raphinha 1', 5'"
+            name_part = re.sub(r"\s+\d+.*$", "", entry).strip()
+            # Strip leading initial like "G. " so search uses surname
+            name_clean = re.sub(r"^[A-Z]\.\s+", "", name_part).strip()
+            if len(name_clean) < 3:
+                continue
+            goal_count = entry.count("'") or 1
+            candidates.append((goal_count * 10 + team_weight, name_clean, team_name))
+
+    if not candidates:
+        return "", ""
+    candidates.sort(key=lambda x: x[0], reverse=True)
+    return candidates[0][1], candidates[0][2]
 
 
 def fetch_match_photo_url(m: Dict[str, Any]) -> str:
@@ -399,8 +552,9 @@ def fetch_match_photo_url(m: Dict[str, Any]) -> str:
     home_name = m.get("home_name", "")
     away_name = m.get("away_name", "")
     year = (m.get("date_iso") or "")[:4] or "2026"
+    label = f"{home_name} vs {away_name}"
 
-    # 1. Official ESPN match recap article photo (always specific to this match)
+    # 1. Official ESPN match summary (article images -> related news -> video thumbnails)
     if league_slug and event_id:
         url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league_slug}/summary?event={event_id}"
         try:
@@ -409,17 +563,58 @@ def fetch_match_photo_url(m: Dict[str, Any]) -> str:
                 data = r.json()
                 article = data.get("article") or {}
                 for img in article.get("images") or []:
-                    u = img.get("url")
-                    if u and (img.get("width") or 800) >= 600:
+                    u = img.get("url") or ""
+                    meta = f"{img.get('name', '')} {img.get('caption', '')} {img.get('alt', '')}"
+                    if u and (img.get("width") or 800) >= 600 and not _is_bad_photo(u, meta):
+                        print(f"[PHOTO] {label}: ESPN article -> {u}", file=sys.stderr)
+                        return u
+                # Related news articles in summary
+                news = data.get("news") or {}
+                for na in (news.get("articles") or []) if isinstance(news, dict) else []:
+                    for img in na.get("images") or []:
+                        u = img.get("url") or ""
+                        meta = f"{img.get('name', '')} {img.get('caption', '')} {na.get('headline', '')}"
+                        if u and (img.get("width") or 800) >= 600 and not _is_bad_photo(u, meta):
+                            print(f"[PHOTO] {label}: ESPN news -> {u}", file=sys.stderr)
+                            return u
+                # Highlight video thumbnail in summary
+                for vid in data.get("videos") or []:
+                    u = vid.get("thumbnail") or ""
+                    meta = f"{vid.get('headline', '')} {vid.get('description', '')}"
+                    if u and not _is_bad_photo(u, meta):
+                        print(f"[PHOTO] {label}: ESPN video -> {u}", file=sys.stderr)
                         return u
         except Exception:
             pass
 
-    # 2. Real match-report og:image via Bing News RSS (both teams must appear in headline)
+    # 2. Real match-report og:image via Bing News RSS (accent-insensitive + team aliases)
     found = _search_match_news_photo(home_name, away_name, year)
     if found:
+        print(f"[PHOTO] {label}: Bing News -> {found}", file=sys.stderr)
         return found
 
+    # 3. Bing Images: match action photo
+    found = _search_bing_images(f"{home_name} vs {away_name} {year} football match players")
+    if found:
+        print(f"[PHOTO] {label}: Bing Images (match) -> {found}", file=sys.stderr)
+        return found
+
+    # 4. Bing Images: top goalscorer action/celebration photo
+    scorer_name, scorer_team = _pick_top_scorer(m)
+    if scorer_name and scorer_team:
+        found = _search_bing_images(f"{scorer_name} {scorer_team} football goal celebration")
+        if found:
+            print(f"[PHOTO] {label}: Bing Images (scorer {scorer_name}) -> {found}", file=sys.stderr)
+            return found
+
+    # 5. Bing Images: winning or home team players action photo
+    primary_team = away_name if m.get("away_winner") else home_name
+    found = _search_bing_images(f"{primary_team} football players match {year}")
+    if found:
+        print(f"[PHOTO] {label}: Bing Images (team {primary_team}) -> {found}", file=sys.stderr)
+        return found
+
+    print(f"[PHOTO] {label}: FALLBACK gradient (no photo found)", file=sys.stderr)
     return ""
 
 
