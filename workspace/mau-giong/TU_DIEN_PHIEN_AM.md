@@ -36,3 +36,17 @@ Quy tắc: viết âm tiết tiếng Việt cách nhau, không dùng gạch nố
 | Ronaldo | Rô nan đô |
 | Pelé | Pê lê |
 | VAR | Vi Ây A |
+| Manchester City | Man Chét xơ Xì ti / Man Xì ti |
+| Erling Haaland | Ớc ling Ha lân |
+| Gianluigi Donnarumma | Gian lui gi Đô na ru ma |
+| Enzo Maresca | En xô Ma rét xca |
+| Alan Shearer | A lân Si rơ |
+| Hull City | Hân Xì ti |
+| Gerónimo Rulli | Hê rô ni mô Ru li |
+| James Trafford | Giêm Tra phót |
+| RB Leipzig | A Bi Lai xích |
+| Newcastle | Niu cát xồ |
+| Pep Guardiola | Pép Goác đi ô la |
+| Etihad | E ti hát |
+| PSG | Pê Ét Giê |
+
