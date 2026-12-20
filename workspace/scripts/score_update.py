@@ -554,7 +554,7 @@ def fetch_match_photo_url(m: Dict[str, Any]) -> str:
     year = (m.get("date_iso") or "")[:4] or "2026"
     label = f"{home_name} vs {away_name}"
 
-    # 1. Official ESPN match summary (article images -> related news -> video thumbnails)
+    # 1. Official ESPN match summary (match-specific recap article only)
     if league_slug and event_id:
         url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league_slug}/summary?event={event_id}"
         try:
@@ -567,22 +567,6 @@ def fetch_match_photo_url(m: Dict[str, Any]) -> str:
                     meta = f"{img.get('name', '')} {img.get('caption', '')} {img.get('alt', '')}"
                     if u and (img.get("width") or 800) >= 600 and not _is_bad_photo(u, meta):
                         print(f"[PHOTO] {label}: ESPN article -> {u}", file=sys.stderr)
-                        return u
-                # Related news articles in summary
-                news = data.get("news") or {}
-                for na in (news.get("articles") or []) if isinstance(news, dict) else []:
-                    for img in na.get("images") or []:
-                        u = img.get("url") or ""
-                        meta = f"{img.get('name', '')} {img.get('caption', '')} {na.get('headline', '')}"
-                        if u and (img.get("width") or 800) >= 600 and not _is_bad_photo(u, meta):
-                            print(f"[PHOTO] {label}: ESPN news -> {u}", file=sys.stderr)
-                            return u
-                # Highlight video thumbnail in summary
-                for vid in data.get("videos") or []:
-                    u = vid.get("thumbnail") or ""
-                    meta = f"{vid.get('headline', '')} {vid.get('description', '')}"
-                    if u and not _is_bad_photo(u, meta):
-                        print(f"[PHOTO] {label}: ESPN video -> {u}", file=sys.stderr)
                         return u
         except Exception:
             pass
