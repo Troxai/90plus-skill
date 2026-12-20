@@ -450,7 +450,7 @@ def _search_match_news_photo(home_name: str, away_name: str, year: str) -> str:
     bad_article_hints = (
         "prediction", "preview", "odds", "lineup", "live stream",
         "how to watch", "sofascore", "fotmob", "flashscore", "whoscored",
-        "livescore", "tickets", "stadium",
+        "livescore", "tickets",
     )
 
     q = f"{home_name} {away_name} {year}"
@@ -484,8 +484,16 @@ def _search_match_news_photo(home_name: str, away_name: str, year: str) -> str:
     return ""
 
 
-def _search_bing_images(query: str, max_candidates: int = 12) -> str:
-    """Search Bing Images (large photos only) and return the first valid player/action photo URL."""
+_NON_PHOTO_DOMAINS_OR_TERMS = (
+    "wallpaper", "artstation", "deviantart", "pinterest", "freepik",
+    "pngtree", "clipart", "vector", "illustration", "cartoon", "anime",
+    "fantasy", "warrior", "spartan", "midjourney", "fc25", "fc26",
+    "ea-sports", "efootball", "fifa-2", "pes-",
+)
+
+
+def _search_bing_images(query: str, required_tokens: Optional[List[str]] = None, max_candidates: int = 15) -> str:
+    """Search Bing Images (large photos only) and return the first valid, relevant player/action photo URL."""
     import re
     import urllib.parse
 
@@ -503,14 +511,26 @@ def _search_bing_images(query: str, max_candidates: int = 12) -> str:
     except Exception:
         return ""
 
-    # Bing embeds image metadata JSON in m="{...&quot;murl&quot;:&quot;https://...&quot;...}"
-    matches = re.findall(r'murl&quot;:&quot;(https?://[^&]+?)&quot;', page_html)
+    # Bing embeds image metadata JSON in m="{...&quot;murl&quot;:&quot;...&quot;...&quot;t&quot;:&quot;...&quot;...}"
+    blobs = re.findall(r'm="(\{[^"]*&quot;murl&quot;[^"]*\})"', page_html)
     seen = set()
-    for raw_u in matches[:max_candidates]:
-        u = html.unescape(raw_u).strip()
-        if u in seen:
+    req_toks = [_strip_accents(t) for t in (required_tokens or []) if t]
+    for raw_blob in blobs[:max_candidates]:
+        try:
+            meta = json.loads(html.unescape(raw_blob))
+        except Exception:
+            continue
+        u = (meta.get("murl") or "").strip()
+        if not u or u in seen:
             continue
         seen.add(u)
+        title_and_page = _strip_accents(f"{meta.get('t', '')} {meta.get('purl', '')} {u}")
+        if any(bad in title_and_page for bad in _NON_PHOTO_DOMAINS_OR_TERMS):
+            continue
+        if _is_bad_photo(u, title_and_page):
+            continue
+        if req_toks and not any(t in title_and_page for t in req_toks):
+            continue
         if _validate_image_url(u, _BROWSER_HEADERS):
             return u
     return ""
@@ -578,7 +598,8 @@ def fetch_match_photo_url(m: Dict[str, Any]) -> str:
         return found
 
     # 3. Bing Images: match action photo
-    found = _search_bing_images(f"{home_name} vs {away_name} {year} football match players")
+    match_tokens = _team_match_tokens(home_name) + _team_match_tokens(away_name)
+    found = _search_bing_images(f"{home_name} vs {away_name} {year} football match players", required_tokens=match_tokens)
     if found:
         print(f"[PHOTO] {label}: Bing Images (match) -> {found}", file=sys.stderr)
         return found
@@ -586,14 +607,15 @@ def fetch_match_photo_url(m: Dict[str, Any]) -> str:
     # 4. Bing Images: top goalscorer action/celebration photo
     scorer_name, scorer_team = _pick_top_scorer(m)
     if scorer_name and scorer_team:
-        found = _search_bing_images(f"{scorer_name} {scorer_team} football goal celebration")
+        scorer_tokens = [scorer_name] + _team_match_tokens(scorer_team)
+        found = _search_bing_images(f"{scorer_name} {scorer_team} football goal celebration", required_tokens=scorer_tokens)
         if found:
             print(f"[PHOTO] {label}: Bing Images (scorer {scorer_name}) -> {found}", file=sys.stderr)
             return found
 
     # 5. Bing Images: winning or home team players action photo
     primary_team = away_name if m.get("away_winner") else home_name
-    found = _search_bing_images(f"{primary_team} football players match {year}")
+    found = _search_bing_images(f"{primary_team} football players match {year}", required_tokens=_team_match_tokens(primary_team))
     if found:
         print(f"[PHOTO] {label}: Bing Images (team {primary_team}) -> {found}", file=sys.stderr)
         return found
