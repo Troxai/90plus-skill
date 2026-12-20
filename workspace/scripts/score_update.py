@@ -511,27 +511,41 @@ def _search_bing_images(query: str, required_tokens: Optional[List[str]] = None,
     except Exception:
         return ""
 
-    # Bing embeds image metadata JSON in m="{...&quot;murl&quot;:&quot;...&quot;...&quot;t&quot;:&quot;...&quot;...}"
-    blobs = re.findall(r'm="(\{[^"]*&quot;murl&quot;[^"]*\})"', page_html)
+    # Extract each m="{...}" block safely without brittle json.loads
+    blocks = re.findall(r'm="(\{[^"]*murl[^"]*\})"', page_html)
+    candidates: List[Tuple[str, str]] = []
     seen = set()
-    req_toks = [_strip_accents(t) for t in (required_tokens or []) if t]
-    for raw_blob in blobs[:max_candidates]:
-        try:
-            meta = json.loads(html.unescape(raw_blob))
-        except Exception:
+    for blk in blocks[: max_candidates * 2]:
+        m_u = re.search(r'murl&quot;:&quot;(https?://[^&]+?)&quot;', blk)
+        if not m_u:
             continue
-        u = (meta.get("murl") or "").strip()
+        u = html.unescape(m_u.group(1)).strip()
         if not u or u in seen:
             continue
         seen.add(u)
-        title_and_page = _strip_accents(f"{meta.get('t', '')} {meta.get('purl', '')} {u}")
-        if any(bad in title_and_page for bad in _NON_PHOTO_DOMAINS_OR_TERMS):
+        m_t = re.search(r'&quot;t&quot;:&quot;([^&]*?)&quot;', blk)
+        m_p = re.search(r'&quot;purl&quot;:&quot;([^&]*?)&quot;', blk)
+        meta_text = _strip_accents(
+            f"{html.unescape(m_t.group(1)) if m_t else ''} "
+            f"{html.unescape(m_p.group(1)) if m_p else ''} {u}"
+        )
+        if any(bad in meta_text for bad in _NON_PHOTO_DOMAINS_OR_TERMS):
             continue
-        if _is_bad_photo(u, title_and_page):
+        if _is_bad_photo(u, meta_text):
             continue
-        if req_toks and not any(t in title_and_page for t in req_toks):
-            continue
-        if _validate_image_url(u, _BROWSER_HEADERS):
+        candidates.append((u, meta_text))
+
+    req_toks = [_strip_accents(t) for t in (required_tokens or []) if t]
+    # Pass 1: strictly require team/player token in title/page/url
+    if req_toks:
+        for u, meta_text in candidates[:max_candidates]:
+            if any(t in meta_text for t in req_toks) and _validate_image_url(u, _BROWSER_HEADERS):
+                return u
+
+    # Pass 2: accept any football-related editorial photo
+    football_hints = ("football", "soccer", "bundesliga", "laliga", "serie", "premier", "match", "goal", "player", "sport", "espn", "getty", "imago")
+    for u, meta_text in candidates[:max_candidates]:
+        if any(h in meta_text for h in football_hints) and _validate_image_url(u, _BROWSER_HEADERS):
             return u
     return ""
 
