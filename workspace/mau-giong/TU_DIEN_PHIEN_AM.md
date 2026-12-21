@@ -49,4 +49,28 @@ Quy tắc: viết âm tiết tiếng Việt cách nhau, không dùng gạch nố
 | Pep Guardiola | Pép Goác đi ô la |
 | Etihad | E ti hát |
 | PSG | Pê Ét Giê |
-
+| Raphinha | Ra phi nha |
+| Barcelona | Bác xê lô na |
+| Barca | Bác xa |
+| Hansi Flick | Han xi Phờ lích |
+| Real Sociedad | Ri an Xô xi ê đát |
+| La Liga | La Li ga |
+| Camp Nou | Cam Nô |
+| Andrés Iniesta | An đrết I ni ết xta |
+| Ricardo Serna | Ri các đô Xéc na |
+| Neymar | Nây ma |
+| Ronaldinho | Rô nan đi nhô |
+| Lionel Messi | Li ô nen Mét xi |
+| Lamine Yamal | La min Ya man |
+| Julián Álvarez | Hu li an An va rét |
+| Lewandowski | Lê van đốp xki |
+| Ferran Torres | Phê ran Tô rét |
+| Basel | Ba xơn |
+| Rodri | Rô đri |
+| Opta | Óp ta |
+| Mundo Deportivo | Mun đô Đê póc ti vô |
+| Mbappé | Em ba pê |
+| Athletic Club | Át lê tích Clúp |
+| Deportivo | Đê póc ti vô |
+| Juventus | Giu ven tút |
+| Saudi Arabia | A rập Xê út |
