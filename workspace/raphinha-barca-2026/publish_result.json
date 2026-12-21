@@ -1,0 +1,25 @@
+{
+  "youtube": {
+    "platform": "youtube",
+    "id": "J1rvWwwgJms",
+    "url": "https://youtube.com/watch?v=J1rvWwwgJms",
+    "privacy": "public",
+    "publishAt": ""
+  },
+  "youtube_thumb": "{\"platform\": \"youtube\", \"id\": \"J1rvWwwgJms\", \"ok\": true}",
+  "facebook": {
+    "platform": "facebook",
+    "mode": "reel",
+    "id": "1499024622313416",
+    "url": "https://facebook.com/reel/1499024622313416/",
+    "scheduled": false
+  },
+  "facebook_thumb": "{\"platform\": \"facebook\", \"id\": \"1499024622313416\", \"ok\": true, \"error\": \"\"}",
+  "tiktok": {
+    "platform": "tiktok",
+    "mode": "draft",
+    "publish_id": "v_inbox_file~v2.7721553454849837108",
+    "status": "SEND_TO_USER_INBOX",
+    "fail_reason": ""
+  }
+}
