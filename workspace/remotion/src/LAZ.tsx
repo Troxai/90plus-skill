@@ -17,16 +17,17 @@ import '@fontsource/jetbrains-mono/latin-700.css';
 const PLAYBACK = 1.0;
 const SPD = 1.15 * PLAYBACK;
 const T0: [number, number][] = [
-	[0.0, 6.0], [6.32, 12.32], [12.64, 19.64], [19.96, 25.96],
-	[26.28, 32.28], [32.6, 38.6], [38.92, 46.92], [47.24, 53.24], [53.56, 59.56],
-	[59.88, 65.88], [66.2, 71.2], [71.52, 79.52], [79.84, 85.84],
-	[86.16, 93.16], [93.48, 100.48], [100.8, 108.8],
-	[109.12, 114.12], [114.44, 123.44], [123.76, 130.76],
-	[131.08, 138.08], [138.4, 144.4], [144.72, 152.72], [153.04, 160.04], [160.36, 167.36],
-	[167.68, 174.68], [175.0, 182.0], [182.32, 189.32],
+	[0.0, 4.815], [5.135, 10.759], [11.079, 18.189], [18.509, 23.211],
+	[23.531, 27.969], [28.289, 32.904], [33.224, 39.801], [40.121, 44.687],
+	[45.007, 51.613], [51.933, 55.981], [56.301, 59.48], [59.8, 63.63],
+	[63.95, 70.947], [71.267, 77.728], [78.048, 82.26], [82.58, 87.799],
+	[88.119, 94.782], [95.102, 101.595], [101.915, 107.893], [108.213, 112.141],
+	[112.461, 119.226], [119.546, 125.495], [125.815, 132.451], [132.771, 138.922],
+	[139.242, 143.43], [143.75, 150.54], [150.86, 157.412], [157.732, 165.15],
+	[165.47, 171.465], [171.785, 178.101], [178.421, 183.944], [184.264, 191.206],
 ];
 const T = T0.map(([a, b]) => [a / SPD, b / SPD]);
-export const LAZ_DUR = Math.round((T0[T0.length - 1][1] / SPD + 3.3) * 30) / 30;
+export const LAZ_DUR = Math.round((191.206 / SPD + 3.3) * 30) / 30; // ~169.57s (160-180s Shorts, PLAYBACK=1.0!)
 
 const W = 1080, H = 1920;
 const SERIF = 'Playfair Display', MONO = 'JetBrains Mono';
@@ -52,9 +53,7 @@ const Paper: React.FC<{children?: React.ReactNode}> = ({children}) => (
 
 const LazioCrest: React.FC<{size?: number}> = ({size = 42}) => (
 	<svg width={size} height={size} viewBox="0 0 100 100" style={{display: 'inline-block', verticalAlign: 'middle', flexShrink: 0}}>
-		{/* Golden eagle silhouette */}
 		<path d="M 8 28 Q 28 16 44 26 L 50 18 L 56 26 Q 72 16 92 28 Q 74 34 62 42 L 38 42 Q 26 34 8 28 Z" fill={LAZIO_GOLD} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-		{/* Classic shield */}
 		<path d="M 28 40 L 72 40 L 70 66 C 68 80 58 88 50 93 C 42 88 32 80 30 66 Z" fill="#FFFFFF" stroke={LAZIO_BLUE} strokeWidth="5" />
 		<path d="M 33 52 L 67 52 L 65 65 C 63 76 56 83 50 87 C 44 83 37 76 35 65 Z" fill={LAZIO_BLUE} />
 		<rect x="44" y="52" width="12" height="33" fill="#FFFFFF" opacity="0.85" />
@@ -139,8 +138,8 @@ const Stat: React.FC<{x: number; y: number; label: string; val: string; t: numbe
 	return (
 		<div style={{position: 'absolute', left: x, top: y, width: w, opacity: u, transform: `translateX(${(1 - u) * -28}px)`, zIndex: 4}}>
 			<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', fontFamily: MONO, color: INK}}>
-				<span style={{fontSize: 22, letterSpacing: 1.8, textTransform: 'uppercase', opacity: 0.85, maxWidth: w * 0.64}}>{label}</span>
-				<span style={{fontSize: 48, fontWeight: 700, color: vc, whiteSpace: 'nowrap'}}>{val}</span>
+				<span style={{fontSize: 21, letterSpacing: 1.6, textTransform: 'uppercase', opacity: 0.85, maxWidth: w * 0.64}}>{label}</span>
+				<span style={{fontSize: 46, fontWeight: 700, color: vc, whiteSpace: 'nowrap'}}>{val}</span>
 			</div>
 			<div style={{height: 6, background: bar, width: `${E(t, a + 0.15, a + 0.7) * 100}%`, marginTop: 8}} />
 		</div>
@@ -150,7 +149,7 @@ const Stat: React.FC<{x: number; y: number; label: string; val: string; t: numbe
 const Stamp: React.FC<{x: number; y: number; t: number; a: number; text: string; c?: string; rot?: number; size?: number}> = ({x, y, t, a, text, c = ALARM, rot = -6, size = 28}) => {
 	const u = E(Math.floor(t * 12) / 12, a, a + 0.25, Easing.out(Easing.back(2.2)));
 	return (
-		<div style={{position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg) scale(${lerp(1.45, 1, u)})`, opacity: u, border: `6px solid ${c}`, color: c, fontFamily: MONO, fontWeight: 700, fontSize: size, padding: '6px 18px', letterSpacing: 3, zIndex: 6, background: 'rgba(233,233,231,.94)', whiteSpace: 'nowrap'}}>
+		<div style={{position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg) scale(${lerp(1.45, 1, u)})`, opacity: u, border: `6px solid ${c}`, color: c, fontFamily: MONO, fontWeight: 700, fontSize: size, padding: '6px 18px', letterSpacing: 2.5, zIndex: 6, background: 'rgba(233,233,231,.94)', whiteSpace: 'nowrap'}}>
 			{text}
 		</div>
 	);
@@ -159,9 +158,9 @@ const Stamp: React.FC<{x: number; y: number; t: number; a: number; text: string;
 const Clip: React.FC<{x: number; y: number; w?: number; t: number; a: number; src: string; rot?: number; border?: string; children: React.ReactNode}> = ({x, y, w = 940, t, a, src, rot = -1, border = INK, children}) => {
 	const u = E(Math.floor(t * 12) / 12, a, a + 0.3, Easing.out(Easing.back(1.7)));
 	return (
-		<div style={{position: 'absolute', left: x, top: y, width: w, transform: `scale(${u}) rotate(${rot}deg)`, transformOrigin: '0 0', opacity: Math.min(1, u), background: '#faf8f2', padding: '20px 26px', boxShadow: '10px 14px 0 rgba(0,0,0,.2)', borderTop: `7px solid ${border}`, zIndex: 4}}>
-			<div style={{fontFamily: MONO, fontSize: 19, letterSpacing: 2.5, color: '#666', textTransform: 'uppercase', marginBottom: 8}}>{src}</div>
-			<div style={{fontFamily: SERIF, fontSize: 33, lineHeight: 1.28, color: INK}}>{children}</div>
+		<div style={{position: 'absolute', left: x, top: y, width: w, transform: `scale(${u}) rotate(${rot}deg)`, transformOrigin: '0 0', opacity: Math.min(1, u), background: '#faf8f2', padding: '18px 24px', boxShadow: '10px 14px 0 rgba(0,0,0,.2)', borderTop: `7px solid ${border}`, zIndex: 4}}>
+			<div style={{fontFamily: MONO, fontSize: 18, letterSpacing: 2.2, color: '#666', textTransform: 'uppercase', marginBottom: 6}}>{src}</div>
+			<div style={{fontFamily: SERIF, fontSize: 31, lineHeight: 1.28, color: INK}}>{children}</div>
 		</div>
 	);
 };
@@ -177,43 +176,34 @@ const Arrow: React.FC<{d: string; t: number; a: number; dur?: number; c?: string
 };
 
 // Sơ đồ minh hoạ 4-3-3 Lazio thời Gattuso: pressing 1-1 & Mandas phất bóng chéo biên
-const LazioPitch433: React.FC<{t: number; a: number; y?: number}> = ({t, a, y = 410}) => {
+const LazioPitch433: React.FC<{t: number; a: number; y?: number}> = ({t, a, y = 320}) => {
 	const u = E(t, a, a + 0.5);
 	const p = E(t, a + 0.5, a + 2.2, Easing.inOut(Easing.cubic));
 	const pBall = E(t, a + 1.8, a + 3.4, Easing.out(Easing.cubic));
 	return (
-		<div style={{position: 'absolute', left: 70, top: y, width: 940, height: 550, opacity: u, zIndex: 3, perspective: 1800}}>
-			<div style={{position: 'relative', width: 940, height: 550, transform: 'rotateX(24deg)', transformStyle: 'preserve-3d', background: 'rgba(255,255,255,.56)', border: `4px solid ${INK}`, boxShadow: '0 22px 36px rgba(0,0,0,.16)'}}>
-				<svg width={940} height={550} style={{position: 'absolute', inset: 0}}>
-					{/* Half pitch outline (attacking up, GK Mandas bottom) */}
+		<div style={{position: 'absolute', left: 70, top: y, width: 940, height: 540, opacity: u, zIndex: 3, perspective: 1800}}>
+			<div style={{position: 'relative', width: 940, height: 540, transform: 'rotateX(24deg)', transformStyle: 'preserve-3d', background: 'rgba(255,255,255,.56)', border: `4px solid ${INK}`, boxShadow: '0 22px 36px rgba(0,0,0,.16)'}}>
+				<svg width={940} height={540} style={{position: 'absolute', inset: 0}}>
 					<rect x={280} y={0} width={380} height={115} fill="none" stroke={INK} strokeWidth={3} />
-					<line x1={0} y1={275} x2={940} y2={275} stroke={INK} strokeWidth={3} strokeDasharray="10 8" />
-					<circle cx={470} cy={275} r={75} fill="none" stroke={INK} strokeWidth={3} />
-					<rect x={300} y={445} width={340} height={105} fill="rgba(43,123,187,.09)" stroke={INK} strokeWidth={3} />
-					{/* Long diagonal balls from Mandas GK to flanks */}
-					<path d="M 470 500 Q 250 380 140 165" fill="none" stroke={LAZIO_GOLD} strokeWidth={7} strokeDasharray="14 12" strokeLinecap="round" opacity={pBall} />
-					<path d="M 470 500 Q 690 380 800 165" fill="none" stroke={LAZIO_GOLD} strokeWidth={7} strokeDasharray="14 12" strokeLinecap="round" opacity={pBall} />
-					{/* Vertical pressing arrows */}
+					<line x1={0} y1={270} x2={940} y2={270} stroke={INK} strokeWidth={3} strokeDasharray="10 8" />
+					<circle cx={470} cy={270} r={75} fill="none" stroke={INK} strokeWidth={3} />
+					<rect x={300} y={435} width={340} height={105} fill="rgba(43,123,187,.09)" stroke={INK} strokeWidth={3} />
+					<path d="M 470 490 Q 250 375 140 165" fill="none" stroke={LAZIO_GOLD} strokeWidth={7} strokeDasharray="14 12" strokeLinecap="round" opacity={pBall} />
+					<path d="M 470 490 Q 690 375 800 165" fill="none" stroke={LAZIO_GOLD} strokeWidth={7} strokeDasharray="14 12" strokeLinecap="round" opacity={pBall} />
 					<path d="M 470 190 L 470 85" fill="none" stroke={ALARM} strokeWidth={6} strokeDasharray="10 8" opacity={p} />
 					<path d="M 205 220 L 185 110" fill="none" stroke={ALARM} strokeWidth={5} strokeDasharray="10 8" opacity={p} />
 					<path d="M 735 220 L 755 110" fill="none" stroke={ALARM} strokeWidth={5} strokeDasharray="10 8" opacity={p} />
-					{/* Roma midfield markers (grey) */}
 					{[[340, 210], [470, 125], [600, 210]].map(([cx, cy], idx) => (
 						<circle key={idx} cx={cx} cy={cy} r={16} fill="#777" stroke={INK} strokeWidth={2.5} opacity={0.78} />
 					))}
-					{/* Lazio 4-3-3 nodes */}
-					{/* GK */}
-					<circle cx={470} cy={500} r={24} fill={LAZIO_GOLD} stroke={INK} strokeWidth={3.5} />
-					<text x={470} y={507} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={17} fill={INK}>GK</text>
-					{/* Back 4 */}
-					{[[155, 415], [355, 415], [585, 415], [785, 415]].map(([cx, cy], idx) => (
+					<circle cx={470} cy={490} r={24} fill={LAZIO_GOLD} stroke={INK} strokeWidth={3.5} />
+					<text x={470} y={497} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={17} fill={INK}>GK</text>
+					{[[155, 408], [355, 408], [585, 408], [785, 408]].map(([cx, cy], idx) => (
 						<circle key={idx} cx={cx} cy={cy} r={17} fill={LAZIO_BLUE} stroke="#fff" strokeWidth={3} />
 					))}
-					{/* Mid 3 */}
-					{[[295, 310], [470, 325], [645, 310]].map(([cx, cy], idx) => (
+					{[[295, 305], [470, 320], [645, 305]].map(([cx, cy], idx) => (
 						<circle key={idx} cx={cx} cy={cy} r={19} fill={LAZIO_BLUE} stroke="#fff" strokeWidth={3} />
 					))}
-					{/* Front 3 */}
 					<circle cx={150} cy={170} r={20} fill={LAZIO_NAVY} stroke="#fff" strokeWidth={3} />
 					<text x={150} y={142} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={16} fill={LAZIO_NAVY}>ZACCAGNI</text>
 					<circle cx={470} cy={170} r={22} fill={LAZIO_NAVY} stroke="#fff" strokeWidth={3} />
@@ -280,14 +270,13 @@ export const LAZVideo: React.FC = () => {
 					<Stamp x={75} y={1185} t={t} a={s(3)} text="BẺ GÃY ĐỊNH KIẾN!" c={GREEN} rot={-7} size={29} />
 				</Scene>
 
-				{/* SCENE 2 (lines 4-8): Thực tế 16 trận bất bại · 42 điểm · 40 bàn · Lời tiên tri Scudetto */}
-				<Scene t={t} start={s(4)} end={s(9)}>
+				{/* SCENE 2 (lines 4-9): 16 trận bất bại · 42 điểm · 40 bàn · Capello "điều thần kỳ" */}
+				<Scene t={t} start={s(4)} end={s(10)}>
 					<Src x={70} y={106} t={t} a={s(4) + 0.05}>SERIE A 2026/27 · SAU 16 VÒNG (OPTA · SKY SPORTS)</Src>
-					<S x={70} y={162} t={t} a={s(4) + 0.1} size={49}>
+					<S x={70} y={162} t={t} a={s(4) + 0.1} size={48}>
 						CLB <B c={LAZIO_BLUE}>duy nhất bất bại</B> ở 5 giải hàng đầu châu Âu!
 					</S>
 					<BigNum t={t} a={s(4) + 0.12} txt="42" x={625} w={400} y={335} size={310} c={LAZIO_BLUE} />
-					{/* Serie A Standings card */}
 					<div style={{position: 'absolute', left: 70, top: 345, width: 575, background: '#faf8f2', padding: '18px 22px', borderTop: `7px solid ${LAZIO_BLUE}`, boxShadow: '8px 10px 0 rgba(0,0,0,.18)', zIndex: 4}}>
 						<div style={{fontFamily: MONO, fontSize: 17, fontWeight: 700, letterSpacing: 2, color: '#555', marginBottom: 10}}>BXH SERIE A · 20/12/2026</div>
 						{[
@@ -303,181 +292,187 @@ export const LAZVideo: React.FC = () => {
 							</div>
 						))}
 					</div>
-					<Stat x={70} y={705} label="16 TRẬN BẤT BẠI · HIỆU SỐ +25" val="40–15 BÀN" t={t} a={s(6)} vc={LAZIO_NAVY} bar={LAZIO_BLUE} />
-					<Clip x={70} y={850} w={940} t={t} a={s(6) + 0.2} src="OPTA · BEIN SPORTS (18/12/2026)" border={LAZIO_GOLD} rot={-0.8}>
-						Chỉ đội thứ <B c={LAZIO_BLUE}>2 trong lịch sử Serie A</B> đạt ≥42 điểm &amp; ≥40 bàn sau 16 vòng (sau <B>Juventus 1949–50</B>).
+					<Stat x={70} y={705} label="16 TRẬN BẤT BẠI · HIỆU SỐ +25" val="40–15 BÀN" t={t} a={s(5)} vc={LAZIO_NAVY} bar={LAZIO_BLUE} />
+					<Clip x={70} y={845} w={940} t={t} a={s(6)} src="OPTA · BEIN SPORTS (18/12/2026)" border={LAZIO_GOLD} rot={-0.8}>
+						Đội thứ <B c={LAZIO_BLUE}>2 trong lịch sử Serie A</B> đạt ≥42 điểm &amp; ≥40 bàn sau 16 vòng (sau <B>Juventus 1949–50</B>).
 					</Clip>
-					<Clip x={70} y={1085} w={590} t={t} a={s(7)} src="ĐIỀM BÁO SCUDETTO (QUY ĐỔI 3Đ)" border={GREEN} rot={1}>
-						Cả <B c={GREEN}>6 đội trước đây</B> đạt 42đ sau 16 vòng đều vô địch cuối mùa!
-						<div style={{fontFamily: MONO, fontSize: 17, color: '#555', marginTop: 8}}>Juve ×4 · Milan 92/93 · Inter 06/07</div>
+					<Clip x={70} y={1070} w={590} t={t} a={s(7)} src="6 ĐỘI TRƯỚC ĐÂY ĐẠT 42Đ (QUY ĐỔI 3Đ)" border={GREEN} rot={0.9}>
+						100% đều <B c={GREEN}>vô địch Scudetto</B> cuối mùa!
+						<div style={{fontFamily: MONO, fontSize: 16, color: '#555', marginTop: 6}}>Juve ×4 · Milan 92/93 · Inter 06/07</div>
 					</Clip>
+					<div style={{position: 'absolute', left: 70, top: 1290, width: 575, background: LAZIO_NAVY, borderLeft: `10px solid ${LAZIO_GOLD}`, padding: '16px 20px', boxShadow: '6px 8px 0 rgba(0,0,0,.2)', opacity: E(t, s(8), s(8) + 0.4), zIndex: 4}}>
+						<div style={{fontFamily: MONO, fontSize: 16, color: LAZIO_GOLD, fontWeight: 700, letterSpacing: 1.5}}>FABIO CAPELLO · GAZZETTA</div>
+						<div style={{fontFamily: SERIF, fontSize: 28, color: '#fff', marginTop: 4, lineHeight: 1.25}}>
+							“Điều <b style={{color: LAZIO_GOLD, fontStyle: 'italic'}}>thần kỳ</b> — mùa trước Lazio chỉ hạng 9!”
+						</div>
+					</div>
 					<Circle x={815} y={1465} r={220} c={LAZIO_BLUE} t={t} a={s(5)} />
 					<Fig src="laz/laz_gattuso.png" sizeKey="laz_gattuso" x={815} y={1845} h={750} t={t} a={s(5)} from="right" />
-					<Stamp x={70} y={1425} t={t} a={s(8)} text="CHỈ NHỜ MÁU LỬA?" c={ALARM} rot={-5} size={27} />
+					<Stamp x={70} y={1545} t={t} a={s(9)} text="CHỈ NHỜ MÁU LỬA?" c={ALARM} rot={-5} size={27} />
 					<Ground y={1845} t={t} a={s(5)} />
 				</Scene>
 
-				{/* SCENE 3 (lines 9-12): Bằng chứng #1 — Quá khứ bị quên lãng */}
-				<Scene t={t} start={s(9)} end={s(13)}>
-					<ClubBadge x={70} y={98} t={t} a={s(9) + 0.05} name="BẰNG CHỨNG 1 · QUÁ KHỨ" c={LAZIO_NAVY} crest="none" size={27} />
-					<S x={70} y={222} t={t} a={s(9) + 0.1} size={49}>
+				{/* SCENE 3 (lines 10-14): Bằng chứng #1 — Quá khứ bị quên lãng */}
+				<Scene t={t} start={s(10)} end={s(15)}>
+					<ClubBadge x={70} y={98} t={t} a={s(10) + 0.05} name="BẰNG CHỨNG 1 · QUÁ KHỨ" c={LAZIO_NAVY} crest="none" size={27} />
+					<S x={70} y={222} t={t} a={s(10) + 0.1} size={49}>
 						Thành tích từng bị <B c={ALARM}>bỏ quên</B> của Gattuso
 					</S>
-					<div style={{position: 'absolute', left: 70, top: 390, width: 940, display: 'flex', flexDirection: 'column', gap: 22, zIndex: 4}}>
+					<div style={{position: 'absolute', left: 70, top: 370, width: 940, display: 'flex', flexDirection: 'column', gap: 18, zIndex: 4}}>
 						{[
-							{tag: 'AC MILAN · 2018–2019', title: 'Hạng 5 Serie A · Kém C1 đúng 1 điểm', desc: 'Cầm đội trẻ thiếu kinh nghiệm, sát nút Champions League · Tự trả lại €5,5M tiền đền bù', c: ALARM, bg: '#faf8f2', tc: INK, at: s(10)},
-							{tag: 'NAPOLI · 2019–2020', title: 'Vô địch Coppa Italia 2020', desc: 'Đánh bại Juventus của Maurizio Sarri 4–2 luân lưu (hòa 0–0) ngay tại Olimpico', c: LAZIO_GOLD, bg: LAZIO_NAVY, tc: '#fff', at: s(11)},
-							{tag: 'NAPOLI · 2020–2021', title: '77 điểm · Lại hụt Top 4 đúng 1 điểm', desc: 'Dấu ấn kiểm soát bóng và chuyển trạng thái rõ nét nhưng bị định kiến che khuất', c: LAZIO_BLUE, bg: '#faf8f2', tc: INK, at: s(11) + 2.0},
+							{tag: 'AC MILAN · 2018–2019', title: 'Hạng 5 Serie A · Hụt C1 đúng 1 điểm', desc: 'Cầm đội trẻ thiếu kinh nghiệm · tự trả lại €5,5M tiền đền bù', c: ALARM, bg: '#faf8f2', tc: INK, at: s(11)},
+							{tag: 'NAPOLI · 2019–2021', title: 'Vô địch Coppa Italia 2020 · 77 điểm', desc: 'Hạ Juventus của Sarri 4–2 luân lưu (0–0) · lại hụt Top 4 đúng 1 điểm', c: LAZIO_GOLD, bg: LAZIO_NAVY, tc: '#fff', at: s(12)},
+							{tag: 'VALENCIA · MARSEILLE · HAJDUK SPLIT', title: 'Mài giũa triết lý thay vì sống nhờ quá khứ', desc: 'Học bài học phòng ngự cuối trận từ Tây Ban Nha tới Croatia (2022–2025)', c: LAZIO_BLUE, bg: '#faf8f2', tc: INK, at: s(13)},
 						].map((card, idx) => {
 							const u = E(t, card.at, card.at + 0.45);
 							return (
-								<div key={idx} style={{background: card.bg, borderLeft: `12px solid ${card.c}`, padding: '22px 26px', boxShadow: '8px 10px 0 rgba(0,0,0,.18)', opacity: u, transform: `translateX(${(1 - u) * 56}px)`}}>
-									<div style={{fontFamily: MONO, fontSize: 19, fontWeight: 700, letterSpacing: 2.2, color: idx === 1 ? LAZIO_GOLD : card.c}}>{card.tag}</div>
-									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 36, color: card.tc, marginTop: 4}}>{card.title}</div>
-									<div style={{fontFamily: MONO, fontSize: 19, color: idx === 1 ? '#e5e7eb' : '#444', marginTop: 8, lineHeight: 1.35}}>{card.desc}</div>
+								<div key={idx} style={{background: card.bg, borderLeft: `12px solid ${card.c}`, padding: '20px 24px', boxShadow: '8px 10px 0 rgba(0,0,0,.18)', opacity: u, transform: `translateX(${(1 - u) * 56}px)`}}>
+									<div style={{fontFamily: MONO, fontSize: 18, fontWeight: 700, letterSpacing: 2, color: idx === 1 ? LAZIO_GOLD : card.c}}>{card.tag}</div>
+									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 34, color: card.tc, marginTop: 4}}>{card.title}</div>
+									<div style={{fontFamily: MONO, fontSize: 18, color: idx === 1 ? '#e5e7eb' : '#444', marginTop: 6, lineHeight: 1.35}}>{card.desc}</div>
 								</div>
 							);
 						})}
 					</div>
-					<BigNum t={t} a={s(10) + 0.2} txt="-1" x={40} w={420} y={1080} size={310} c={ALARM} />
-					<Stamp x={70} y={1455} t={t} a={s(12)} text="KHÔNG HỀ NGẪU NHIÊN!" c={GREEN} rot={-5} size={27} />
-					<Circle x={770} y={1470} r={220} c={LAZIO_BLUE} t={t} a={s(10)} />
-					<Fig src="laz/laz_gattuso.png" sizeKey="laz_gattuso" x={770} y={1845} h={750} t={t} a={s(10)} from="right" />
-					<Ground y={1845} t={t} a={s(10)} />
+					<BigNum t={t} a={s(11) + 0.2} txt="-1" x={40} w={420} y={1080} size={310} c={ALARM} />
+					<Stamp x={70} y={1455} t={t} a={s(14)} text="KHÔNG HỀ NGẪU NHIÊN!" c={GREEN} rot={-5} size={27} />
+					<Circle x={770} y={1470} r={220} c={LAZIO_BLUE} t={t} a={s(11)} />
+					<Fig src="laz/laz_gattuso.png" sizeKey="laz_gattuso" x={770} y={1845} h={750} t={t} a={s(11)} from="right" />
+					<Ground y={1845} t={t} a={s(11)} />
 				</Scene>
 
-				{/* SCENE 4 (lines 13-16): Bằng chứng #2 — Chiến thuật 4-3-3 & Thủ môn Christos Mandas */}
-				<Scene t={t} start={s(13)} end={s(17)}>
-					<Src x={70} y={106} t={t} a={s(13) + 0.05}>BẰNG CHỨNG 2 · VNEXPRESS · CORRIERE DELLO SPORT</Src>
-					<S x={70} y={162} t={t} a={s(13) + 0.1} size={48}>
+				{/* SCENE 4 (lines 15-18): Bằng chứng #2 — Chiến thuật 4-3-3 & Thủ môn Christos Mandas */}
+				<Scene t={t} start={s(15)} end={s(19)}>
+					<Src x={70} y={106} t={t} a={s(15) + 0.05}>BẰNG CHỨNG 2 · VNEXPRESS · CORRIERE DELLO SPORT</Src>
+					<S x={70} y={162} t={t} a={s(15) + 0.1} size={48}>
 						<B c={LAZIO_BLUE}>4-3-3 trực diện</B> &amp; thủ môn phát động bóng
 					</S>
-					<LazioPitch433 t={t} a={s(13) + 0.15} y={320} />
-					<Stat x={70} y={960} label="DERBY ROMA 2–1 (13/12) · QUÃNG ĐƯỜNG CHẠY" val="121 KM (+6)" t={t} a={s(14)} vc={LAZIO_NAVY} bar={ALARM} />
-					<Clip x={70} y={1125} w={480} t={t} a={s(15)} src="THỦ MÔN CHRISTOS MANDAS" border={LAZIO_GOLD} rot={-1.2}>
-						Chạm bóng <B c={LAZIO_BLUE}>54 lần</B> (nhiều nhất đội), <B c={LAZIO_GOLD}>19 chuyền</B> vào 1/3 cuối sân đối thủ!
+					<LazioPitch433 t={t} a={s(15) + 0.15} y={320} />
+					<Stat x={70} y={945} label="DERBY ROMA 2–1 (13/12) · QUÃNG ĐƯỜNG CHẠY" val="121 KM (+6)" t={t} a={s(16)} vc={LAZIO_NAVY} bar={ALARM} />
+					<Clip x={70} y={1105} w={480} t={t} a={s(17)} src="HỌC BÀI TỪ GASPERINI" border={ALARM} rot={-1.2}>
+						Mất ngủ cả đêm trước trận vì liều lĩnh <B c={ALARM}>kèm người 1–1 toàn sân</B> trước Roma!
 					</Clip>
-					<Circle x={805} y={1510} r={210} c={LAZIO_GOLD} t={t} a={s(15) + 0.1} />
-					<Fig src="laz/laz_mandas.png" sizeKey="laz_mandas" x={805} y={1845} h={610} t={t} a={s(15) + 0.1} from="right" />
-					<Arrow d="M 650 1300 Q 520 1120 350 910" t={t} a={s(15) + 0.35} c={LAZIO_GOLD} w={8} />
-					<Stamp x={70} y={1515} t={t} a={s(16)} text="KÈM NGƯỜI 1–1 TOÀN SÂN" c={LAZIO_NAVY} rot={-4} size={25} />
-					<Ground y={1845} t={t} a={s(14)} />
+					<Clip x={70} y={1360} w={480} t={t} a={s(18)} src="THỦ MÔN CHRISTOS MANDAS" border={LAZIO_GOLD} rot={0.9}>
+						Chạm bóng <B c={LAZIO_BLUE}>54 lần</B> (nhiều nhất đội), <B c={LAZIO_GOLD}>19 chuyền</B> vào 1/3 cuối sân!
+					</Clip>
+					<Circle x={805} y={1510} r={210} c={LAZIO_GOLD} t={t} a={s(18) + 0.05} />
+					<Fig src="laz/laz_mandas.png" sizeKey="laz_mandas" x={805} y={1845} h={610} t={t} a={s(18) + 0.05} from="right" />
+					<Arrow d="M 650 1300 Q 520 1120 350 910" t={t} a={s(18) + 0.3} c={LAZIO_GOLD} w={8} />
+					<Stamp x={70} y={1655} t={t} a={s(17) + 0.25} text="KÈM NGƯỜI 1–1 TOÀN SÂN" c={LAZIO_NAVY} rot={-3} size={23} />
+					<Ground y={1845} t={t} a={s(16)} />
 				</Scene>
 
-				{/* SCENE 5 (lines 17-19): Bằng chứng #3 — Luật phạt €3.000 & Hồi sinh Tijjani Noslin */}
-				<Scene t={t} start={s(17)} end={s(20)}>
-					<ClubBadge x={70} y={98} t={t} a={s(17) + 0.05} name="BẰNG CHỨNG 3 · CON NGƯỜI" c={LAZIO_BLUE} crest="none" size={27} />
-					<S x={70} y={220} t={t} a={s(17) + 0.1} size={49}>
-						Quản trị dị biệt: phạt <B c={ALARM}>3.000 euro</B> &amp; đánh thức <B>Noslin</B>
+				{/* SCENE 5 (lines 19-23): Bằng chứng #3 — Luật phạt €3.000, Noslin #14 & 40 bàn */}
+				<Scene t={t} start={s(19)} end={s(24)}>
+					<ClubBadge x={70} y={98} t={t} a={s(19) + 0.05} name="BẰNG CHỨNG 3 · CON NGƯỜI" c={LAZIO_BLUE} crest="none" size={27} />
+					<S x={70} y={220} t={t} a={s(19) + 0.1} size={48}>
+						Phạt <B c={ALARM}>3.000 euro</B> &amp; hồi sinh <B>Tijjani Noslin</B>
 					</S>
-					<Clip x={70} y={400} w={940} t={t} a={s(17) + 0.2} src="TRUNG TÂM FORMELLO · TRƯỚC DERBY ROMA" border={LAZIO_NAVY} rot={-1}>
-						Ai nhắc tên <B c={ALARM}>Roma</B> trước trận Atalanta → nộp phạt <B>€3.000</B>! Tắt kênh thể thao ở nhà ăn, bật nhạc giảm căng thẳng.
+					<Clip x={70} y={390} w={940} t={t} a={s(20)} src="TRUNG TÂM FORMELLO · TRƯỚC DERBY ROMA" border={LAZIO_NAVY} rot={-1}>
+						Ai nhắc tên <B c={ALARM}>Roma</B> trước trận Atalanta → nộp phạt <B>€3.000</B>! Tắt kênh thể thao ở nhà ăn, bật nhạc giảm áp lực.
 					</Clip>
-					<Stat x={70} y={685} label="TIJJANI NOSLIN · 14 TRẬN SERIE A" val="7B + 5KT" t={t} a={s(18)} vc={LAZIO_BLUE} bar={GREEN} />
-					<Stat x={70} y={835} label="THU HỒI BÓNG SÂN ĐỐI THỦ (FOOTNEWS)" val="26 (#2 GIẢI)" t={t} a={s(18) + 0.5} vc={GREEN} bar={LAZIO_GOLD} />
-					<BigNum t={t} a={s(18) + 0.15} txt="#14" x={50} w={420} y={1080} size={290} c={LAZIO_BLUE} />
-					<div style={{position: 'absolute', left: 70, top: 1410, width: 410, fontFamily: SERIF, fontSize: 33, lineHeight: 1.3, color: INK, opacity: E(t, s(19), s(19) + 0.4), zIndex: 4}}>
-						Hè 2026 đòi ra đi vì dự bị → Gattuso giữ lại đá trung phong và biến anh thành vũ khí số 1!
-					</div>
-					<Circle x={755} y={1450} r={240} c={LAZIO_BLUE} t={t} a={s(18) + 0.1} />
-					<Fig src="laz/laz_noslin.png" sizeKey="laz_noslin" x={755} y={1845} h={790} t={t} a={s(18) + 0.1} from="right" />
-					<Stamp x={70} y={1685} t={t} a={s(19) + 0.25} text="HỒI SINH NGOẠN MỤC" c={GREEN} rot={-3} size={25} />
-					<Ground y={1845} t={t} a={s(18)} />
-				</Scene>
-
-				{/* SCENE 6 (lines 20-23): Cú lật 2/3 — Chuỗi thắng đậm vs Cảnh báo xG / xGA */}
-				<Scene t={t} start={s(20)} end={s(24)}>
-					<ClubBadge x={70} y={98} t={t} a={s(20) + 0.05} name="CÚ LẬT · SỐ LIỆU NGẦM" c={ALARM} crest="none" size={27} />
-					<S x={70} y={220} t={t} a={s(20) + 0.1} size={48}>
-						Thắng lớn liên tiếp — nhưng <B c={ALARM}>xGA đang báo động!</B>
-					</S>
-					{/* Statement wins strip */}
-					<div style={{position: 'absolute', left: 70, top: 385, width: 940, display: 'flex', gap: 14, zIndex: 4, opacity: E(t, s(20), s(20) + 0.35)}}>
+					<Stat x={70} y={665} label="TIJJANI NOSLIN · 14 TRẬN SERIE A" val="7B + 5KT" t={t} a={s(21)} vc={LAZIO_BLUE} bar={GREEN} />
+					<Stat x={70} y={810} label="ĐÁ 1 TRẬN/TUẦN · SO VỚI CẢ MÙA TRƯỚC (38 VÒNG)" val="40 / 41 BÀN" t={t} a={s(22)} vc={LAZIO_NAVY} bar={LAZIO_GOLD} />
+					<div style={{position: 'absolute', left: 70, top: 965, width: 940, display: 'flex', gap: 14, zIndex: 4, opacity: E(t, s(23), s(23) + 0.35)}}>
 						{[
 							{m: 'VS JUVENTUS', sc: '3–0', note: 'Sân khách'},
 							{m: 'DERBY ROMA', sc: '2–1', note: '13/12/2026'},
 							{m: 'VS FROSINONE', sc: '6–2', note: '18/12/2026'},
 						].map((it, idx) => (
-							<div key={idx} style={{flex: 1, background: LAZIO_NAVY, borderTop: `6px solid ${LAZIO_GOLD}`, padding: '14px 16px', textAlign: 'center', boxShadow: '6px 8px 0 rgba(0,0,0,.18)'}}>
-								<div style={{fontFamily: MONO, fontSize: 16, color: LAZIO_GOLD, fontWeight: 700}}>{it.m}</div>
-								<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 44, color: '#fff', marginTop: 2}}>{it.sc}</div>
-								<div style={{fontFamily: MONO, fontSize: 15, color: '#d1d5db'}}>{it.note}</div>
+							<div key={idx} style={{flex: 1, background: LAZIO_NAVY, borderTop: `6px solid ${LAZIO_GOLD}`, padding: '12px 14px', textAlign: 'center', boxShadow: '6px 8px 0 rgba(0,0,0,.18)'}}>
+								<div style={{fontFamily: MONO, fontSize: 15, color: LAZIO_GOLD, fontWeight: 700}}>{it.m}</div>
+								<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 40, color: '#fff'}}>{it.sc}</div>
+								<div style={{fontFamily: MONO, fontSize: 14, color: '#d1d5db'}}>{it.note}</div>
 							</div>
 						))}
 					</div>
-					{/* xGA & xG bar comparisons */}
-					<div style={{position: 'absolute', left: 70, top: 565, width: 940, background: '#faf8f2', padding: '22px 26px', borderTop: `7px solid ${ALARM}`, boxShadow: '8px 12px 0 rgba(0,0,0,.18)', zIndex: 4}}>
+					<BigNum t={t} a={s(21) + 0.15} txt="#14" x={45} w={420} y={1150} size={270} c={LAZIO_BLUE} />
+					<div style={{position: 'absolute', left: 70, top: 1455, width: 410, fontFamily: SERIF, fontSize: 31, lineHeight: 1.28, color: INK, opacity: E(t, s(21) + 0.25, s(21) + 0.65), zIndex: 4}}>
+						Hè 2026 đòi đi → Gattuso giữ lại đá trung phong: hạng 2 tiền đạo Serie A thu hồi bóng (26 lần)!
+					</div>
+					<Circle x={755} y={1470} r={230} c={LAZIO_BLUE} t={t} a={s(21) + 0.1} />
+					<Fig src="laz/laz_noslin.png" sizeKey="laz_noslin" x={755} y={1845} h={735} t={t} a={s(21) + 0.1} from="right" />
+					<Stamp x={70} y={1705} t={t} a={s(22) + 0.2} text="HIỆU SUẤT BÙNG NỔ" c={GREEN} rot={-3} size={24} />
+					<Ground y={1845} t={t} a={s(21)} />
+				</Scene>
+
+				{/* SCENE 6 (lines 24-28): Cú lật 2/3 — Cảnh báo xGA / xG, Opta & Mục tiêu 40 điểm */}
+				<Scene t={t} start={s(24)} end={s(29)}>
+					<ClubBadge x={70} y={98} t={t} a={s(24) + 0.05} name="CÚ LẬT · SỐ LIỆU NGẦM" c={ALARM} crest="none" size={27} />
+					<S x={70} y={220} t={t} a={s(24) + 0.1} size={48}>
+						Khoan vội gọi thiên tài — <B c={ALARM}>xGA đang báo động!</B>
+					</S>
+					<div style={{position: 'absolute', left: 70, top: 390, width: 940, background: '#faf8f2', padding: '22px 26px', borderTop: `7px solid ${ALARM}`, boxShadow: '8px 12px 0 rgba(0,0,0,.18)', zIndex: 4}}>
 						<div style={{fontFamily: MONO, fontSize: 18, fontWeight: 700, letterSpacing: 2, color: '#555', marginBottom: 14}}>13 VÒNG ĐẦU · BÀN THUA THỰC TẾ VS KỲ VỌNG (xGA)</div>
 						{[
-							{name: 'THỦNG LƯỚI THỰC TẾ', val: '10 bàn', pct: 51, c: GREEN, at: s(21) + 0.1},
-							{name: 'BÀN THUA KỲ VỌNG (xGA)', val: '19,54 xGA', pct: 100, c: ALARM, at: s(21) + 0.35},
+							{name: 'THỦNG LƯỚI THỰC TẾ', val: '10 bàn', pct: 51, c: GREEN, at: s(25)},
+							{name: 'BÀN THUA KỲ VỌNG (xGA)', val: '19,54 xGA', pct: 100, c: ALARM, at: s(25) + 0.25},
 						].map((row, idx) => (
-							<div key={idx} style={{marginBottom: idx === 0 ? 16 : 0}}>
+							<div key={idx} style={{marginBottom: idx === 0 ? 18 : 0}}>
 								<div style={{display: 'flex', justifyContent: 'space-between', fontFamily: MONO, fontSize: 21, fontWeight: 700, color: row.c}}>
 									<span>{row.name}</span><span>{row.val}</span>
 								</div>
-								<div style={{height: 24, background: '#e5e5e0', marginTop: 6}}>
+								<div style={{height: 26, background: '#e5e5e0', marginTop: 6}}>
 									<div style={{height: '100%', background: row.c, width: `${row.pct * E(t, row.at, row.at + 0.7)}%`}} />
 								</div>
 							</div>
 						))}
 					</div>
-					<div style={{position: 'absolute', left: 70, top: 830, width: 940, display: 'flex', gap: 18, zIndex: 4}}>
-						<div style={{flex: 1, background: '#faf8f2', borderLeft: `10px solid ${LAZIO_GOLD}`, padding: '16px 20px', boxShadow: '6px 8px 0 rgba(0,0,0,.16)', opacity: E(t, s(22), s(22) + 0.4)}}>
+					<div style={{position: 'absolute', left: 70, top: 675, width: 940, display: 'flex', gap: 18, zIndex: 4}}>
+						<div style={{flex: 1, background: '#faf8f2', borderLeft: `10px solid ${LAZIO_GOLD}`, padding: '18px 20px', boxShadow: '6px 8px 0 rgba(0,0,0,.16)', opacity: E(t, s(26), s(26) + 0.4)}}>
 							<div style={{fontFamily: MONO, fontSize: 17, color: '#555', fontWeight: 700}}>FROSINONE 2–6 LAZIO (xG)</div>
-							<div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 38, color: INK, marginTop: 4}}>2,81 vs 2,69</div>
+							<div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 40, color: INK, marginTop: 4}}>2,81 vs 2,69</div>
 							<div style={{fontFamily: MONO, fontSize: 17, color: ALARM, marginTop: 4}}>Chỉ hơn +0,12 xG!</div>
 						</div>
-						<div style={{flex: 1, background: '#faf8f2', borderLeft: `10px solid ${INTER_BLUE}`, padding: '16px 20px', boxShadow: '6px 8px 0 rgba(0,0,0,.16)', opacity: E(t, s(23), s(23) + 0.4)}}>
+						<div style={{flex: 1, background: '#faf8f2', borderLeft: `10px solid ${INTER_BLUE}`, padding: '18px 20px', boxShadow: '6px 8px 0 rgba(0,0,0,.16)', opacity: E(t, s(27), s(27) + 0.4)}}>
 							<div style={{fontFamily: MONO, fontSize: 17, color: INTER_BLUE, fontWeight: 700}}>OPTA DỰ BÁO SCUDETTO</div>
-							<div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 38, color: INK, marginTop: 4}}>Inter 40,3%</div>
+							<div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 40, color: INK, marginTop: 4}}>Inter 40,3%</div>
 							<div style={{fontFamily: MONO, fontSize: 17, color: LAZIO_BLUE, marginTop: 4}}>Lazio chỉ 26,6%</div>
 						</div>
 					</div>
-					<BigNum t={t} a={s(21) + 0.3} txt="19,5" x={40} w={500} y={1100} size={250} c={ALARM} />
-					<Stamp x={70} y={1420} t={t} a={s(21)} text="KHOAN VỘI PHONG THÁNH!" c={ALARM} rot={-5} size={25} />
-					<Circle x={810} y={1480} r={215} c={LAZIO_NAVY} t={t} a={s(22)} />
-					<Fig src="laz/laz_gattuso.png" sizeKey="laz_gattuso" x={810} y={1845} h={735} t={t} a={s(22)} from="right" />
-					<Ground y={1845} t={t} a={s(22)} />
+					<Clip x={70} y={910} w={575} t={t} a={s(28)} src="MỤC TIÊU CỦA GATTUSO ĐẦU MÙA" border={LAZIO_NAVY} rot={-0.8}>
+						Chỉ đặt mốc <B c={LAZIO_BLUE}>40 điểm trụ hạng</B> — vượt xong hôm 18/12 vẫn từ chối nói chữ Scudetto!
+					</Clip>
+					<BigNum t={t} a={s(25) + 0.25} txt="19,5" x={40} w={500} y={1175} size={240} c={ALARM} />
+					<Stamp x={70} y={1475} t={t} a={s(24) + 0.15} text="KHOAN VỘI PHONG THÁNH!" c={ALARM} rot={-5} size={25} />
+					<Circle x={810} y={1480} r={215} c={LAZIO_NAVY} t={t} a={s(25)} />
+					<Fig src="laz/laz_gattuso.png" sizeKey="laz_gattuso" x={810} y={1845} h={735} t={t} a={s(25)} from="right" />
+					<Ground y={1845} t={t} a={s(25)} />
 				</Scene>
 
-				{/* SCENE 7 (lines 24-26): Siêu cúp Ý Inter vs Lazio (03h00 23/12) & Nhận định 90+ */}
-				<Scene t={t} start={s(24)} end={D - 3.0}>
-					<ClubBadge x={70} y={96} t={t} a={s(24) + 0.05} name="SIÊU CÚP · 03:00 23/12" c={LAZIO_NAVY} crest="lazio" size={24} />
-					<ClubBadge x={720} y={96} t={t} a={s(24) + 0.15} name="INTER" c={INTER_BLUE} crest="inter" rot={3} size={24} />
-					<S x={70} y={222} t={t} a={s(24) + 0.12} size={48}>
+				{/* SCENE 7 (lines 29-31): Siêu cúp Ý Inter vs Lazio (03h00 23/12) & Nhận định 90+ */}
+				<Scene t={t} start={s(29)} end={D - 3.0}>
+					<ClubBadge x={70} y={96} t={t} a={s(29) + 0.05} name="SIÊU CÚP · 03:00 23/12" c={LAZIO_NAVY} crest="lazio" size={24} />
+					<ClubBadge x={720} y={96} t={t} a={s(29) + 0.15} name="INTER" c={INTER_BLUE} crest="inter" rot={3} size={24} />
+					<S x={70} y={222} t={t} a={s(29) + 0.12} size={48}>
 						Bài kiểm tra tối thượng: <B c={LAZIO_BLUE}>Gattuso</B> đối đầu <B c={INTER_BLUE}>Cristian Chivu</B>
 					</S>
-					<Clip x={70} y={395} w={940} t={t} a={s(25)} src="CRISTIAN CHIVU (21/12/2026)" border={INTER_BLUE} rot={-1}>
+					<Clip x={70} y={395} w={940} t={t} a={s(30)} src="CRISTIAN CHIVU (21/12/2026)" border={INTER_BLUE} rot={-1}>
 						“Lazio là đội bóng <B c={LAZIO_BLUE}>duy nhất ở châu Âu còn bất bại</B> và đặc biệt nguy hiểm khi tấn công.”
 					</Clip>
-					<Clip x={70} y={625} w={940} t={t} a={s(25) + 1.4} src="GENNARO GATTUSO (18–21/12/2026)" border={LAZIO_BLUE} rot={1}>
+					<Clip x={70} y={625} w={940} t={t} a={s(30) + 1.5} src="GENNARO GATTUSO (18–21/12/2026)" border={LAZIO_BLUE} rot={1}>
 						“Chuyện Scudetto chỉ là <B c={ALARM}>tán gẫu ở quán rượu</B>. Tôi từng ăn nhiều cú tát, nhưng tôi đã làm được vài điều tốt!”
 					</Clip>
-					<S x={70} y={885} t={t} a={s(26)} size={48}>
+					<S x={70} y={885} t={t} a={s(31)} size={48}>
 						90+ kết luận: anh em tin Lazio sẽ <B c={LAZIO_BLUE}>nâng Siêu cúp Ý</B> hay <B c={INTER_BLUE}>gục ngã trước Inter</B>?
 					</S>
-					{/* Face-off VS stage */}
-					<Circle x={265} y={1450} r={225} c={LAZIO_BLUE} t={t} a={s(24) + 0.15} />
-					<Fig src="laz/laz_gattuso.png" sizeKey="laz_gattuso" x={265} y={1845} h={770} t={t} a={s(24) + 0.15} from="left" />
-					<Circle x={795} y={1445} r={225} c={INTER_BLUE} t={t} a={s(24) + 0.25} />
-					<Fig src="laz/laz_chivu.png" sizeKey="laz_chivu" x={795} y={1845} h={800} t={t} a={s(24) + 0.25} from="right" />
-					<div style={{position: 'absolute', left: '50%', top: 1365, transform: 'translate(-50%, -50%) rotate(-8deg)', background: '#fff', color: INK, border: `6px solid ${INK}`, padding: '12px 26px', fontFamily: MONO, fontWeight: 700, fontSize: 54, letterSpacing: 4, boxShadow: '8px 10px 0 rgba(0,0,0,.25)', zIndex: 6, opacity: E(t, s(24) + 0.35, s(24) + 0.7)}}>
+					<Circle x={265} y={1450} r={225} c={LAZIO_BLUE} t={t} a={s(29) + 0.15} />
+					<Fig src="laz/laz_gattuso.png" sizeKey="laz_gattuso" x={265} y={1845} h={770} t={t} a={s(29) + 0.15} from="left" />
+					<Circle x={795} y={1445} r={225} c={INTER_BLUE} t={t} a={s(29) + 0.25} />
+					<Fig src="laz/laz_chivu.png" sizeKey="laz_chivu" x={795} y={1845} h={800} t={t} a={s(29) + 0.25} from="right" />
+					<div style={{position: 'absolute', left: '50%', top: 1365, transform: 'translate(-50%, -50%) rotate(-8deg)', background: '#fff', color: INK, border: `6px solid ${INK}`, padding: '12px 26px', fontFamily: MONO, fontWeight: 700, fontSize: 54, letterSpacing: 4, boxShadow: '8px 10px 0 rgba(0,0,0,.25)', zIndex: 6, opacity: E(t, s(29) + 0.35, s(29) + 0.7)}}>
 						VS
 					</div>
-					<Ground y={1845} t={t} a={s(24) + 0.15} />
+					<Ground y={1845} t={t} a={s(29) + 0.15} />
 				</Scene>
 			</Paper>
 
-			{/* Channel logo top-right 92px */}
 			<Img src={staticFile('mu/logo.png')} style={{position: 'absolute', right: 36, top: 30, width: 92, height: 92, borderRadius: '50%', opacity: 0.92 * (1 - E(t, D - 3.1, D - 2.8)), zIndex: 10}} />
 
-			{/* Source disclaimer */}
 			<div style={{position: 'absolute', right: 36, bottom: 50, fontFamily: MONO, fontSize: 15, color: '#666', opacity: E(t, D - 10, D - 9.5) * (1 - E(t, D - 3.1, D - 2.8)), zIndex: 10}}>
 				hình minh hoạ · nguồn: VnExpress, beIN SPORTS, Opta, Football Italia, Goal, Sky Sports
 			</div>
 
-			{/* Outro 3.3s */}
 			<AbsoluteFill style={{opacity: E(t, D - 3.1, D - 2.7), zIndex: 12, pointerEvents: 'none'}}>
 				<Paper>
 					<Img
@@ -499,7 +494,6 @@ export const LAZVideo: React.FC = () => {
 				</Paper>
 			</AbsoluteFill>
 
-			{/* Film grain */}
 			<AbsoluteFill style={{opacity: 0.06, mixBlendMode: 'multiply', pointerEvents: 'none', zIndex: 14}}>
 				<Img src={staticFile(`tex/noise${Math.floor(f / 3) % 4}.png`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 			</AbsoluteFill>
