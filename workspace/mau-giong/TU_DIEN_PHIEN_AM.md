@@ -74,3 +74,18 @@ Quy tắc: viết âm tiết tiếng Việt cách nhau, không dùng gạch nố
 | Deportivo | Đê póc ti vô |
 | Juventus | Giu ven tút |
 | Saudi Arabia | A rập Xê út |
+| Gennaro Gattuso | Giê na rô Ga tu xô |
+| Lazio | La xi ô |
+| Mantova | Man tô va |
+| Bosnia và Herzegovina | Bốt xni a và Héc dê gô vi na |
+| Serie A | Xê ri A |
+| AC Milan | A Xê Mi lan |
+| Napoli | Na pô li |
+| Roma | Rô ma |
+| Christos Mandas | Crít xtót Man đát |
+| Atalanta | A ta lan ta |
+| Tijjani Noslin | Ti gia ni Nốt lin |
+| Frosinone | Phrô xi nô nê |
+| Inter Milan | In tơ Mi lan |
+| Cristian Chivu | Crít xti an Chi vu |
+
