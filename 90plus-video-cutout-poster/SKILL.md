@@ -63,11 +63,16 @@ Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). 
 - Nguyên tắc giữ chân (Tifo + retention): hook bằng 1 sự thật chứng minh tiêu đề trong 10s, không chào, không bối cảnh trước · vòng lặp mở mỗi 30–60s · bất ngờ mới mỗi 20–30s · cú lật mạnh nhất ở ~2/3 · mọi con số phải có ngữ cảnh so sánh · không tin đồn · một thông điệp duy nhất · viết như nói.
 - Hình phân tích phải ĐA DẠNG theo nội dung, không lặp một kiểu: thanh so sánh 2 phía, bản đồ nhiệt, vị trí trung bình động, bản đồ dứt điểm, đường việt vị động, sơ đồ đội hình + thay người, dòng thời gian lỗi (xem `src/BM8.tsx`). Vị trí minh hoạ (không phải toạ độ thật) phải ghi "minh hoạ" trên khung.
 - Lời đọc nhắc vật gì thì trên hình PHẢI có vật đó (vd nói "chiếc ghế" → có ghế).
-- 47 câu giọng Hải Đăng ×1,15 ≈ 2:50. Muốn 6–8 phút cần ~100–120 câu.
+- **Độ dài kịch bản chuẩn theo tốc độ đọc tự nhiên (`PLAYBACK = 1.0`, tổng `1.15×` từ `tts_build.py`):**
+  - Video dọc 9:16 (**160–180 giây**): viết **25–28 câu gọn** (~18–25 từ/câu, tổng giọng gốc ~185–200s → sau `atempo=1.15` đạt **161–174s** + 3,3s outro = **164–177s**). Tuyệt đối không viết 35–45 câu dài rồi ép tốc độ.
+  - Video dài 16:9 (**6–8 phút**): cần ~75–95 câu gọn.
 
 ## 3. Giọng đọc
 - VieNeu trên máy: `scripts/tts_build.py` (xem mục 0). Mỗi câu 1 file, cắt lặng (|s|<300), nối nghỉ 0,32s, ghi timeline T, ghép WAV.
-- Tăng tốc: `ffmpeg -af atempo=1.15`; trong Remotion `const SPD=1.15; T = T0/SPD`.
+- **QUY TẮC TỐC ĐỘ GIỌNG BẮT BUỘC (tránh đọc nhanh như rap):**
+  - `tts_build.py` đã áp sẵn `ffmpeg -af atempo=1.15` lên `voice.wav` (tức **1,15×** so với giọng gốc VieNeu-TTS).
+  - Trong Remotion (`<Audio playbackRate={PLAYBACK} />`), **KHÓA CỨNG `PLAYBACK = 1.0`** (`SPD = 1.15`, tối đa tuyệt đối `PLAYBACK <= 1.05`, tức tổng tốc độ không vượt quá **1,20×**).
+  - **CẤM** tăng `PLAYBACK` lên `1.20–1.35` để nhồi kịch bản dài vào khung 180s Shorts. Nếu sau khi chạy `tts-vieneu.yml` thấy `voice.wav` > **176 giây**, phải **cắt gọn câu trong `voice.md`** và chạy lại TTS chứ không được đẩy `playbackRate`.
 - Phiên âm (eSpeak: gạch nối gộp âm → viết âm tiết cách nhau): Man Diu nai tịt / Man Diu, Ôn Tra phót, Bon mớt, Bờ ru nô Phéc nan đét, Li xan đrô Mác ti nết, Mai cồn Ca rích, Phơ gu xơn, Mô ri nhô, Xôn sa, Ten Hác, A mô rim, Moi, Van Ga, Gờ lây dơ, Gim Rát clíp, Ghe ri Ne vin, Gie xần Uyn cốc, Ti lơ manh, Ba lê ba, An đrây Xan tốt, Át lê ti cô Ma đrít, Chen xi, Át tơn Vi la, Cô mô, Lít, Chem pi ần Lích, Pri mia Lích, derby→đác bi, pressing→prét xinh, Ri an Man rít (Real Madrid). Từ điển đầy đủ: `90-plus/mau-giong/TU_DIEN_PHIEN_AM.md` — cập nhật khi có tên mới.
 - Tên mới chưa chắc: **luôn check Wikipedia tiếng Việt (`vi.wikipedia.org`) trước** để dùng tên gọi và cách đọc tự nhiên, dễ hiểu nhất với khán giả Việt Nam (vd ưu tiên "Ngoại hạng Anh", gọi tên cầu thủ theo thói quen báo chí/Wiki Việt); nếu cần thì làm file nghe thử ngắn gửi anh trước.
 
