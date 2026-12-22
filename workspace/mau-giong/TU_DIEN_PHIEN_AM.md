@@ -88,4 +88,22 @@ Quy tắc: viết âm tiết tiếng Việt cách nhau, không dùng gạch nố
 | Frosinone | Phrô xi nô nê |
 | Inter Milan | In tơ Mi lan |
 | Cristian Chivu | Crít xti an Chi vu |
+| Stamford Bridge | Xtam phót Bờ rít |
+| John Brooks | Giôn Bờ rúc |
+| Alysson | A li xơn |
+| Aston Villa | Át tơn Vi la |
+| João Gomes | Giô ao Gô mét |
+| Moisés Caicedo | Môi xết Cai xê đô |
+| Xabi Alonso | Xa bi A lôn xô |
+| Morgan Rogers | Mo gân Rô giơ |
+| Johan Manzambi | Giô han Man dam bi |
+| Nicolas Jackson | Ni cô lát Giắc xơn |
+| Freiburg | Phờ rai buốc |
+| Unai Emery | U nai Ê mê ri |
+| Coventry | Cô ven tri |
+| Grêmio | Grê mi ô |
+| Estêvão | Ét tê vao |
+| Zion Suzuki | Dai on Xu du ki |
+| Sky Sports | Xờ cai Xờ pót |
+| beIN Sports | bi in Xờ pót |
 
