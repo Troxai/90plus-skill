@@ -106,4 +106,22 @@ Quy tắc: viết âm tiết tiếng Việt cách nhau, không dùng gạch nố
 | Zion Suzuki | Dai on Xu du ki |
 | Sky Sports | Xờ cai Xờ pót |
 | beIN Sports | bi in Xờ pót |
+| José Mourinho | Hô xê Mô ri nhô |
+| Vinícius Júnior | Vi ni xi út Giu ni o |
+| Yan Diomande | Yan Đi ô man đê |
+| Federico Valverde | Phê đê ri cô Van véc đê |
+| Kylian Mbappé | Ki li an Em ba pê |
+| Thibaut Courtois | Ti bô Cua toa |
+| Jude Bellingham | Giút Be ling ham |
+| Arda Güler | A đa Guy lơ |
+| Deportivo de La Coruña | Đê póc ti vô đê La Cô ru nha |
+| Riazor | Ri a do |
+| Bernabéu | Béc na bêu |
+| Villarreal | Vi la rê an |
+| Nathan Saliba | Na than Xa li ba |
+| Nicolas Pépé | Ni cô lát Pê pê |
+| Osasuna | Ô xa xu na |
+| Real Ávila | Ri an A vi la |
+| Guti | Gu ti |
+| Arsenal | A xê nần |
 
