@@ -1,127 +1,156 @@
-# Từ điển phiên âm (giọng VieNeu đọc tên nước ngoài)
-Quy tắc: viết âm tiết tiếng Việt cách nhau, không dùng gạch nối. Thêm tên mới vào đây và vào `phon.json` của từng bài.
+# Từ điển phiên âm chuẩn 90+ (giọng VieNeu-TTS Hải Đăng)
 
-| Gốc | Đọc |
+> **Quy tắc bắt buộc:**
+> 1. **Luôn tra cứu IPA bản xứ trên mạng** (Wikipedia IPA / Forvo / UEFA pronunciation guide) + đối chiếu cách đọc chuẩn của BLV bóng đá Việt Nam **trước khi** viết `phon.json` cho bất kỳ tập mới nào. Tuyệt đối không tự đoán phiên âm.
+> 2. Viết các âm tiết tiếng Việt **cách nhau bằng dấu cách**, không dùng gạch nối (vì engine TTS gộp âm khi gặp gạch nối).
+> 3. Tránh các vần tiếng Việt gây chói tai hoặc nghe sai ngữ điệu (vd: không dùng `Ri an` cho *Real*, không dùng `Hô xê` cho *José Mourinho* người Bồ Đào Nha, không dùng `Xì ti` cho *City*, không dùng `nần` cho *Arsenal*, không dùng `tịt` cho *United*).
+
+## 1. Câu lạc bộ & Giải đấu
+
+| Gốc | IPA bản xứ | Đọc chuẩn (VieNeu-TTS) |
+|---|---|---|
+| Real Madrid | `/reˈal maˈðɾið/` | Rê an Ma đrít |
+| Barcelona | `/baɾθeˈlona/` | Bác xê lô na |
+| Barca | `/ˈbaɾsa/` | Bác xa |
+| Atletico Madrid | `/atˈletiko maˈðɾið/` | Át lê ti cô Ma đrít |
+| Villarreal | `/biʎareˈal/` | Vi da rê an |
+| Deportivo de La Coruña | `/depoɾˈtiβo ðe la koˈɾuɲa/` | Đê póc ti vô đê La Cô ru nha |
+| Deportivo | `/depoɾˈtiβo/` | Đê póc ti vô |
+| Real Sociedad | `/reˈal soθjeˈðað/` | Rê an Xô xi ê đát |
+| Real Ávila | `/reˈal ˈaβila/` | Rê an A vi la |
+| Osasuna | `/osaˈsuna/` | Ô xa xu na |
+| Athletic Club | `/atˈletik klup/` | Át lê tích Clúp |
+| Manchester United | `/ˈmæntʃɪstə juːˈnaɪtɪd/` | Man Chét xtơ Diu nai tựt |
+| Man United | `/mæn juːˈnaɪtɪd/` | Man Diu nai tựt |
+| Manchester City | `/ˈmæntʃɪstə ˈsɪti/` | Man Chét xtơ Xi ti |
+| Man City | `/mæn ˈsɪti/` | Man Xi ti |
+| Arsenal | `/ˈɑːsənəl/` | Ác xê nan |
+| Chelsea | `/ˈtʃelsi/` | Chen xi |
+| Aston Villa | `/ˈæstən ˈvɪlə/` | Át tơn Vi la |
+| Liverpool | `/ˈlɪvəpuːl/` | Li vơ pun |
+| Newcastle | `/ˈnjuːkɑːsəl/` | Niu cát xồ |
+| Bournemouth | `/ˈbɔːnməθ/` | Bon mớt |
+| Leeds | `/liːdz/` | Lít |
+| Hull City | `/hʌl ˈsɪti/` | Hân Xi ti |
+| Coventry | `/ˈkɒvəntri/` | Cô ven tri |
+| RB Leipzig | `/ˌɛʁbeː ˈlaɪptsɪç/` | A Bi Lép xích |
+| Freiburg | `/ˈfʁaɪbʊʁk/` | Phờ rai buốc |
+| PSG | `/pe ɛs ʒe/` | Pê Ét Giê |
+| Inter Milan | `/ˈinter miˈlan/` | In tơ Mi lan |
+| AC Milan | `/a tʃi miˈlan/` | A Xê Mi lan |
+| Juventus | `/juˈvɛntus/` | Giu ven tút |
+| Lazio | `/ˈlattsjo/` | La xi ô |
+| Napoli | `/ˈnaːpoli/` | Na pô li |
+| Roma | `/ˈroːma/` | Rô ma |
+| Atalanta | `/ataˈlanta/` | A ta lan ta |
+| Como | `/ˈkoːmo/` | Cô mô |
+| Frosinone | `/froziˈnoːne/` | Phrô xi nô nê |
+| Mantova | `/ˈmantova/` | Man tô va |
+| Basel | `/ˈbaːzəl/` | Ba dơn |
+| Grêmio | `/ˈɡɾemju/` | Grê mi ô |
+| Champions League | `/ˈtʃæmpiənz liːɡ/` | Chem pi ơn Lích |
+| Premier League | `/ˈpremiə liːɡ/` | Pri mi ơ Lích |
+| La Liga | `/la ˈliɣa/` | La Li ga |
+| Serie A | `/ˈsɛːrje ˈa/` | Xê ri A |
+
+## 2. Sân vận động & Địa danh
+
+| Gốc | IPA bản xứ | Đọc chuẩn (VieNeu-TTS) |
+|---|---|---|
+| Santiago Bernabéu | `/sanˈtjaɣo βeɾnaˈβeu/` | Xan ti a gô Béc na bêu |
+| Bernabéu | `/beɾnaˈβeu/` | Béc na bêu |
+| Camp Nou | `/ˌkamˈnɔw/` | Cam Nô |
+| Riazor | `/rjaˈθoɾ/` | Ri a xô |
+| Old Trafford | `/oʊld ˈtræfəd/` | Ôn Tra phớt |
+| Stamford Bridge | `/ˈstæmfəd brɪdʒ/` | Xtam phớt Bờ rít |
+| Etihad | `/ˈetihæd/` | Ê ti hát |
+| Emirates | `/ˈemɪrəts/` | Ê mi rết |
+| London | `/ˈlʌndən/` | Luân Đôn |
+| Saudi Arabia | — | Ả Rập Xê Út |
+| Bosnia và Herzegovina | — | Bốt xni a và Héc dê gô vi na |
+
+## 3. Huấn luyện viên
+
+| Gốc | IPA bản xứ | Đọc chuẩn (VieNeu-TTS) |
+|---|---|---|
+| José Mourinho | `/ʒuˈzɛ moˈɾiɲu/` (Bồ Đào Nha) | Giô xê Mu ri nhô |
+| Mourinho | `/moˈɾiɲu/` | Mu ri nhô |
+| Pep Guardiola | `/pɛp ɡwaɾðiˈɔla/` | Pép Goác đi ô la |
+| Xabi Alonso | `/ˈʃaβi aˈlonso/` | Xa bi A lôn xô |
+| Hansi Flick | `/ˈhanzi flɪk/` | Han xi Phờ lích |
+| Unai Emery | `/uˈnai ˈemeɾi/` | U nai Ê mê ri |
+| Gennaro Gattuso | `/dʒenˈnaːro ɡatˈtuːzo/` | Giê na rô Ga tu xô |
+| Enzo Maresca | `/ˈɛntso maˈreska/` | En xô Ma rét xca |
+| Cristian Chivu | `/kristiˈan ˈkivu/` | Crít xti an Chi vu |
+| Ferguson | `/ˈfɜːɡəsən/` | Phơ gu xơn |
+| Michael Carrick | `/ˈmaɪkəl ˈkærɪk/` | Mai cồn Ca rích |
+| Solskjaer | `/ˈsuːlʃæːr/` | Xôn xa |
+| Ten Hag | `/tɛn ˈɦɑx/` | Ten Hác |
+| Amorim | `/ɐmuˈɾĩ/` | A mô rim |
+| Moyes | `/mɔɪz/` | Moi |
+| Van Gaal | `/vɑn ˈɣaːl/` | Van Gan |
+
+## 4. Cầu thủ
+
+| Gốc | IPA bản xứ | Đọc chuẩn (VieNeu-TTS) |
+|---|---|---|
+| Vinícius Júnior | `/viˈnisjus ˈʒũɲoʁ/` (Brazil) | Vi ni xi út Giu ni ơ |
+| Vinícius | `/viˈnisjus/` | Vi ni xi út |
+| Kylian Mbappé | `/kiljan mbape/` (Pháp) | Ki li an Mờ ba pê |
+| Mbappé | `/mbape/` | Mờ ba pê |
+| Yan Diomande | `/jan djɔmɑ̃de/` (Pháp / Bờ Biển Ngà) | Yan Đi ô măng đê |
+| Federico Valverde | `/feðeˈɾiko βalˈβeɾðe/` | Phê đê ri cô Van véc đê |
+| Thibaut Courtois | `/ti.bo kuʁ.twa/` (Pháp / Bỉ) | Ti bô Cuốc toa |
+| Jude Bellingham | `/dʒuːd ˈbelɪŋəm/` (Anh) | Giút Be linh hăm |
+| Arda Güler | `/aɾˈda ɟyˈlæɾ/` (Thổ Nhĩ Kỳ) | A đa Gu lơ |
+| Guti | `/ˈɡuti/` | Gu ti |
+| Lamine Yamal | `/laˈmin dʒaˈmal/` | La min Ya man |
+| Raphinha | `/ʁaˈfiɲɐ/` | Ra phi nha |
+| Lionel Messi | `/ljoˈnel ˈmesi/` | Li ô nen Mét xi |
+| Cristiano Ronaldo | `/kɾiʃtiˈɐnu ʁoˈnaldu/` | Crít xti a nô Rô nan đô |
+| Ronaldo | `/ʁoˈnaldu/` | Rô nan đô |
+| Neymar | `/nejˈmaʁ/` | Nây ma |
+| Ronaldinho | `/ʁonawˈdʒiɲu/` | Rô nan đi nhô |
+| Andrés Iniesta | `/anˈdɾes iˈnjesta/` | An đrết I ni ết xta |
+| Lewandowski | `/lɛvanˈdɔfskʲi/` | Lê van đốp xki |
+| Ferran Torres | `/feˈran ˈtores/` | Phê ran Tô rét |
+| Julián Álvarez | `/xuˈljan ˈalβaɾes/` | Hu li an An va rét |
+| Erling Haaland | `/ˈæːɭɪŋ ˈhòːlɑn/` | Ơ linh Ha lan |
+| Gianluigi Donnarumma | `/dʒanluˈiːdʒi dɔnnaˈrumma/` | Gian lui gi Đô na ru ma |
+| Rodri | `/ˈroðɾi/` | Rô đri |
+| Bruno Fernandes | `/ˈbɾunu fɨɾˈnɐ̃dɨʃ/` | Bờ ru nô Phéc nan đét |
+| Lisandro Martinez | `/liˈsandɾo maɾˈtines/` | Li xan đrô Mác ti nết |
+| Barella | `/baˈrɛlla/` | Ba rê la |
+| Baleba | `/baleba/` | Ba lê ba |
+| Tielemans | `/ˈtiːləmɑns/` | Ti lơ manh |
+| Andrey Santos | `/ɐ̃ˈdɾej ˈsɐ̃tus/` | An đrây Xan tốt |
+| Nicolas Pépé | `/nikɔla pepe/` | Ni cô lát Pê pê |
+| Nathan Saliba | `/ˈneɪθən səˈliːbə/` | Nây thần Xa li ba |
+| Morgan Rogers | `/ˈmɔːɡən ˈrɒdʒəz/` | Mo gân Rô giơ |
+| Johan Manzambi | `/joˈan manˈzambi/` | Giô han Man dam bi |
+| Nicolas Jackson | `/nikɔla ˈdʒæksən/` | Ni cô lát Giắc xơn |
+| Alysson | `/ˈalisõ/` | A li xơn |
+| João Gomes | `/ʒuˈɐ̃w ˈɡomis/` | Giô ao Gô mét |
+| Moisés Caicedo | `/moiˈses kaiˈseðo/` | Môi xết Cai xê đô |
+| Estêvão | `/isˈtevɐ̃w/` | Ét tê vao |
+| Zion Suzuki | `/ˈzaɪən suˈzuki/` | Dai ơn Xu du ki |
+| Christos Mandas | `/ˈxristos ˈmandas/` | Crít xtót Man đát |
+| Tijjani Noslin | `/tiˈdʒani ˈnɔslɪn/` | Ti gia ni Nốt lin |
+| Alan Shearer | `/ˈælən ˈʃɪərə/` | A lân Si rơ |
+| Pelé | `/peˈlɛ/` | Pê lê |
+
+## 5. Thuật ngữ, Báo chí & Khác
+
+| Gốc | Đọc chuẩn (VieNeu-TTS) |
 |---|---|
-| Manchester United | Man Diu nai tịt / Man Diu |
-| Old Trafford | Ôn Tra phót |
-| Bournemouth | Bon mớt |
-| Bruno Fernandes | Bờ ru nô Phéc nan đét |
-| Lisandro Martinez | Li xan đrô Mác ti nết |
-| Michael Carrick | Mai cồn Ca rích |
-| Ferguson | Phơ gu xơn |
-| Mourinho | Mô ri nhô |
-| Solskjaer | Xôn sa |
-| Ten Hag | Ten Hác |
-| Amorim | A mô rim |
-| Moyes | Moi |
-| Van Gaal | Van Ga |
-| Glazer | Gờ lây dơ |
-| Jim Ratcliffe | Gim Rát clíp |
-| Gary Neville | Ghe ri Ne vin |
-| Jason Wilcox | Gie xần Uyn cốc |
-| Tielemans | Ti lơ manh |
-| Barella | Ba lê ba |
-| Andrey Santos | An đrây Xan tốt |
-| Atletico Madrid | Át lê ti cô Ma đrít |
-| Chelsea | Chen xi |
-| Aston Villa | Át tơn Vi la |
-| Como | Cô mô |
-| Leeds | Lít |
-| Champions League | Chem pi ần Lích |
-| Premier League | Pri mia Lích |
-| Real Madrid | Ri an Man rít |
 | derby | đác bi |
 | pressing | prét xinh |
-| Ronaldo | Rô nan đô |
-| Pelé | Pê lê |
 | VAR | Vi Ây A |
-| Manchester City | Man Chét xơ Xì ti / Man Xì ti |
-| Erling Haaland | Ớc ling Ha lân |
-| Gianluigi Donnarumma | Gian lui gi Đô na ru ma |
-| Enzo Maresca | En xô Ma rét xca |
-| Alan Shearer | A lân Si rơ |
-| Hull City | Hân Xì ti |
-| Gerónimo Rulli | Hê rô ni mô Ru li |
-| James Trafford | Giêm Tra phót |
-| RB Leipzig | A Bi Lai xích |
-| Newcastle | Niu cát xồ |
-| Pep Guardiola | Pép Goác đi ô la |
-| Etihad | E ti hát |
-| PSG | Pê Ét Giê |
-| Raphinha | Ra phi nha |
-| Barcelona | Bác xê lô na |
-| Barca | Bác xa |
-| Hansi Flick | Han xi Phờ lích |
-| Real Sociedad | Ri an Xô xi ê đát |
-| La Liga | La Li ga |
-| Camp Nou | Cam Nô |
-| Andrés Iniesta | An đrết I ni ết xta |
-| Ricardo Serna | Ri các đô Xéc na |
-| Neymar | Nây ma |
-| Ronaldinho | Rô nan đi nhô |
-| Lionel Messi | Li ô nen Mét xi |
-| Lamine Yamal | La min Ya man |
-| Julián Álvarez | Hu li an An va rét |
-| Lewandowski | Lê van đốp xki |
-| Ferran Torres | Phê ran Tô rét |
-| Basel | Ba xơn |
-| Rodri | Rô đri |
 | Opta | Óp ta |
-| Mundo Deportivo | Mun đô Đê póc ti vô |
-| Mbappé | Em ba pê |
-| Athletic Club | Át lê tích Clúp |
-| Deportivo | Đê póc ti vô |
-| Juventus | Giu ven tút |
-| Saudi Arabia | A rập Xê út |
-| Gennaro Gattuso | Giê na rô Ga tu xô |
-| Lazio | La xi ô |
-| Mantova | Man tô va |
-| Bosnia và Herzegovina | Bốt xni a và Héc dê gô vi na |
-| Serie A | Xê ri A |
-| AC Milan | A Xê Mi lan |
-| Napoli | Na pô li |
-| Roma | Rô ma |
-| Christos Mandas | Crít xtót Man đát |
-| Atalanta | A ta lan ta |
-| Tijjani Noslin | Ti gia ni Nốt lin |
-| Frosinone | Phrô xi nô nê |
-| Inter Milan | In tơ Mi lan |
-| Cristian Chivu | Crít xti an Chi vu |
-| Stamford Bridge | Xtam phót Bờ rít |
-| John Brooks | Giôn Bờ rúc |
-| Alysson | A li xơn |
-| Aston Villa | Át tơn Vi la |
-| João Gomes | Giô ao Gô mét |
-| Moisés Caicedo | Môi xết Cai xê đô |
-| Xabi Alonso | Xa bi A lôn xô |
-| Morgan Rogers | Mo gân Rô giơ |
-| Johan Manzambi | Giô han Man dam bi |
-| Nicolas Jackson | Ni cô lát Giắc xơn |
-| Freiburg | Phờ rai buốc |
-| Unai Emery | U nai Ê mê ri |
-| Coventry | Cô ven tri |
-| Grêmio | Grê mi ô |
-| Estêvão | Ét tê vao |
-| Zion Suzuki | Dai on Xu du ki |
 | Sky Sports | Xờ cai Xờ pót |
-| beIN Sports | bi in Xờ pót |
-| José Mourinho | Hô xê Mô ri nhô |
-| Vinícius Júnior | Vi ni xi út Giu ni o |
-| Yan Diomande | Yan Đi ô man đê |
-| Federico Valverde | Phê đê ri cô Van véc đê |
-| Kylian Mbappé | Ki li an Em ba pê |
-| Thibaut Courtois | Ti bô Cua toa |
-| Jude Bellingham | Giút Be ling ham |
-| Arda Güler | A đa Guy lơ |
-| Deportivo de La Coruña | Đê póc ti vô đê La Cô ru nha |
-| Riazor | Ri a do |
-| Bernabéu | Béc na bêu |
-| Villarreal | Vi la rê an |
-| Nathan Saliba | Na than Xa li ba |
-| Nicolas Pépé | Ni cô lát Pê pê |
-| Osasuna | Ô xa xu na |
-| Real Ávila | Ri an A vi la |
-| Guti | Gu ti |
-| Arsenal | A xê nần |
-
+| beIN Sports | Bi in Xờ pót |
+| Mundo Deportivo | Mun đô Đê póc ti vô |
+| Gary Neville | Ghe ri Ne vin |
+| Glazer | Gờ lây dơ |
+| Jim Ratcliffe | Gim Rát clíp |
+| Jason Wilcox | Gie xần Uyn cốc |
