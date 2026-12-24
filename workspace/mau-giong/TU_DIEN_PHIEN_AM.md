@@ -138,6 +138,20 @@
 | Tijjani Noslin | `/tiˈdʒani ˈnɔslɪn/` | Ti gia ni Nốt lin |
 | Alan Shearer | `/ˈælən ˈʃɪərə/` | A lân Si rơ |
 | Pelé | `/peˈlɛ/` | Pê lê |
+| Trabzonspor | `/trabzɔnˈspɔr/` | Tờ ráp dôn xpô |
+| Anfield | `/ˈænfiːld/` | An phin |
+| Brighton | `/ˈbraɪtən/` | Bờ rai tơn |
+| Tottenham | `/ˈtɒtənəm/` | Tốt tơn ham |
+| Arne Slot | `/ˈɑrnə ˈslɔt/` | A nơ Xờ lót |
+| Andoni Iraola | `/anˈdoni iɾaˈola/` | An đô ni I ra ô la |
+| Florian Wirtz | `/ˈfloːʁi̯aːn ˈvɪʁts/` | Phờ lo ri an Vớt |
+| Alexander Isak | `/alɛkˈsanːdɛr ˈiːsak/` | A lếch xan đơ I xác |
+| Bradley Barcola | `/bʁadle baʁkɔla/` | Bờ rát lây Ba cô la |
+| Cody Gakpo | `/ˈkoːdi ˈɣɑkpoː/` | Cô đi Gắc pô |
+| Mohamed Salah | `/moʊˈhæməd sɑːˈlɑː/` | Mô ha mét Xa la |
+| Philippe Coutinho | `/fiˈlipi kowˈtʃĩɲu/` | Phi li pê Cu ti nhô |
+| Yankuba Minteh | `/jaŋˈkuːba ˈmɪntɛ/` | Dan cu ba Min tê |
+| Ismaïla Sarr | `/ismaila saʁ/` | I xma i la Xa |
 
 ## 5. Thuật ngữ, Báo chí & Khác
 
