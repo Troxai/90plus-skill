@@ -73,11 +73,10 @@ Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). 
   - `tts_build.py` đã áp sẵn `ffmpeg -af atempo=1.15` lên `voice.wav` (tức **1,15×** so với giọng gốc VieNeu-TTS).
   - Trong Remotion (`<Audio playbackRate={PLAYBACK} />`), **KHÓA CỨNG `PLAYBACK = 1.0`** (`SPD = 1.15`, tối đa tuyệt đối `PLAYBACK <= 1.05`, tức tổng tốc độ không vượt quá **1,20×**).
   - **CẤM** tăng `PLAYBACK` lên `1.20–1.35` để nhồi kịch bản dài vào khung 180s Shorts. Nếu sau khi chạy `tts-vieneu.yml` thấy `voice.wav` > **176 giây**, phải **cắt gọn câu trong `voice.md`** và chạy lại TTS chứ không được đẩy `playbackRate`.
-- **QUY TẮC PHIÊN ÂM BẮT BUỘC (tra mạng trước khi viết `phon.json`):**
-  - Với **mọi tên cầu thủ, HLV, CLB, sân vận động**, **BẮT BUỘC tra cứu cách phát âm chuẩn bản xứ trên mạng** (Wikipedia IPA / Forvo / UEFA pronunciation guide) và đối chiếu cách đọc chuẩn của BLV bóng đá Việt Nam — **tuyệt đối không tự đoán phiên âm**.
+- **QUY TẮC PHIÊN ÂM BẮT BUỘC (tra trực tiếp Wikipedia trước khi viết `phon.json`):**
+  - Với **mọi tên cầu thủ, HLV, CLB, sân vận động**, **BẮT BUỘC mở/tra trực tiếp trang Wikipedia tiếng Anh (`en.wikipedia.org`) để lấy phiên âm IPA bản xứ ngay đầu bài** kết hợp kiểm tra tên gọi trên **Wikipedia tiếng Việt (`vi.wikipedia.org`)** — không tự đoán phiên âm và không dựa vào các trang tổng hợp kém uy tín.
   - Viết âm tiết tiếng Việt cách nhau bằng dấu cách (không dùng gạch nối để tránh engine gộp âm). Ví dụ chuẩn: `José Mourinho` → `Giô xê Mu ri nhô` (Bồ Đào Nha, KHÔNG đọc `Hô xê`), `Real Madrid` → `Rê an Ma đrít` (KHÔNG đọc `Ri an Man rít`), `Thibaut Courtois` → `Ti bô Cuốc toa`, `Kylian Mbappé` → `Ki li an Mờ ba pê`, `Vinícius Júnior` → `Vi ni xi út Giu ni ơ`, `Arda Güler` → `A đa Gu lơ`, `Jude Bellingham` → `Giút Be linh hăm`, `Villarreal` → `Vi da rê an`, `Arsenal` → `Ác xê nan`, `Man City` → `Man Xi ti`, `Premier League` → `Pri mi ơ Lích`, `Champions League` → `Chem pi ơn Lích`.
   - Từ điển đầy đủ kèm IPA: `workspace/mau-giong/TU_DIEN_PHIEN_AM.md` — luôn đối chiếu và cập nhật khi có tên mới.
-- Tên mới chưa chắc: **luôn check cả Wikipedia tiếng Việt (`vi.wikipedia.org`) và IPA bản xứ** để dùng tên gọi và cách đọc tự nhiên, chuẩn xác nhất với khán giả Việt Nam.
 
 ## 4. Hình ảnh (Flow / `generate_image`, phong cách poster đỏ–đen, phông xanh lá cây)
 - Tiền tố prompt cố định: `Vintage screen-print poster style, two-tone duotone (deep red and black on off-white), bold graphic shapes, coarse halftone grain (clearly a printed poster artwork).`
