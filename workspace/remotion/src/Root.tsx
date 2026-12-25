@@ -16,6 +16,7 @@ import {LAZVideo, LAZ_DUR} from './LAZ';
 import {CAVVideo, CAV_DUR} from './CAV';
 import {RMVVideo, RMV_DUR} from './RMV';
 import {LIVVideo, LIV_DUR} from './LIV';
+import {HULVideo, HUL_DUR} from './HUL';
 import {Thumb, ThumbProps} from './Thumbs';
 
 const ARS_THUMB_PROPS: ThumbProps = {
@@ -175,6 +176,20 @@ const LIV_THUMB_PROPS: ThumbProps = {
 	foot2: 'kẻ suýt bị bán lại hay nhất!',
 };
 
+const HUL_THUMB_PROPS: ThumbProps = {
+	variant: 'navy',
+	accent: '#E08E00',
+	kicker: '31,5% BÓNG · HẠNG 9 PL',
+	w1: 'Hull City',
+	w2: 'phá luật!',
+	r1: 'Cản 81%,',
+	r2: 'hạ MU, Spurs!',
+	strip: 'BÍ ẨN BẦY HỔ',
+	fig: 'hul/hul_tzolakis.png',
+	foot1: 'Bất bại sân nhà MKM',
+	foot2: '— trước Boxing Day!',
+};
+
 export const Root: React.FC = () => <>
   <Composition id="MUL" component={MULVideo} durationInFrames={Math.round(MUL_DUR*30)} fps={30} width={1920} height={1080} />
   <Composition id="MU2" component={MU2Video} durationInFrames={Math.round(MU2_DUR*30)} fps={30} width={1080} height={1920} />
@@ -192,6 +207,7 @@ export const Root: React.FC = () => <>
   <Composition id="CAV" component={CAVVideo} durationInFrames={Math.round(CAV_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="RMV" component={RMVVideo} durationInFrames={Math.round(RMV_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="LIV" component={LIVVideo} durationInFrames={Math.round(LIV_DUR*30)} fps={30} width={1080} height={1920} />
+  <Composition id="HUL" component={HULVideo} durationInFrames={Math.round(HUL_DUR*30)} fps={30} width={1080} height={1920} />
   <Still id="TH-ARS-3x4" component={Thumb} width={1080} height={1440} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-ARS-9x16" component={Thumb} width={1080} height={1920} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-BHA-3x4" component={Thumb} width={1080} height={1440} defaultProps={BHA_THUMB_PROPS} />
@@ -214,4 +230,6 @@ export const Root: React.FC = () => <>
   <Still id="TH-RMV-9x16" component={Thumb} width={1080} height={1920} defaultProps={RMV_THUMB_PROPS} />
   <Still id="TH-LIV-3x4" component={Thumb} width={1080} height={1440} defaultProps={LIV_THUMB_PROPS} />
   <Still id="TH-LIV-9x16" component={Thumb} width={1080} height={1920} defaultProps={LIV_THUMB_PROPS} />
+  <Still id="TH-HUL-3x4" component={Thumb} width={1080} height={1440} defaultProps={HUL_THUMB_PROPS} />
+  <Still id="TH-HUL-9x16" component={Thumb} width={1080} height={1920} defaultProps={HUL_THUMB_PROPS} />
 </>;
