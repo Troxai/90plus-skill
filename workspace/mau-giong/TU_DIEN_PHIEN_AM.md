@@ -152,6 +152,18 @@
 | Philippe Coutinho | `/fiˈlipi kowˈtʃĩɲu/` | Phi li pê Cu ti nhô |
 | Yankuba Minteh | `/jaŋˈkuːba ˈmɪntɛ/` | Dan cu ba Min tê |
 | Ismaïla Sarr | `/ismaila saʁ/` | I xma i la Xa |
+| Sergej Jakirović | `[sěrɡej jakǐːroʋitɕ]` (Bosnia) | Xéc gây Da ki rô vích |
+| Konstantinos Tzolakis | `[konstanˈtinos dzoˈlacis]` (Hy Lạp) | Công xtan ti nốt Dô la kít |
+| Oli McBurnie | `/ˈɒli məkˈbɜːni/` (Scotland/Anh) | Ô li Mắc bơ ni |
+| Mohamed Belloumi | `/moʊˈhæməd bɛˈluːmi/` (Algeria) | Mô ha mét Bê lu mi |
+| Acun Ilıcalı | `[aˈdʒun ɯˈɫɯdʒaɫɯ]` (Thổ Nhĩ Kỳ) | A giun Ư lư gia lư |
+| Roberto De Zerbi | `/de ˈdzɛrbi/` (Ý) | Đê Déc bi |
+| Olympiacos | `/olimbiaˈkos/` (Hy Lạp) | Ô lim pi a cốt |
+| Middlesbrough | `/ˈmɪdəlzbrə/` (Anh) | Mít đừn brơ |
+| Crete | `/kriːt/` | Crít |
+| Conference League | `/ˈkɒnfərəns liːɡ/` | Con phờ rơn Lích |
+| Boxing Day | `/ˈbɒksɪŋ deɪ/` | Bốc xinh Đây |
+| MKM Stadium | — | Em Cây Em Xtê đi âm |
 
 ## 5. Thuật ngữ, Báo chí & Khác
 
