@@ -164,6 +164,28 @@
 | Conference League | `/ˈkɒnfərəns liːɡ/` | Con phờ rơn Lích |
 | Boxing Day | `/ˈbɒksɪŋ deɪ/` | Bốc xinh Đây |
 | MKM Stadium | — | Em Cây Em Xtê đi âm |
+| Everton | `/ˈɛvərtən/` (Anh) | Ê vơ tơn |
+| Sunderland | `/ˈsʌndərlənd/` (Anh) | Xăn đơ lân |
+| Goodison Park | `/ˈɡʊdɪsən pɑːrk/` (Anh) | Gút đi xơn Pác |
+| Hill Dickinson Stadium | `/hɪl ˈdɪkɪnsən ˈsteɪdiəm/` (Anh) | Hiu Đích kin xơn Xtê đi âm |
+| West Ham United | `/wɛst hæm/` (Anh) | Oét Ham |
+| Ipswich Town | `/ˈɪpswɪtʃ/` (Anh) | Íp xuých |
+| Crystal Palace | `/ˈkrɪstəl ˈpælɪs/` (Anh) | Crít xtôn Pa lít |
+| David Moyes | `/ˈdeɪvɪd mɔɪz/` (Scotland) | Đê vít Moi |
+| Régis Le Bris | `/ʁeʒis lə bʁi/` (Pháp) | Rê gít Lơ Bờ ri |
+| Harry Catterick | `/ˈhæri ˈkætərɪk/` (Anh) | Ha ri Ca tơ rích |
+| Jordan Pickford | `/ˈdʒɔːrdən ˈpɪkfərd/` (Anh) | Gio đần Pích phớt |
+| Jack Grealish | `/dʒæk ˈɡriːlɪʃ/` (Anh) | Giắc Gri lít |
+| Nilson Angulo | `/ˈnilson aŋˈɡulo/` (Ecuador) | Nin xôn An gu lô |
+| Noah Sadiki | `/noa sadiki/` (Bỉ/CHDC Congo) | Nô a Xa đi ki |
+| Thierno Barry | `/tjɛʁno baʁi/` (Pháp) | Ti éc nô Ba ri |
+| Merlin Röhl | `/ˈmɛʁlɪn ʁøːl/` (Đức) | Mơ lin Rôn |
+| Christian Nørgaard | `/ˈnɶɐ̯ˌkɒˀ/` (Đan Mạch) | Crít xti an Nơ gát |
+| Iliman Ndiaye | `/iliman ˈndʒaɪ/` (Senegal) | I li man En giai |
+| Granit Xhaka | `/ˈɡɾanit ˈdʒaka/` (Thụy Sĩ) | Gờ ra nít Gia ca |
+| Brian Brobbey | `/ˈbrɑːbi/` (Hà Lan) | Bờ rai ân Bờ róp bi |
+| Kevin Danso | `/ˈkɛvɪn ˈdanso/` (Áo) | Kê vin Đan xô |
+| Dan Friedkin | `/ˈfriːdkɪn/` (Mỹ) | Đan Phờ rít kin |
 
 ## 5. Thuật ngữ, Báo chí & Khác
 
