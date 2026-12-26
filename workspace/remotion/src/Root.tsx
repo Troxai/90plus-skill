@@ -183,7 +183,7 @@ const HUL_THUMB_PROPS: ThumbProps = {
 	w1: 'Hull City',
 	w2: 'phá luật!',
 	r1: 'Cản 81%,',
-	r2: 'hạ MU, Spurs!',
+	r2: 'hạ cả MU!',
 	strip: 'BÍ ẨN BẦY HỔ',
 	fig: 'hul/hul_tzolakis.png',
 	foot1: 'Bất bại sân nhà MKM',

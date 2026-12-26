@@ -1,0 +1,52 @@
+name: 90+ Render Thumbnails Only
+
+on:
+  workflow_dispatch:
+    inputs:
+      thumb_3x4_id:
+        description: "Remotion Still ID for 3:4 TikTok thumbnail (e.g. TH-HUL-3x4)"
+        required: true
+      thumb_9x16_id:
+        description: "Remotion Still ID for 9:16 YouTube/FB thumbnail (e.g. TH-HUL-9x16)"
+        required: true
+      out_dir:
+        description: "Episode output dir (e.g. workspace/hull-city-bi-an-pha-luat)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Remotion deps & render 3:4 + 9:16 thumbnails
+        working-directory: workspace/remotion
+        env:
+          T34: ${{ github.event.inputs.thumb_3x4_id }}
+          T916: ${{ github.event.inputs.thumb_9x16_id }}
+          OUT_DIR: ${{ github.event.inputs.out_dir }}
+        run: |
+          npm install --silent
+          mkdir -p "../../$OUT_DIR"
+          npx remotion still src/index.ts "$T34" "../../$OUT_DIR/thumb_3x4_tiktok.jpg" --image-format=jpeg --gl=swangle
+          npx remotion still src/index.ts "$T916" "../../$OUT_DIR/thumb_9x16_ytfb.jpg" --image-format=jpeg --gl=swangle
+          ls -lh "../../$OUT_DIR"/thumb_*.jpg
+
+      - name: Commit thumbnails to branch
+        env:
+          OUT_DIR: ${{ github.event.inputs.out_dir }}
+        run: |
+          git config user.name "90plus-bot"
+          git config user.email "90plus-bot@users.noreply.github.com"
+          git add "$OUT_DIR/thumb_3x4_tiktok.jpg" "$OUT_DIR/thumb_9x16_ytfb.jpg"
+          git commit -m "Re-render thumbnails ($OUT_DIR)" || true
+          git push origin HEAD
