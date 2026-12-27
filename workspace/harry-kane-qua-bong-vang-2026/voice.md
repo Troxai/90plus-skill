@@ -27,5 +27,4 @@
 27. Trước kỳ nghỉ đông, Leverkusen dẫn đầu 31 điểm, Freiburg và Dortmund cùng 30, còn Bayern tụt xuống thứ 4 với 29 điểm.
 28. Ngày 13 tháng 1 tới, Bayern sẽ đại chiến Leverkusen tại Allianz Arena trong khi ngày tái xuất của Kane vẫn bỏ ngỏ.
 29. Đúng tuần lễ này, The Guardian vừa gọi Kane là số một thế giới, xếp trên Yamal, Mbappé và Erling Haaland, còn Messi đứng thứ 9 và Ronaldo hạng 60.
-30. Đó là trọn vẹn đồng xu hai mặt: cá nhân toàn diện bậc nhất nước Anh hiện đại, nhưng đẩy cả tập thể vào thế phụ thuộc tuyệt đối.
-31. Góc nhìn 90+ là canh bạc sang Đức đã thành công rực rỡ — theo anh em, Kane có xứng đáng số một tuyệt đối năm 2026 không? Hãy bình luận nhé!
+30. Góc nhìn 90+ là canh bạc sang Đức đã thành công rực rỡ — theo anh em, Kane có xứng đáng số một tuyệt đối năm 2026 không? Hãy bình luận nhé!
