@@ -214,7 +214,7 @@ const HKN_THUMB_PROPS: ThumbProps = {
 	w1: 'Harry Kane',
 	w2: '73 bàn!',
 	r1: 'Đỉnh hay bẫy?',
-	strip: 'HƠN MBAPPÉ 28 ĐIỂM',
+	strip: '1.055 VS 1.027 (+28)',
 	fig: 'hkn/hkn_kane.png',
 	foot1: 'Mất Kane, Bayern tụt',
 	foot2: 'hạng 4 Bundesliga!',
