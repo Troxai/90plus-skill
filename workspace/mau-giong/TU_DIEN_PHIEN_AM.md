@@ -203,6 +203,23 @@
 | Hamburger SV | `/ˈhambʊʁk/` (Đức) | Ham buốc |
 | Lille OSC | `/lil/` (Pháp) | Lin |
 | France Football | `/fʁɑ̃s ˈfʊtbɔːl/` | Phrăng Phút bôn |
+| Paris Saint-Germain | `/paʁi sɛ̃ ʒɛʁmɛ̃/` (Pháp) | Pa ri Xanh Giéc manh |
+| Ligue 1 | `/liɡ œ̃/` (Pháp) | Lích ăng |
+| RC Lens | `/lɑ̃s/` (Pháp) | Lăng |
+| AS Monaco | `/mɔnako/` (Pháp) | Mô na cô |
+| Dubai | — | Đu bai |
+| Budapest | — | Bu đa pét |
+| Qatar | — | Ca ta |
+| Luis Enrique | `/ˈlwis enˈrike/` (Tây Ban Nha) | Lu ít En ri kê |
+| Vitinha | `/viˈtiɲɐ/` (Bồ Đào Nha) | Vi ti nha |
+| João Neves | `/ʒuˈɐ̃w ˈnɛvɨʃ/` (Bồ Đào Nha) | Giô ao Nê vớt |
+| Fabián Ruiz | `/faˈβjan ˈrwiθ/` (Tây Ban Nha) | Pha bi an Ru ít |
+| Achraf Hakimi | `/ˈaʃraf haˈkiːmi/` (Maroc) | Ác ráp Ha ki mi |
+| Ousmane Dembélé | `/usman dɛ̃bele/` (Pháp) | Út man Đem bê lê |
+| Khvicha Kvaratskhelia | `/ˈxvitʃʰa kʼvaɾatʃʰˈxɛlia/` (Georgia) | Khơ vi cha Cờ va rát xkhê li a |
+| Désiré Doué | `/deziʁe dwe/` (Pháp) | Đê di rê Đu ê |
+| Karim Benzema | `/kaʁim bɛ̃zema/` (Pháp) | Ca rim Ben dê ma |
+| Globe Soccer Awards | — | Gờ lốp Xóc cơ Ơ guốt |
 
 ## 5. Thuật ngữ, Báo chí & Khác
 
