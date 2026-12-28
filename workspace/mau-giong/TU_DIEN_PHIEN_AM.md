@@ -186,6 +186,23 @@
 | Brian Brobbey | `/ˈbrɑːbi/` (Hà Lan) | Bờ rai ân Bờ róp bi |
 | Kevin Danso | `/ˈkɛvɪn ˈdanso/` (Áo) | Kê vin Đan xô |
 | Dan Friedkin | `/ˈfriːdkɪn/` (Mỹ) | Đan Phờ rít kin |
+| Harry Kane | `/ˈhæri keɪn/` (Anh) | Ha ri Kên |
+| Vincent Kompany | `/vɛ̃sɑ̃ kɔ̃pani/` (Bỉ/Pháp) | Vanh xăng Com pa ni |
+| Michael Olise | `/ˈmaɪkəl əˈliːseɪ/` (Anh/Pháp) | Mai cồn Ô li xê |
+| Karl-Heinz Rummenigge | `/kaʁl ˈhaɪnts ˈʁʊmənɪɡə/` (Đức) | Can Hain Ru mê ni ghê |
+| Dieter Müller | `/ˈdiːtɐ ˈmʏlɐ/` (Đức) | Đi tơ Miu lơ |
+| Gerd Müller | `/ɡɛʁt ˈmʏlɐ/` (Đức) | Ghét Miu lơ |
+| Michael Owen | `/ˈmaɪkəl ˈoʊən/` (Anh) | Mai cồn Ô uần |
+| Peter Shilton | `/ˈpiːtə ˈʃɪltən/` (Anh) | Pi tơ Sin tơn |
+| Bayern Munich | `/ˈbaɪərn ˈmjuːnɪk/` | Bai ơn Miu ních |
+| Bundesliga | `/ˈbʊndəsliːɡə/` (Đức) | Bun đét li ga |
+| Bayer Leverkusen | `/ˈbaɪɐ ˈleːvɐkuːzn̩/` (Đức) | Bai ơ Lê vơ cu dơn |
+| Borussia Dortmund | `/bɔˈʁʊsi̯a ˈdɔʁtmʊnt/` (Đức) | Đót mun |
+| 1. FC Köln | `/kœln/` (Đức) | Côn |
+| TSG 1899 Hoffenheim | `/ˈhɔfn̩haɪm/` (Đức) | Hóp phen haim |
+| Hamburger SV | `/ˈhambʊʁk/` (Đức) | Ham buốc |
+| Lille OSC | `/lil/` (Pháp) | Lin |
+| France Football | `/fʁɑ̃s ˈfʊtbɔːl/` | Phrăng Phút bôn |
 
 ## 5. Thuật ngữ, Báo chí & Khác
 
