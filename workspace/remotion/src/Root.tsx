@@ -20,6 +20,7 @@ import {HULVideo, HUL_DUR} from './HUL';
 import {MOYVideo, MOY_DUR} from './MOY';
 import {HKNVideo, HKN_DUR} from './HKN';
 import {PSGVideo, PSG_DUR} from './PSG';
+import {MSIVideo, MSI_DUR} from './MSI';
 import {Thumb, ThumbProps} from './Thumbs';
 
 const ARS_THUMB_PROPS: ThumbProps = {
@@ -235,6 +236,21 @@ const PSG_THUMB_PROPS: ThumbProps = {
 	foot2: 'đế chế siêu sao!',
 };
 
+const MSI_THUMB_PROPS: ThumbProps = {
+	variant: 'versus',
+	accent: '#E84D8A',
+	accent2: '#12264A',
+	kicker: '62 G+A · TUỔI 39',
+	w1: 'Messi',
+	w2: 'vs Mbappé',
+	r1: '62 vs 60!',
+	strip: 'KỲ TÍCH HAY DO MLS?',
+	fig: 'msi/msi_messi_miami.png',
+	fig2: 'yml/yml_mbappe.png',
+	foot1: 'Rời châu Âu 3 năm,',
+	foot2: 'vẫn vượt cả thế hệ mới!',
+};
+
 export const Root: React.FC = () => <>
   <Composition id="MUL" component={MULVideo} durationInFrames={Math.round(MUL_DUR*30)} fps={30} width={1920} height={1080} />
   <Composition id="MU2" component={MU2Video} durationInFrames={Math.round(MU2_DUR*30)} fps={30} width={1080} height={1920} />
@@ -256,6 +272,7 @@ export const Root: React.FC = () => <>
   <Composition id="MOY" component={MOYVideo} durationInFrames={Math.round(MOY_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="HKN" component={HKNVideo} durationInFrames={Math.round(HKN_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="PSG" component={PSGVideo} durationInFrames={Math.round(PSG_DUR*30)} fps={30} width={1080} height={1920} />
+  <Composition id="MSI" component={MSIVideo} durationInFrames={Math.round(MSI_DUR*30)} fps={30} width={1080} height={1920} />
   <Still id="TH-ARS-3x4" component={Thumb} width={1080} height={1440} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-ARS-9x16" component={Thumb} width={1080} height={1920} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-BHA-3x4" component={Thumb} width={1080} height={1440} defaultProps={BHA_THUMB_PROPS} />
@@ -286,4 +303,6 @@ export const Root: React.FC = () => <>
   <Still id="TH-HKN-9x16" component={Thumb} width={1080} height={1920} defaultProps={HKN_THUMB_PROPS} />
   <Still id="TH-PSG-3x4" component={Thumb} width={1080} height={1440} defaultProps={PSG_THUMB_PROPS} />
   <Still id="TH-PSG-9x16" component={Thumb} width={1080} height={1920} defaultProps={PSG_THUMB_PROPS} />
+  <Still id="TH-MSI-3x4" component={Thumb} width={1080} height={1440} defaultProps={MSI_THUMB_PROPS} />
+  <Still id="TH-MSI-9x16" component={Thumb} width={1080} height={1920} defaultProps={MSI_THUMB_PROPS} />
 </>;
