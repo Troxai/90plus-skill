@@ -1,0 +1,58 @@
+name: Repack 90+ PSG 1080p Artifact
+
+on:
+  push:
+    branches:
+      - ep/psg-de-che-5-giai-globe-soccer-2026
+    paths:
+      - ".github/workflows/repack-mp4.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  repack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Download rendered 1080p artifact and repack under 90MB
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/psg_art workspace/psg-de-che-5-giai-globe-soccer-2026
+          gh run download 52407598098 -n 90plus-PSG -D /tmp/psg_art
+          ls -lh /tmp/psg_art/
+          ffmpeg -y -i /tmp/psg_art/PSG.mp4 \
+            -vf "scale=1080:1920:flags=lanczos" \
+            -c:v libx264 -preset medium -crf 25 -maxrate 3600k -bufsize 7200k \
+            -pix_fmt yuv420p -movflags +faststart \
+            -c:a aac -b:a 160k \
+            workspace/psg-de-che-5-giai-globe-soccer-2026/psg_de_che_2026_final_1080p.mp4
+          ls -lh workspace/psg-de-che-5-giai-globe-soccer-2026/psg_de_che_2026_final_1080p.mp4
+          SIZE=$(stat -c%s workspace/psg-de-che-5-giai-globe-soccer-2026/psg_de_che_2026_final_1080p.mp4)
+          echo "FINAL_BYTES=$SIZE"
+          if [ "$SIZE" -gt 95000000 ]; then
+            echo "Still >95MB, re-encoding at crf 27..."
+            ffmpeg -y -i /tmp/psg_art/PSG.mp4 \
+              -vf "scale=1080:1920:flags=lanczos" \
+              -c:v libx264 -preset medium -crf 27 -maxrate 3200k -bufsize 6400k \
+              -pix_fmt yuv420p -movflags +faststart \
+              -c:a aac -b:a 160k \
+              workspace/psg-de-che-5-giai-globe-soccer-2026/psg_de_che_2026_final_1080p.mp4
+            ls -lh workspace/psg-de-che-5-giai-globe-soccer-2026/psg_de_che_2026_final_1080p.mp4
+          fi
+
+      - name: Probe video & commit to branch
+        run: |
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name,r_frame_rate -show_entries format=duration,size -of default=noprint_wrappers=1 workspace/psg-de-che-5-giai-globe-soccer-2026/psg_de_che_2026_final_1080p.mp4
+          git config user.name "90plus-bot"
+          git config user.email "90plus-bot@users.noreply.github.com"
+          git add workspace/psg-de-che-5-giai-globe-soccer-2026/psg_de_che_2026_final_1080p.mp4
+          git commit -m "Render PSG to workspace/psg-de-che-5-giai-globe-soccer-2026/psg_de_che_2026_final_1080p.mp4 (repacked <95MB)"
+          git push origin HEAD
