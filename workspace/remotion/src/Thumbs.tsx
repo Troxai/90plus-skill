@@ -812,12 +812,14 @@ const ThumbTactical: React.FC<ThumbProps> = ({kicker, w1, w2, r1, r2, strip, fig
 					display: 'flex',
 					alignItems: 'center',
 					justifyContent: 'space-between',
-					padding: '0 72px',
+					gap: 24,
+					padding: '0 64px',
 					fontFamily: 'JetBrains Mono',
 					fontWeight: 700,
-					fontSize: isTall ? 28 : 24,
-					letterSpacing: 4,
+					fontSize: isTall ? 23 : 22,
+					letterSpacing: isTall ? 2.5 : 3,
 					color: '#9CA3AF',
+					whiteSpace: 'nowrap',
 					zIndex: 6,
 				}}
 			>
