@@ -16,10 +16,17 @@ import '@fontsource/jetbrains-mono/latin-700.css';
 // QUY TẮC TỐC ĐỘ: KHÓA CỨNG PLAYBACK = 1.0 (SPD = 1.15x từ tts_build.py)
 const PLAYBACK = 1.0;
 const SPD = 1.15 * PLAYBACK;
-// PLACEHOLDER_T0 — synced with exact 32-line timeline.json from tts-vieneu.yml
-const T0: [number, number][] = Array.from({length: 32}, (_, i) => [i * 6.1, i * 6.1 + 5.75] as [number, number]);
+const T0: [number, number][] = [
+	[0.0, 5.252], [5.572, 10.549], [10.869, 17.45], [17.77, 23.814], [24.134, 29.018],
+	[29.338, 34.216], [34.536, 39.801], [40.121, 47.325], [47.645, 52.345], [52.665, 57.68],
+	[58.0, 66.042], [66.362, 72.39], [72.71, 77.675], [77.995, 84.367], [84.687, 89.832],
+	[90.152, 96.688], [97.008, 102.798], [103.118, 108.46], [108.78, 114.424], [114.744, 119.458],
+	[119.778, 124.388], [124.708, 131.011], [131.331, 137.877], [138.197, 144.306], [144.626, 150.784],
+	[151.104, 156.504], [156.824, 161.704], [162.024, 167.851], [168.171, 173.73], [174.05, 179.779],
+	[180.099, 186.243], [186.563, 192.611],
+];
 const T = T0.map(([a, b]) => [a / SPD, b / SPD]);
-export const LEE_DUR = Math.round((T0[T0.length - 1][1] / SPD + 3.3) * 30) / 30;
+export const LEE_DUR = Math.round((192.611 / SPD + 3.3) * 30) / 30; // ~170.80s (160-180s Shorts, PLAYBACK=1.0!)
 
 const W = 1080, H = 1920;
 const SERIF = 'Playfair Display', MONO = 'JetBrains Mono';
@@ -264,7 +271,7 @@ export const LEEVideo: React.FC = () => {
 								Người mở tỷ số phút thứ 5 là bản hợp đồng <B c={LEEDS_GOLD}>0 đồng</B>, từng bị coi là hết thời!
 							</S>
 							<BigNum t={t} a={s(1) + 0.1} txt="£0" y={365} size={420} c={LEEDS_GOLD_LT} op={0.95} />
-							<Stamp x={95} y={820} t={t} a={s(1) + 0.35} text="PEN PHÚT 04:35" c={LEEDS_BLUE} rot={-6} size={28} />
+							<Stamp x={75} y={795} t={t} a={s(1) + 0.35} text="PEN PHÚT 04:35" c={LEEDS_BLUE} rot={-6} size={28} />
 							<Circle x={540} y={1395} r={300} c={LEEDS_GOLD_LT} t={t} a={s(1) + 0.12} />
 							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={990} t={t} a={s(1) + 0.12} from="up" />
 						</>
@@ -761,8 +768,8 @@ export const LEEVideo: React.FC = () => {
 							<div style={{position: 'absolute', left: 70, top: 755, width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 18, color: LEEDS_BLUE, zIndex: 4}}>
 								Tạm hạng 4 ngày 29/12 · Lần cuối châu Âu: 12/2002 (24 năm!)
 							</div>
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={300} y={1845} h={870} t={t} a={s(27) + 0.14} from="left" />
-							<Fig src="lee/lee_stach.png" sizeKey="lee_stach" x={780} y={1845} h={840} t={t} a={s(27) + 0.22} from="right" />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={280} y={1845} h={860} t={t} a={s(27) + 0.14} from="left" />
+							<Fig src="lee/lee_stach.png" sizeKey="lee_stach" x={765} y={1845} h={640} t={t} a={s(27) + 0.22} from="right" />
 						</>
 					)}
 
