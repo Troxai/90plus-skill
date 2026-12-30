@@ -236,3 +236,13 @@
 | Glazer | Gờ lây dơ |
 | Jim Ratcliffe | Gim Rát clíp |
 | Jason Wilcox | Gie xần Uyn cốc |
+| Inter Miami | In tơ Mai a mi |
+| Argentina | Ác hen ti na |
+| Campeones Cup | Cam pê ô nết Cúp |
+| Cruz Azul | Crút A xun |
+| Columbus Crew | Cô lum bớt Cru |
+| MLS | Em En Ét |
+| MVP | Em Vi Pi |
+| World Cup | Guôn Cúp |
+| El Gráfico | En Gờ ra phi cô |
+

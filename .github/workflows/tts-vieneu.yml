@@ -19,6 +19,10 @@ on:
         description: "Optional repo path to commit voice.wav & timeline.json back to branch (e.g. workspace/remotion/public/ars)"
         required: false
         default: ""
+      engine:
+        description: "TTS engine: auto (VieNeu-TTS API first, fallback edge-tts) or edge (fast edge-tts fallback when VieNeu tunnel is offline)"
+        required: false
+        default: "auto"
 
 permissions:
   contents: write
@@ -46,6 +50,7 @@ jobs:
           VNTTS_BASE_URL: ${{ secrets.VNTTS_BASE_URL }}
           VNTTS_MODEL: "vieneu-tts"
           VNTTS_VOICE: "Hải Đăng"
+          TTS_ENGINE: ${{ github.event.inputs.engine }}
           SRC_MD_IN: ${{ github.event.inputs.voice_md }}
           PHON_IN: ${{ github.event.inputs.phon_json }}
           MAX_LINES: ${{ github.event.inputs.max_lines }}
