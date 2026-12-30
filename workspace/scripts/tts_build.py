@@ -2,7 +2,8 @@
 """TTS builder cho 90+:
 1. Ưu tiên API OpenAI-compatible nếu có VNTTS_API_KEY (VNTTS_BASE_URL mặc định https://tts.vutrongkhai.com/v1, model vieneu-tts, giọng Hải Đăng)
 2. Nếu đặt TTS_URL: gọi dịch vụ TTS HTTP riêng
-3. Fallback: VieNeu local -> edge-tts (vi-VN-NamMinhNeural)
+3. Local: VieNeu-TTS cài trên máy (giọng Hải Đăng)
+KHÔNG fallback sang edge-tts hay bất kỳ giọng đọc nào khác — nếu VieNeu-TTS lỗi sẽ báo lỗi và dừng hẳn.
 Usage: tts_build.py <script.md> <outdir> <phon.json>
 Output: outdir/voice.wav + outdir/timeline.json"""
 import sys, re, json, subprocess, os, urllib.request, numpy as np, wave
@@ -12,8 +13,6 @@ os.makedirs(os.path.join(out, 'tmp'), exist_ok=True)
 P = json.load(open(ph, encoding='utf-8'))
 L = [m.group(1) for l in open(md, encoding='utf-8') for m in [re.match(r'\d+\. (.*)', l.strip())] if m]
 
-ENGINE = os.environ.get('TTS_ENGINE', '').lower()
-EDGE_VOICE = os.environ.get('EDGE_VOICE', 'vi-VN-NamMinhNeural')
 VNTTS_API_KEY = os.environ.get('VNTTS_API_KEY', '').strip()
 VNTTS_BASE_URL = (os.environ.get('VNTTS_BASE_URL') or 'https://tts.vutrongkhai.com/v1').strip().rstrip('/')
 VNTTS_MODEL = (os.environ.get('VNTTS_MODEL') or 'vieneu-tts').strip()
@@ -46,15 +45,10 @@ def synth_vntts_api(text: str, out_wav: str) -> None:
     open(raw, 'wb').write(resp.read())
   to_pcm_wav(raw, out_wav)
 
-def synth_edge(text: str, out_wav: str) -> None:
-  mp3 = out_wav + '.mp3'
-  subprocess.run([sys.executable, '-m', 'edge_tts', '--voice', EDGE_VOICE, '--text', text, '--write-media', mp3], check=True)
-  to_pcm_wav(mp3, out_wav)
-
 def synth_line(text: str, out_wav: str) -> None:
   global V
   import time
-  if VNTTS_API_KEY and ENGINE != 'edge':
+  if VNTTS_API_KEY:
     last_err = None
     for attempt in range(5):
       try:
@@ -65,7 +59,10 @@ def synth_line(text: str, out_wav: str) -> None:
         last_err = e
         print(f'[WARN] VNTTS API attempt {attempt+1}/5 failed ({e}), retrying...', file=sys.stderr)
         time.sleep(5 * (attempt + 1))
-    print(f'[WARN] VNTTS API failed after 5 attempts ({last_err}), falling back...', file=sys.stderr)
+    raise RuntimeError(
+      f'VieNeu-TTS API ({VNTTS_BASE_URL}, voice={VNTTS_VOICE}) failed after 5 attempts: {last_err}. '
+      'Fallback to other voices is disabled.'
+    )
   if os.environ.get('TTS_URL'):
     subprocess.run([
       'curl', '-sS', '-X', 'POST', os.environ['TTS_URL'],
@@ -74,16 +71,10 @@ def synth_line(text: str, out_wav: str) -> None:
       '-o', out_wav
     ], check=True)
     return
-  if ENGINE == 'edge':
-    synth_edge(text, out_wav)
-    return
-  try:
-    if V is None:
-      from vieneu import Vieneu
-      V = Vieneu()
-    V.save(V.infer(text, voice=VNTTS_VOICE, style='doc_truyen'), out_wav)
-  except ImportError:
-    synth_edge(text, out_wav)
+  if V is None:
+    from vieneu import Vieneu
+    V = Vieneu()
+  V.save(V.infer(text, voice=VNTTS_VOICE, style='doc_truyen'), out_wav)
 
 segs = []
 sr = None

@@ -68,6 +68,9 @@ Người dùng xưng "anh", gọi Claude là "em" (đổi theo người dùng). 
   - Video dài 16:9 (**6–8 phút**): cần ~75–95 câu gọn.
 
 ## 3. Giọng đọc
+- **QUY TẮC KHÓA CỨNG GIỌNG ĐỌC (KHÔNG BAO GIỜ ĐỔI GIỌNG):**
+  - Kênh 90+ **CHỈ dùng duy nhất giọng "Hải Đăng" (VieNeu-TTS)** qua `tts-vieneu.yml` / `scripts/tts_build.py`.
+  - **CẤM TUYỆT ĐỐI** fallback sang `edge-tts` (`vi-VN-NamMinhNeural`) hay bất kỳ engine/giọng đọc nào khác. Nếu server VieNeu-TTS (`tts.vutrongkhai.com`) bị lỗi hoặc offline, **PHẢI dừng quy trình và báo anh kiểm tra/bật lại tunnel**, tuyệt đối không tự đổi giọng hay render/đăng video bằng giọng khác.
 - VieNeu trên máy: `scripts/tts_build.py` (xem mục 0). Mỗi câu 1 file, cắt lặng (|s|<300), nối nghỉ 0,32s, ghi timeline T, ghép WAV.
 - **QUY TẮC TỐC ĐỘ GIỌNG BẮT BUỘC (tránh đọc nhanh như rap):**
   - `tts_build.py` đã áp sẵn `ffmpeg -af atempo=1.15` lên `voice.wav` (tức **1,15×** so với giọng gốc VieNeu-TTS).
