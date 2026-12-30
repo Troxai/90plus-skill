@@ -2,7 +2,7 @@
 
 - **Khung sườn sử dụng:** Khung #9 — "Một người, nhiều phiên bản" (*Michael MacKelvie*) — xoay xa nhất (**9 tập rồi chưa lặp!** Lần cuối dùng ở Tập 7 Raphinha Barca; tuyệt đối không lặp 3 tập gần nhất: Khung #1 Tập 14 Harry Kane, Khung #6 Tập 15 PSG, Khung #2 Tập 16 Messi).
 - **Khuôn thumbnail:** `navy` (Poster Navy Halftone kinh điển — tiếp nối đúng vòng xoay `navy` HUL → `bignum` MOY → `paper` HKN → `tactical` PSG → `versus` MSI → **`navy`** LEE); màu nhấn `accent: '#D48806'` (vàng hổ phách đặc trưng Leeds United trên nền navy đậm).
-- **Định dạng:** 9:16 dọc (1080×1920, 30fps), `PLAYBACK = 1.0` (`SPD = 1.15×` chuẩn tự nhiên), **28 câu gọn**, mục tiêu **165–177 giây**.
+- **Định dạng:** 9:16 dọc (1080×1920, 30fps), `PLAYBACK = 1.0` (`SPD = 1.15×` chuẩn tự nhiên), **32 câu gọn**, mục tiêu **168–178 giây**.
 - **Số đinh BigNum:** **`0–5`** (thảm bại sân nhà của Hull City) → **`17`** (17 bàn PL trong năm 2026 = đúng 17 bàn của cả 4 mùa cuối Everton!) → **`14`** (14 bàn thua sau 18 vòng 26/27, giảm 18 bàn so với mùa trước) → **`24`** (24 năm chờ trời Âu).
 - **Nhân vật Phương án B (phông xanh `#00FF00`):** `lee_dcl.png`, `lee_dcl_everton.png`, `lee_farke.png`, `lee_stach.png`, `lee_trafford.png` + tái sử dụng thư viện `hul/hul_tzolakis.png`, `mci/mci_haaland.png`, `moy/moy_moyes.png`.
 

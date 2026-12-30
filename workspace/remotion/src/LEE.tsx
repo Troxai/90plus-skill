@@ -16,8 +16,8 @@ import '@fontsource/jetbrains-mono/latin-700.css';
 // QUY TẮC TỐC ĐỘ: KHÓA CỨNG PLAYBACK = 1.0 (SPD = 1.15x từ tts_build.py)
 const PLAYBACK = 1.0;
 const SPD = 1.15 * PLAYBACK;
-// PLACEHOLDER_T0 — will be synced with exact timeline.json from tts-vieneu.yml
-const T0: [number, number][] = Array.from({length: 28}, (_, i) => [i * 6.9, i * 6.9 + 6.55] as [number, number]);
+// PLACEHOLDER_T0 — synced with exact 32-line timeline.json from tts-vieneu.yml
+const T0: [number, number][] = Array.from({length: 32}, (_, i) => [i * 6.1, i * 6.1 + 5.75] as [number, number]);
 const T = T0.map(([a, b]) => [a / SPD, b / SPD]);
 export const LEE_DUR = Math.round((T0[T0.length - 1][1] / SPD + 3.3) * 30) / 30;
 
@@ -172,7 +172,6 @@ const Scene: React.FC<{t: number; start: number; end: number; children: React.Re
 	);
 };
 
-// Sơ đồ chiến thuật minh hoạ: 4-3-3 → 3-5-2 → 3-4-2-1
 const PitchSwitch: React.FC<{x: number; y: number; w: number; h: number; mode: '433' | '352' | '3421'; t: number; a: number; label: string}> = ({x, y, w, h, mode, t, a, label}) => {
 	const u = E(t, a, a + 0.65, Easing.out(Easing.cubic));
 	const p433: [number, number][] = [
@@ -241,8 +240,8 @@ export const LEEVideo: React.FC = () => {
 			</svg>
 
 			<Paper>
-				{/* SCENE 0 (lines 0–5): HOOK — Hull 0-5 Leeds, £0, 17 vs 17, 3 versions hub */}
-				<Scene t={t} start={0} end={s(5, 1)}>
+				{/* SCENE 0 (lines 0–6): HOOK — Hull 0-5 Leeds, £0, 17 vs legends, 17 vs 17, Hub 3 versions */}
+				<Scene t={t} start={0} end={s(6, 1)}>
 					<ClubBadge x={70} y={88} t={t} a={0.05} name="LEEDS UNITED · MW18" c={LEEDS_BLUE} tc="#FFFFFF" crest size={20} />
 
 					{t < s(1) && (
@@ -303,7 +302,38 @@ export const LEEVideo: React.FC = () => {
 
 					{t >= s(3) && t < s(4) && (
 						<>
-							<S x={70} y={195} t={t} a={s(3)} size={42} align="center">
+							<S x={70} y={195} t={t} a={s(3)} size={40} align="center">
+								Kỷ lục ghi bàn <B c={LEEDS_BLUE}>1 năm dương lịch</B> của Leeds tại PL
+							</S>
+							<div style={{position: 'absolute', left: 70, top: 360, width: 940, background: '#faf8f2', border: `6px solid ${INK}`, boxShadow: '10px 14px 0 rgba(0,0,0,.22)', padding: '20px 28px', zIndex: 4}}>
+								{[
+									['#1', 'TONY YEBOAH', '1995', '22', 1.0, NAVY],
+									['#2', 'J. F. HASSELBAINK', '1998', '20', 20 / 22, NAVY],
+									['#3', 'MARK VIDUKA', '2003', '19', 19 / 22, NAVY],
+									['#4', 'CALVERT-LEWIN', '2026 (£0)', '17', 17 / 22, LEEDS_GOLD],
+								].map(([rk, nm, yr, val, pct, col], idx) => (
+									<div key={nm as string} style={{marginBottom: idx < 3 ? 18 : 0, opacity: E(t, s(3) + idx * 0.08, s(3) + 0.35 + idx * 0.08)}}>
+										<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontFamily: MONO}}>
+											<div>
+												<span style={{fontWeight: 700, fontSize: 22, color: col as string, marginRight: 12}}>{rk}</span>
+												<span style={{fontWeight: 700, fontSize: 22, color: INK}}>{nm}</span>
+												<span style={{fontSize: 16, color: '#666', marginLeft: 10}}>{yr}</span>
+											</div>
+											<span style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 42, color: col as string}}>{val}</span>
+										</div>
+										<div style={{height: 14, background: 'rgba(0,0,0,0.08)', marginTop: 6}}>
+											<div style={{height: '100%', background: col as string, width: `${E(t, s(3) + 0.1 + idx * 0.1, s(3) + 0.65 + idx * 0.1) * (pct as number) * 100}%`}} />
+										</div>
+									</div>
+								))}
+							</div>
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={860} t={t} a={s(3) + 0.14} from="up" />
+						</>
+					)}
+
+					{t >= s(4) && t < s(5) && (
+						<>
+							<S x={70} y={195} t={t} a={s(4)} size={42} align="center">
 								Nghịch lý điên rồ: <B c={RED}>4 mùa ở Everton</B> = <B c={LEEDS_BLUE}>1 năm ở Leeds</B>!
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 385, width: 940, display: 'flex', gap: 22, zIndex: 4}}>
@@ -318,26 +348,26 @@ export const LEEVideo: React.FC = () => {
 									<div style={{fontFamily: MONO, fontSize: 18, color: '#555', marginTop: 6}}>TRONG 1 NĂM DƯƠNG LỊCH</div>
 								</div>
 							</div>
-							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={285} y={1845} h={840} t={t} a={s(3) + 0.14} from="left" dim={0.65} />
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={795} y={1845} h={880} t={t} a={s(3) + 0.22} from="right" />
+							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={285} y={1845} h={840} t={t} a={s(4) + 0.14} from="left" dim={0.65} />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={795} y={1845} h={880} t={t} a={s(4) + 0.22} from="right" />
 						</>
 					)}
 
-					{t >= s(4) && t < s(5) && (
+					{t >= s(5) && t < s(6) && (
 						<>
-							<BigNum t={t} a={s(4)} txt="?" y={300} size={460} c={LEEDS_GOLD_LT} op={0.5} />
-							<S x={70} y={280} t={t} a={s(4) + 0.08} size={50} align="center">
+							<BigNum t={t} a={s(5)} txt="?" y={300} size={460} c={LEEDS_GOLD_LT} op={0.5} />
+							<S x={70} y={280} t={t} a={s(5) + 0.08} size={50} align="center">
 								Cùng một tiền đạo, cùng một giải đấu. Vì sao <B c={LEEDS_BLUE}>1 năm ở Leeds</B> lại bằng đúng <B c={EVERTON_BLUE}>4 năm ở Goodison Park</B>?
 							</S>
-							<DashArrow d="M 320 1120 Q 540 940 760 1120" t={t} a={s(4) + 0.3} c={RED} w={10} />
-							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={280} y={1845} h={780} t={t} a={s(4) + 0.12} from="left" dim={0.7} />
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={790} y={1845} h={810} t={t} a={s(4) + 0.18} from="right" />
+							<DashArrow d="M 320 1120 Q 540 940 760 1120" t={t} a={s(5) + 0.3} c={RED} w={10} />
+							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={280} y={1845} h={780} t={t} a={s(5) + 0.12} from="left" dim={0.7} />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={790} y={1845} h={810} t={t} a={s(5) + 0.18} from="right" />
 						</>
 					)}
 
-					{t >= s(5) && (
+					{t >= s(6) && (
 						<>
-							<S x={70} y={195} t={t} a={s(5)} size={42} align="center">
+							<S x={70} y={195} t={t} a={s(6)} size={42} align="center">
 								Giải mã <B c={LEEDS_BLUE}>nhiều phiên bản</B> của Calvert-Lewin & <B c={LEEDS_GOLD}>Daniel Farke</B>
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 385, width: 940, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, zIndex: 4}}>
@@ -346,53 +376,53 @@ export const LEEVideo: React.FC = () => {
 									['BẢN 02', '2021–25', '17 bàn / 4 mùa\nChấn thương', RED],
 									['BẢN 03', '2025–26', '25 bàn PL\nHồi sinh Leeds', LEEDS_GOLD],
 								].map(([tag, yr, desc, col], idx) => (
-									<div key={tag} style={{background: '#faf8f2', borderTop: `10px solid ${col}`, padding: '20px 14px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.22)', opacity: E(t, s(5) + idx * 0.1, s(5) + 0.4 + idx * 0.1)}}>
+									<div key={tag} style={{background: '#faf8f2', borderTop: `10px solid ${col}`, padding: '20px 14px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.22)', opacity: E(t, s(6) + idx * 0.1, s(6) + 0.4 + idx * 0.1)}}>
 										<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 17, color: col}}>{tag}</div>
 										<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 38, color: INK, marginTop: 6}}>{yr}</div>
 										<div style={{fontFamily: MONO, fontSize: 15, color: '#555', marginTop: 8, whiteSpace: 'pre-line', lineHeight: 1.35}}>{desc}</div>
 									</div>
 								))}
 							</div>
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={300} y={1845} h={870} t={t} a={s(5) + 0.15} from="left" />
-							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={770} y={1845} h={870} t={t} a={s(5) + 0.22} from="right" />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={300} y={1845} h={870} t={t} a={s(6) + 0.15} from="left" />
+							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={770} y={1845} h={870} t={t} a={s(6) + 0.22} from="right" />
 						</>
 					)}
 					<Ground y={1845} t={t} a={0.1} />
 				</Scene>
 
-				{/* SCENE 1 (lines 6–10): PHIÊN BẢN 01 & 02 — Everton đỉnh cao → bóng tối */}
-				<Scene t={t} start={s(6)} end={s(10, 1)}>
-					<ClubBadge x={70} y={88} t={t} a={s(6) + 0.04} name="PHIÊN BẢN 01 & 02 · EVERTON" c={EVERTON_BLUE} tc="#FFFFFF" size={20} />
+				{/* SCENE 1 (lines 7–11): PHIÊN BẢN 01 & 02 — Everton đỉnh cao → bóng tối */}
+				<Scene t={t} start={s(7)} end={s(11, 1)}>
+					<ClubBadge x={70} y={88} t={t} a={s(7) + 0.04} name="PHIÊN BẢN 01 & 02 · EVERTON" c={EVERTON_BLUE} tc="#FFFFFF" size={20} />
 
-					{t < s(7) && (
-						<>
-							<S x={70} y={195} t={t} a={s(6)} size={42} align="center">
-								<B c={EVERTON_BLUE}>Mùa 2020–21</B>: dưới tay Carlo Ancelotti, anh là số 9 đáng sợ bậc nhất!
-							</S>
-							<BigNum t={t} a={s(6) + 0.12} txt="16" y={360} size={390} c={EVERTON_BLUE} op={0.32} />
-							<Stat x={70} y={515} label="BÀN NGOẠI HẠNG ANH (33 TRẬN)" val="16 BÀN" t={t} a={s(6) + 0.16} vc={EVERTON_BLUE} bar={EVERTON_BLUE} pct={16 / 21} />
-							<Stat x={70} y={645} label="TỔNG MỌI ĐẤU TRƯỜNG (39 TRẬN)" val="21 BÀN" t={t} a={s(6) + 0.28} vc={INK} bar={LEEDS_GOLD} pct={1.0} />
-							<Circle x={540} y={1415} r={275} c={EVERTON_BLUE} t={t} a={s(6) + 0.14} />
-							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={540} y={1845} h={910} t={t} a={s(6) + 0.14} from="up" />
-						</>
-					)}
-
-					{t >= s(7) && t < s(8) && (
+					{t < s(8) && (
 						<>
 							<S x={70} y={195} t={t} a={s(7)} size={42} align="center">
-								Từ 9/2019 đến 5/2021, chỉ đúng <B c={RED}>Harry Kane</B> ghi nhiều bàn hơn anh tại Anh!
+								<B c={EVERTON_BLUE}>Mùa 2020–21</B>: dưới tay Carlo Ancelotti, anh là số 9 đáng sợ bậc nhất!
 							</S>
-							<Clip x={70} y={405} t={t} a={s(7) + 0.16} src="PREMIERLEAGUE.COM · THỐNG KÊ" border={EVERTON_BLUE}>
-								&ldquo;Ở tuổi 24, Calvert-Lewin đứng trên đỉnh cao: <b>Cầu thủ xuất sắc nhất Everton</b> và góp mặt tại <b>chung kết Euro 2020</b> cùng tuyển Anh.&rdquo;
-							</Clip>
-							<Stamp x={280} y={760} t={t} a={s(7) + 0.35} text="Á QUÂN EURO 2020" c={EVERTON_BLUE} rot={-4} size={30} />
-							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={540} y={1845} h={880} t={t} a={s(7) + 0.16} from="left" />
+							<BigNum t={t} a={s(7) + 0.12} txt="16" y={360} size={390} c={EVERTON_BLUE} op={0.32} />
+							<Stat x={70} y={515} label="BÀN NGOẠI HẠNG ANH (33 TRẬN)" val="16 BÀN" t={t} a={s(7) + 0.16} vc={EVERTON_BLUE} bar={EVERTON_BLUE} pct={16 / 21} />
+							<Stat x={70} y={645} label="TỔNG MỌI ĐẤU TRƯỜNG (39 TRẬN)" val="21 BÀN" t={t} a={s(7) + 0.28} vc={INK} bar={LEEDS_GOLD} pct={1.0} />
+							<Circle x={540} y={1415} r={275} c={EVERTON_BLUE} t={t} a={s(7) + 0.14} />
+							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={540} y={1845} h={910} t={t} a={s(7) + 0.14} from="up" />
 						</>
 					)}
 
 					{t >= s(8) && t < s(9) && (
 						<>
-							<S x={70} y={195} t={t} a={s(8)} size={40} align="center">
+							<S x={70} y={195} t={t} a={s(8)} size={42} align="center">
+								Từ 9/2019 đến 5/2021, chỉ đúng <B c={RED}>Harry Kane</B> ghi nhiều bàn hơn anh tại Anh!
+							</S>
+							<Clip x={70} y={405} t={t} a={s(8) + 0.16} src="PREMIERLEAGUE.COM · THỐNG KÊ" border={EVERTON_BLUE}>
+								&ldquo;Ở tuổi 24, Calvert-Lewin đứng trên đỉnh cao: <b>Cầu thủ xuất sắc nhất Everton</b> và góp mặt tại <b>chung kết Euro 2020</b> cùng tuyển Anh.&rdquo;
+							</Clip>
+							<Stamp x={280} y={760} t={t} a={s(8) + 0.35} text="Á QUÂN EURO 2020" c={EVERTON_BLUE} rot={-4} size={30} />
+							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={540} y={1845} h={880} t={t} a={s(8) + 0.16} from="left" />
+						</>
+					)}
+
+					{t >= s(9) && t < s(10) && (
+						<>
+							<S x={70} y={195} t={t} a={s(9)} size={40} align="center">
 								<B c={RED}>Phiên bản 02</B>: 4 mùa bóng tối của chấn thương liên miên
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 365, width: 940, background: '#faf8f2', border: `6px solid ${INK}`, boxShadow: '10px 14px 0 rgba(0,0,0,.22)', padding: '24px 26px', zIndex: 4}}>
@@ -409,32 +439,32 @@ export const LEEVideo: React.FC = () => {
 											<span style={{color: '#555'}}>{note}</span>
 										</div>
 										<div style={{height: 16, background: 'rgba(0,0,0,0.08)', marginTop: 6}}>
-											<div style={{height: '100%', background: RED, width: `${E(t, s(8) + i * 0.1, s(8) + 0.55 + i * 0.1) * (pct as number) * 100}%`}} />
+											<div style={{height: '100%', background: RED, width: `${E(t, s(9) + i * 0.1, s(9) + 0.55 + i * 0.1) * (pct as number) * 100}%`}} />
 										</div>
 									</div>
 								))}
 							</div>
-							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={540} y={1845} h={840} t={t} a={s(8) + 0.14} from="up" dim={0.48} />
+							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={540} y={1845} h={840} t={t} a={s(9) + 0.14} from="up" dim={0.48} />
 						</>
 					)}
 
-					{t >= s(9) && t < s(10) && (
+					{t >= s(10) && t < s(11) && (
 						<>
-							<S x={70} y={195} t={t} a={s(9)} size={42} align="center">
+							<S x={70} y={195} t={t} a={s(10)} size={42} align="center">
 								Từ 2022 đến 2025: <B c={RED}>âm gần 14 bàn kỳ vọng</B> — tệ nhất giải!
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 410, width: 940, zIndex: 4}}>
-								<Stat x={0} y={0} label="BÀN THẮNG KỲ VỌNG (xG · 3 MÙA)" val="25,7" t={t} a={s(9) + 0.12} vc={INK} bar={GRAY} pct={1.0} />
-								<Stat x={0} y={140} label="BÀN THẮNG THỰC TẾ (PL)" val="12" t={t} a={s(9) + 0.25} vc={RED} bar={RED} pct={12 / 25.7} />
+								<Stat x={0} y={0} label="BÀN THẮNG KỲ VỌNG (xG · 3 MÙA)" val="25,7" t={t} a={s(10) + 0.12} vc={INK} bar={GRAY} pct={1.0} />
+								<Stat x={0} y={140} label="BÀN THẮNG THỰC TẾ (PL)" val="12" t={t} a={s(10) + 0.25} vc={RED} bar={RED} pct={12 / 25.7} />
 							</div>
-							<Stamp x={205} y={760} t={t} a={s(9) + 0.38} text="HỤT -13,7 BÀN SO VỚI xG!" c={RED} rot={-5} size={30} />
-							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={540} y={1845} h={860} t={t} a={s(9) + 0.18} from="left" dim={0.42} />
+							<Stamp x={205} y={760} t={t} a={s(10) + 0.38} text="HỤT -13,7 BÀN SO VỚI xG!" c={RED} rot={-5} size={30} />
+							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={540} y={1845} h={860} t={t} a={s(10) + 0.18} from="left" dim={0.42} />
 						</>
 					)}
 
-					{t >= s(10) && (
+					{t >= s(11) && (
 						<>
-							<S x={70} y={195} t={t} a={s(10)} size={42} align="center">
+							<S x={70} y={195} t={t} a={s(11)} size={42} align="center">
 								Hè 2025: Everton để anh rời đi <B c={RED}>miễn phí (£0)</B> sau tròn 9 năm!
 							</S>
 							<div style={{position: 'absolute', left: 90, top: 420, width: 900, background: '#faf8f2', border: `6px solid ${INK}`, boxShadow: '12px 15px 0 rgba(0,0,0,.22)', padding: '28px 30px', textAlign: 'center', zIndex: 4}}>
@@ -442,62 +472,62 @@ export const LEEVideo: React.FC = () => {
 								<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 58, color: INK, marginTop: 10}}>EVERTON → LEEDS</div>
 								<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 28, color: RED, marginTop: 8}}>PHÍ CHUYỂN NHƯỢNG: £0</div>
 							</div>
-							<DashArrow d="M 330 1180 Q 540 990 740 1180" t={t} a={s(10) + 0.28} c={EVERTON_BLUE} w={10} />
-							<Fig src="moy/moy_moyes.png" sizeKey="moy_moyes" x={270} y={1845} h={850} t={t} a={s(10) + 0.14} from="left" />
-							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={770} y={1845} h={830} t={t} a={s(10) + 0.2} from="right" dim={0.6} />
+							<DashArrow d="M 330 1180 Q 540 990 740 1180" t={t} a={s(11) + 0.28} c={EVERTON_BLUE} w={10} />
+							<Fig src="moy/moy_moyes.png" sizeKey="moy_moyes" x={270} y={1845} h={850} t={t} a={s(11) + 0.14} from="left" />
+							<Fig src="lee/lee_dcl_everton.png" sizeKey="lee_dcl_everton" x={770} y={1845} h={830} t={t} a={s(11) + 0.2} from="right" dim={0.6} />
 						</>
 					)}
-					<Ground y={1845} t={t} a={s(6)} />
+					<Ground y={1845} t={t} a={s(7)} />
 				</Scene>
 
-				{/* SCENE 2 (lines 11–14): PHIÊN BẢN 03 (KHỞI ĐẦU) & FARKE BÊN BỜ VỰC */}
-				<Scene t={t} start={s(11)} end={s(14, 1)}>
-					<ClubBadge x={70} y={88} t={t} a={s(11) + 0.04} name="THÁNG 8–11/2025 · KHỦNG HOẢNG" c={RED} tc="#FFFFFF" size={20} />
+				{/* SCENE 2 (lines 12–15): PHIÊN BẢN 03 (KHỞI ĐẦU) & FARKE BÊN BỜ VỰC */}
+				<Scene t={t} start={s(12)} end={s(15, 1)}>
+					<ClubBadge x={70} y={88} t={t} a={s(12) + 0.04} name="THÁNG 8–11/2025 · KHỦNG HOẢNG" c={RED} tc="#FFFFFF" size={20} />
 
-					{t < s(12) && (
-						<>
-							<S x={70} y={195} t={t} a={s(11)} size={42} align="center">
-								Đổi áo tưởng đổi vận — nhưng <B c={RED}>10 trận đầu ở Leeds</B> chỉ có đúng 1 bàn!
-							</S>
-							<BigNum t={t} a={s(11) + 0.12} txt="1/10" y={365} size={350} c={GRAY} op={0.85} />
-							<Stamp x={235} y={785} t={t} a={s(11) + 0.35} text="MẤT SUẤT ĐÁ CHÍNH" c={RED} rot={-5} size={30} />
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={880} t={t} a={s(11) + 0.16} from="up" dim={0.5} />
-						</>
-					)}
-
-					{t >= s(12) && t < s(13) && (
+					{t < s(13) && (
 						<>
 							<S x={70} y={195} t={t} a={s(12)} size={42} align="center">
-								Thua 4 trận liền, <B c={LEEDS_BLUE}>Daniel Farke</B> đứng sát mép vực sa thải!
+								Đổi áo tưởng đổi vận — nhưng <B c={RED}>10 trận đầu ở Leeds</B> chỉ có đúng 1 bàn!
 							</S>
-							<Clip x={70} y={395} t={t} a={s(12) + 0.14} src="BBC SPORT · THÁNG 11/2025" border={RED}>
-								&ldquo;Sau chuỗi 4 thất bại liên tiếp tại Ngoại hạng Anh, ban lãnh đạo Leeds <b>đã bắt đầu tìm ứng viên thay thế</b> Daniel Farke.&rdquo;
-							</Clip>
-							<Stamp x={260} y={760} t={t} a={s(12) + 0.32} text="BỜ VỰC SA THẢI" c={RED} rot={4} size={30} />
-							<Circle x={540} y={1425} r={260} c={RED} t={t} a={s(12) + 0.18} />
-							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={910} t={t} a={s(12) + 0.18} from="left" />
+							<BigNum t={t} a={s(12) + 0.12} txt="1/10" y={365} size={350} c={GRAY} op={0.85} />
+							<Stamp x={235} y={785} t={t} a={s(12) + 0.35} text="MẤT SUẤT ĐÁ CHÍNH" c={RED} rot={-5} size={30} />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={880} t={t} a={s(12) + 0.16} from="up" dim={0.5} />
 						</>
 					)}
 
 					{t >= s(13) && t < s(14) && (
 						<>
 							<S x={70} y={195} t={t} a={s(13)} size={42} align="center">
+								Thua 4 trận liền, <B c={LEEDS_BLUE}>Daniel Farke</B> đứng sát mép vực sa thải!
+							</S>
+							<Clip x={70} y={395} t={t} a={s(13) + 0.14} src="BBC SPORT · THÁNG 11/2025" border={RED}>
+								&ldquo;Sau chuỗi 4 thất bại liên tiếp tại Ngoại hạng Anh, ban lãnh đạo Leeds <b>đã bắt đầu tìm ứng viên thay thế</b> Daniel Farke.&rdquo;
+							</Clip>
+							<Stamp x={260} y={760} t={t} a={s(13) + 0.32} text="BỜ VỰC SA THẢI" c={RED} rot={4} size={30} />
+							<Circle x={540} y={1425} r={260} c={RED} t={t} a={s(13) + 0.18} />
+							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={910} t={t} a={s(13) + 0.18} from="left" />
+						</>
+					)}
+
+					{t >= s(14) && t < s(15) && (
+						<>
+							<S x={70} y={195} t={t} a={s(14)} size={42} align="center">
 								Ám ảnh cũ ở <B c={LEEDS_GOLD}>Norwich</B>: 2 lần xuống hạng, kỷ lục thua liền!
 							</S>
-							<BigNum t={t} a={s(13) + 0.1} txt="15" y={355} size={390} c={RED} op={0.9} />
+							<BigNum t={t} a={s(14) + 0.1} txt="15" y={355} size={390} c={RED} op={0.9} />
 							<div style={{position: 'absolute', left: 100, top: 750, width: 880, background: '#faf8f2', borderLeft: `12px solid ${RED}`, padding: '20px 26px', boxShadow: '8px 10px 0 rgba(0,0,0,.2)', zIndex: 4}}>
 								<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 19, color: RED}}>NORWICH CITY · 2019–2021</div>
 								<div style={{fontFamily: SERIF, fontSize: 32, color: INK, marginTop: 6}}>
 									<b>15 trận thua PL liên tiếp</b> — bị sa thải ngày 06/11/2021 dù vừa thắng Brentford 2–1!
 								</div>
 							</div>
-							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={840} t={t} a={s(13) + 0.18} from="right" dim={0.62} />
+							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={840} t={t} a={s(14) + 0.18} from="right" dim={0.62} />
 						</>
 					)}
 
-					{t >= s(14) && (
+					{t >= s(15) && (
 						<>
-							<S x={70} y={220} t={t} a={s(14)} size={45} align="center">
+							<S x={70} y={220} t={t} a={s(15)} size={45} align="center">
 								Biến số nào <B c={LEEDS_GOLD}>bẻ ngoặt cả hai số phận</B>?
 							</S>
 							<div style={{position: 'absolute', left: 85, top: 445, width: 910, background: NAVY, color: '#FFFFFF', border: `8px solid ${LEEDS_GOLD_LT}`, boxShadow: '12px 16px 0 rgba(0,0,0,.28)', padding: '38px 30px', textAlign: 'center', zIndex: 4}}>
@@ -505,31 +535,31 @@ export const LEEVideo: React.FC = () => {
 								<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 78, marginTop: 14}}>MCI 2–0 LEE</div>
 								<div style={{fontFamily: MONO, fontSize: 20, color: '#DBEAFE', marginTop: 12}}>Khoảnh khắc cứu cả mùa giải tại Etihad</div>
 							</div>
-							<Circle x={540} y={1425} r={255} c={LEEDS_BLUE} t={t} a={s(14) + 0.16} />
-							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={890} t={t} a={s(14) + 0.16} from="up" />
+							<Circle x={540} y={1425} r={255} c={LEEDS_BLUE} t={t} a={s(15) + 0.16} />
+							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={890} t={t} a={s(15) + 0.16} from="up" />
 						</>
 					)}
-					<Ground y={1845} t={t} a={s(11)} />
+					<Ground y={1845} t={t} a={s(12)} />
 				</Scene>
 
-				{/* SCENE 3 (lines 15–20): TÁCH BIẾN SỐ — 4-3-3 → 3-5-2 & Bùng nổ dữ liệu */}
-				<Scene t={t} start={s(15)} end={s(20, 1)}>
-					<ClubBadge x={70} y={88} t={t} a={s(15) + 0.04} name="TÁCH BIẾN SỐ · CHIẾN THUẬT" c={LEEDS_BLUE} tc="#FFFFFF" crest size={20} />
+				{/* SCENE 3 (lines 16–22): TÁCH BIẾN SỐ — 4-3-3 → 3-5-2, tuyển Anh & Bùng nổ dữ liệu */}
+				<Scene t={t} start={s(16)} end={s(22, 1)}>
+					<ClubBadge x={70} y={88} t={t} a={s(16) + 0.04} name="TÁCH BIẾN SỐ · CHIẾN THUẬT" c={LEEDS_BLUE} tc="#FFFFFF" crest size={20} />
 
-					{t < s(16) && (
+					{t < s(17) && (
 						<>
-							<S x={70} y={195} t={t} a={s(15)} size={42} align="center">
+							<S x={70} y={195} t={t} a={s(16)} size={42} align="center">
 								Farke đập bỏ <B c={GRAY}>4-3-3 kiểm soát</B>, xoay sang <B c={LEEDS_BLUE}>3-5-2 trực diện</B>!
 							</S>
-							<PitchSwitch x={70} y={365} w={445} h={560} mode="433" t={t} a={s(15) + 0.1} label="CŨ · 4-3-3 (CÔ LẬP)" />
-							<PitchSwitch x={565} y={365} w={445} h={560} mode="352" t={t} a={s(15) + 0.35} label="MỚI · 3-5-2 (CẶP CÔNG)" />
-							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={850} t={t} a={s(15) + 0.2} from="up" />
+							<PitchSwitch x={70} y={365} w={445} h={560} mode="433" t={t} a={s(16) + 0.1} label="CŨ · 4-3-3 (CÔ LẬP)" />
+							<PitchSwitch x={565} y={365} w={445} h={560} mode="352" t={t} a={s(16) + 0.35} label="MỚI · 3-5-2 (CẶP CÔNG)" />
+							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={850} t={t} a={s(16) + 0.2} from="up" />
 						</>
 					)}
 
-					{t >= s(16) && t < s(17) && (
+					{t >= s(17) && t < s(18) && (
 						<>
-							<S x={70} y={195} t={t} a={s(16)} size={42} align="center">
+							<S x={70} y={195} t={t} a={s(17)} size={42} align="center">
 								Ghi bàn sau <B c={LEEDS_GOLD}>4 phút</B> — mở mạch <B c={GREEN}>5 trận nổ súng liên tiếp</B>!
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 385, width: 940, display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 14, zIndex: 4}}>
@@ -540,51 +570,67 @@ export const LEEVideo: React.FC = () => {
 									['BRE', '1 BÀN'],
 									['CRY', '2 BÀN'],
 								].map(([opp, g], idx) => (
-									<div key={opp} style={{background: GREEN, color: '#fff', padding: '20px 8px', textAlign: 'center', boxShadow: '6px 8px 0 rgba(0,0,0,.22)', opacity: E(t, s(16) + idx * 0.08, s(16) + 0.3 + idx * 0.08)}}>
+									<div key={opp} style={{background: GREEN, color: '#fff', padding: '20px 8px', textAlign: 'center', boxShadow: '6px 8px 0 rgba(0,0,0,.22)', opacity: E(t, s(17) + idx * 0.08, s(17) + 0.3 + idx * 0.08)}}>
 										<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 22}}>{opp}</div>
 										<div style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: 24, marginTop: 6, color: '#FEF08A'}}>{g}</div>
 									</div>
 								))}
 							</div>
-							<Stamp x={185} y={620} t={t} a={s(16) + 0.38} text="CẦU THỦ THÁNG 12/2025" c={LEEDS_GOLD} rot={-4} size={28} />
+							<Stamp x={185} y={620} t={t} a={s(17) + 0.38} text="CẦU THỦ THÁNG 12/2025" c={LEEDS_GOLD} rot={-4} size={28} />
 							<div style={{position: 'absolute', left: 70, top: 735, width: 940, textAlign: 'center', fontFamily: MONO, fontSize: 18, color: '#444', zIndex: 4}}>
 								Cầu thủ Leeds đầu tiên nhận giải kể từ Rio Ferdinand (10/2001)
 							</div>
-							<Circle x={540} y={1405} r={280} c={LEEDS_GOLD_LT} t={t} a={s(16) + 0.14} />
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={940} t={t} a={s(16) + 0.14} from="right" />
-						</>
-					)}
-
-					{t >= s(17) && t < s(18) && (
-						<>
-							<S x={70} y={195} t={t} a={s(17)} size={42} align="center">
-								Anh không phải sát thủ độc lập — mà sống nhờ <B c={LEEDS_BLUE}>vệ tinh áp sát</B>!
-							</S>
-							<Clip x={70} y={395} t={t} a={s(17) + 0.14} src="CALVERT-LEWIN · SKY SPORTS" border={LEEDS_BLUE}>
-								&ldquo;Tôi thích có <b>đồng đội ở ngay quanh mình</b>. Đứng một mình trên đỉnh rất cô đơn — có người phối hợp, mọi thứ đều sáng hơn.&rdquo;
-							</Clip>
-							<PitchSwitch x={190} y={705} w={700} h={430} mode="3421" t={t} a={s(17) + 0.25} label="HỆ SINH THÁI QUANH SỐ 9" />
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={660} t={t} a={s(17) + 0.22} from="up" />
+							<Circle x={540} y={1405} r={280} c={LEEDS_GOLD_LT} t={t} a={s(17) + 0.14} />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={940} t={t} a={s(17) + 0.14} from="right" />
 						</>
 					)}
 
 					{t >= s(18) && t < s(19) && (
 						<>
 							<S x={70} y={195} t={t} a={s(18)} size={42} align="center">
-								Tỷ lệ chạm bóng trong vòng cấm: <B c={LEEDS_GOLD}>14% → 25%</B>!
+								Tháng 3/2026: <B c={RED}>Thomas Tuchel</B> gọi anh trở lại <B c={NAVY}>tuyển Anh</B>!
 							</S>
-							<div style={{position: 'absolute', left: 70, top: 410, width: 940, zIndex: 4}}>
-								<Stat x={0} y={0} label="TRƯỚC ĐỔI SƠ ĐỒ (4-3-3)" val="14%" t={t} a={s(18) + 0.1} vc={GRAY} bar={GRAY} pct={14 / 30} />
-								<Stat x={0} y={150} label="SAU ĐỔI SƠ ĐỒ (3-5-2 / 2 TIỀN ĐẠO)" val="25%" t={t} a={s(18) + 0.26} vc={LEEDS_BLUE} bar={LEEDS_GOLD} pct={25 / 30} />
+							<BigNum t={t} a={s(18) + 0.12} txt="5" y={345} size={400} c={RED} op={0.28} />
+							<div style={{position: 'absolute', left: 85, top: 430, width: 910, background: '#faf8f2', borderTop: `10px solid ${RED}`, padding: '26px 28px', boxShadow: '10px 14px 0 rgba(0,0,0,.22)', textAlign: 'center', zIndex: 4}}>
+								<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 19, color: RED}}>SAU 5 NĂM VẮNG BÓNG (2021 → 2026)</div>
+								<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 48, color: INK, marginTop: 10}}>Trở lại Tam Sư!</div>
+								<div style={{fontFamily: MONO, fontSize: 19, color: '#555', marginTop: 8}}>Tháng 11/2026: Leeds gia hạn hợp đồng tới 2029</div>
 							</div>
-							<Stamp x={255} y={765} t={t} a={s(18) + 0.4} text="TĂNG +79% TRONG VÒNG CẤM!" c={GREEN} rot={-3} size={26} />
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={870} t={t} a={s(18) + 0.18} from="left" />
+							<Circle x={540} y={1405} r={275} c={LEEDS_BLUE} t={t} a={s(18) + 0.16} />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={940} t={t} a={s(18) + 0.16} from="left" />
 						</>
 					)}
 
 					{t >= s(19) && t < s(20) && (
 						<>
 							<S x={70} y={195} t={t} a={s(19)} size={42} align="center">
+								Anh không phải sát thủ độc lập — mà sống nhờ <B c={LEEDS_BLUE}>vệ tinh áp sát</B>!
+							</S>
+							<Clip x={70} y={395} t={t} a={s(19) + 0.14} src="CALVERT-LEWIN · SKY SPORTS" border={LEEDS_BLUE}>
+								&ldquo;Tôi thích có <b>đồng đội ở ngay quanh mình</b>. Đứng một mình trên đỉnh rất cô đơn — có người phối hợp, mọi thứ đều sáng hơn.&rdquo;
+							</Clip>
+							<PitchSwitch x={190} y={705} w={700} h={430} mode="3421" t={t} a={s(19) + 0.25} label="HỆ SINH THÁI QUANH SỐ 9" />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={660} t={t} a={s(19) + 0.22} from="up" />
+						</>
+					)}
+
+					{t >= s(20) && t < s(21) && (
+						<>
+							<S x={70} y={195} t={t} a={s(20)} size={42} align="center">
+								Tỷ lệ chạm bóng trong vòng cấm: <B c={LEEDS_GOLD}>14% → 25%</B>!
+							</S>
+							<div style={{position: 'absolute', left: 70, top: 410, width: 940, zIndex: 4}}>
+								<Stat x={0} y={0} label="TRƯỚC ĐỔI SƠ ĐỒ (4-3-3)" val="14%" t={t} a={s(20) + 0.1} vc={GRAY} bar={GRAY} pct={14 / 30} />
+								<Stat x={0} y={150} label="SAU ĐỔI SƠ ĐỒ (3-5-2 / 2 TIỀN ĐẠO)" val="25%" t={t} a={s(20) + 0.26} vc={LEEDS_BLUE} bar={LEEDS_GOLD} pct={25 / 30} />
+							</div>
+							<Stamp x={255} y={765} t={t} a={s(20) + 0.4} text="TĂNG +79% TRONG VÒNG CẤM!" c={GREEN} rot={-3} size={26} />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={870} t={t} a={s(20) + 0.18} from="left" />
+						</>
+					)}
+
+					{t >= s(21) && t < s(22) && (
+						<>
+							<S x={70} y={195} t={t} a={s(21)} size={42} align="center">
 								Và đây là cú nhảy <B c={GREEN}>không tưởng</B> ở chất lượng dứt điểm!
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 390, width: 940, display: 'flex', gap: 22, zIndex: 4}}>
@@ -600,30 +646,30 @@ export const LEEVideo: React.FC = () => {
 							<div style={{position: 'absolute', left: 70, top: 695, width: 940, textAlign: 'center', fontFamily: MONO, fontSize: 17, color: '#555', zIndex: 4}}>
 								Nguồn: PremierLeague.com (Dan Edwards & Ben Bloom)
 							</div>
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={900} t={t} a={s(19) + 0.16} from="right" />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={540} y={1845} h={900} t={t} a={s(21) + 0.16} from="right" />
 						</>
 					)}
 
-					{t >= s(20) && (
+					{t >= s(22) && (
 						<>
-							<S x={70} y={195} t={t} a={s(20)} size={42} align="center">
+							<S x={70} y={195} t={t} a={s(22)} size={42} align="center">
 								<B c={RED}>CÚ LẬT 2026–27:</B> Leeds không mua thêm sao công — mà vá thẳng hàng thủ!
 							</S>
-							<BigNum t={t} a={s(20) + 0.12} txt="14" y={365} size={410} c={LEEDS_BLUE} op={0.9} />
-							<Stamp x={235} y={795} t={t} a={s(20) + 0.35} text="CHỈ 14 BÀN THUA / 18 VÒNG" c={GREEN} rot={-4} size={27} />
-							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={880} t={t} a={s(20) + 0.18} from="up" />
+							<BigNum t={t} a={s(22) + 0.12} txt="14" y={365} size={410} c={LEEDS_BLUE} op={0.9} />
+							<Stamp x={235} y={795} t={t} a={s(22) + 0.35} text="CHỈ 14 BÀN THUA / 18 VÒNG" c={GREEN} rot={-4} size={27} />
+							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={880} t={t} a={s(22) + 0.18} from="up" />
 						</>
 					)}
-					<Ground y={1845} t={t} a={s(15)} />
+					<Ground y={1845} t={t} a={s(16)} />
 				</Scene>
 
-				{/* SCENE 4 (lines 21–24): LEEDS 2.0 — Trafford, Elvedi, 14 bàn thua, Stach & Top 5 */}
-				<Scene t={t} start={s(21)} end={s(24, 1)}>
-					<ClubBadge x={70} y={88} t={t} a={s(21) + 0.04} name="LEEDS 2.0 · MÙA 2026–27" c={LEEDS_BLUE} tc="#FFFFFF" crest size={20} />
+				{/* SCENE 4 (lines 23–28): LEEDS 2.0 — Trafford, Elvedi, 14 bàn thua, Stach, Top 5 & Farke */}
+				<Scene t={t} start={s(23)} end={s(28, 1)}>
+					<ClubBadge x={70} y={88} t={t} a={s(23) + 0.04} name="LEEDS 2.0 · MÙA 2026–27" c={LEEDS_BLUE} tc="#FFFFFF" crest size={20} />
 
-					{t < s(22) && (
+					{t < s(24) && (
 						<>
-							<S x={70} y={195} t={t} a={s(21)} size={40} align="center">
+							<S x={70} y={195} t={t} a={s(23)} size={40} align="center">
 								Kỷ lục CLB <B c={RED}>Trafford (£40M)</B> + <B c={LEEDS_BLUE}>Elvedi (£8,5M)</B> trong khối 3-4-2-1!
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 370, width: 940, display: 'flex', gap: 20, zIndex: 4}}>
@@ -638,14 +684,14 @@ export const LEEVideo: React.FC = () => {
 									<div style={{fontFamily: MONO, fontWeight: 700, fontSize: 30, color: LEEDS_BLUE, marginTop: 6}}>£8,5M</div>
 								</div>
 							</div>
-							<Circle x={540} y={1405} r={270} c={RED} t={t} a={s(21) + 0.14} />
-							<Fig src="lee/lee_trafford.png" sizeKey="lee_trafford" x={540} y={1845} h={940} t={t} a={s(21) + 0.14} from="left" />
+							<Circle x={540} y={1405} r={270} c={RED} t={t} a={s(23) + 0.14} />
+							<Fig src="lee/lee_trafford.png" sizeKey="lee_trafford" x={540} y={1845} h={940} t={t} a={s(23) + 0.14} from="left" />
 						</>
 					)}
 
-					{t >= s(22) && t < s(23) && (
+					{t >= s(24) && t < s(25) && (
 						<>
-							<S x={70} y={195} t={t} a={s(22)} size={42} align="center">
+							<S x={70} y={195} t={t} a={s(24)} size={42} align="center">
 								Cùng sau <B c={INK}>18 vòng đấu</B>: lột xác đến khó tin!
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 385, width: 940, display: 'flex', gap: 22, zIndex: 4}}>
@@ -660,29 +706,39 @@ export const LEEVideo: React.FC = () => {
 									<div style={{fontFamily: MONO, fontSize: 18, color: '#555', marginTop: 6}}>BÀN THUA · 30 ĐIỂM (+10)</div>
 								</div>
 							</div>
-							<Stamp x={180} y={760} t={t} a={s(22) + 0.36} text="GIẢM 18 BÀN THUA · KỶ LỤC CLB!" c={GREEN} rot={-3} size={27} />
-							<Fig src="lee/lee_trafford.png" sizeKey="lee_trafford" x={540} y={1845} h={870} t={t} a={s(22) + 0.16} from="right" />
+							<Stamp x={180} y={760} t={t} a={s(24) + 0.36} text="GIẢM 18 BÀN THUA · KỶ LỤC CLB!" c={GREEN} rot={-3} size={27} />
+							<Fig src="lee/lee_trafford.png" sizeKey="lee_trafford" x={540} y={1845} h={870} t={t} a={s(24) + 0.16} from="right" />
 						</>
 					)}
 
-					{t >= s(23) && t < s(24) && (
+					{t >= s(25) && t < s(26) && (
 						<>
-							<S x={70} y={195} t={t} a={s(23)} size={42} align="center">
-								Hull chỉ có <B c={RED}>2 cú sút</B> — còn <B c={LEEDS_BLUE}>Anton Stach</B> lập cú đúp sút xa!
+							<S x={70} y={195} t={t} a={s(25)} size={42} align="center">
+								Hull chỉ có <B c={RED}>2 cú sút</B> — còn <B c={LEEDS_BLUE}>Anton Stach</B> lập cú đúp từ ghế dự bị!
 							</S>
-							<div style={{position: 'absolute', left: 70, top: 375, width: 940, zIndex: 4}}>
-								<Stat x={0} y={0} label="CÚ SÚT · HULL VS LEEDS" val="2 vs 15" t={t} a={s(23) + 0.1} vc={LEEDS_BLUE} bar={LEEDS_GOLD} pct={15 / 16} />
-								<Stat x={0} y={120} label="BÀN KỲ VỌNG (xG) · HULL VS LEEDS" val="0,13 vs 2,36" t={t} a={s(23) + 0.24} vc={GREEN} bar={GREEN} pct={2.36 / 2.6} />
+							<div style={{position: 'absolute', left: 70, top: 385, width: 940, zIndex: 4}}>
+								<Stat x={0} y={0} label="CÚ SÚT · HULL VS LEEDS" val="2 vs 15" t={t} a={s(25) + 0.1} vc={LEEDS_BLUE} bar={LEEDS_GOLD} pct={15 / 16} />
+								<Stat x={0} y={130} label="BÀN KỲ VỌNG (xG) · HULL VS LEEDS" val="0,13 vs 2,36" t={t} a={s(25) + 0.24} vc={GREEN} bar={GREEN} pct={2.36 / 2.6} />
 							</div>
-							<Stamp x={195} y={695} t={t} a={s(23) + 0.36} text="6 BÀN SÚT XA (#1 PL · OPTA)" c={LEEDS_BLUE} rot={-4} size={26} />
-							<Circle x={540} y={1405} r={275} c={LEEDS_GOLD_LT} t={t} a={s(23) + 0.14} />
-							<Fig src="lee/lee_stach.png" sizeKey="lee_stach" x={540} y={1845} h={880} t={t} a={s(23) + 0.14} from="right" />
+							<Circle x={540} y={1405} r={275} c={LEEDS_GOLD_LT} t={t} a={s(25) + 0.14} />
+							<Fig src="lee/lee_stach.png" sizeKey="lee_stach" x={540} y={1845} h={910} t={t} a={s(25) + 0.14} from="right" />
 						</>
 					)}
 
-					{t >= s(24) && (
+					{t >= s(26) && t < s(27) && (
 						<>
-							<S x={70} y={190} t={t} a={s(24)} size={40} align="center">
+							<S x={70} y={195} t={t} a={s(26)} size={42} align="center">
+								<B c={LEEDS_BLUE}>Anton Stach</B>: vua sút xa số 1 toàn Ngoại hạng Anh!
+							</S>
+							<BigNum t={t} a={s(26) + 0.1} txt="6" y={345} size={420} c={LEEDS_GOLD_LT} op={0.95} />
+							<Stamp x={180} y={775} t={t} a={s(26) + 0.34} text="6 BÀN NGOÀI VÒNG CẤM (#1 PL)" c={LEEDS_BLUE} rot={-4} size={26} />
+							<Fig src="lee/lee_stach.png" sizeKey="lee_stach" x={540} y={1845} h={920} t={t} a={s(26) + 0.14} from="left" />
+						</>
+					)}
+
+					{t >= s(27) && t < s(28) && (
+						<>
+							<S x={70} y={190} t={t} a={s(27)} size={40} align="center">
 								Khép 2026 ở <B c={LEEDS_BLUE}>hạng 5</B> — mơ trời Âu sau <B c={LEEDS_GOLD}>24 năm</B>!
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 345, width: 940, background: '#faf8f2', border: `6px solid ${INK}`, boxShadow: '10px 14px 0 rgba(0,0,0,.22)', padding: '18px 24px', zIndex: 4}}>
@@ -693,7 +749,7 @@ export const LEEVideo: React.FC = () => {
 									['#4', 'LIVERPOOL', '33 điểm', RED],
 									['#5', 'LEEDS UNITED', '30 điểm (+13)', LEEDS_GOLD],
 								].map(([rk, nm, pts, col], i) => (
-									<div key={rk} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 10px', borderBottom: i < 4 ? '2px dashed rgba(0,0,0,0.14)' : 'none', background: i === 4 ? 'rgba(245,183,0,0.22)' : 'transparent', opacity: E(t, s(24) + i * 0.08, s(24) + 0.35 + i * 0.08)}}>
+									<div key={rk} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 10px', borderBottom: i < 4 ? '2px dashed rgba(0,0,0,0.14)' : 'none', background: i === 4 ? 'rgba(245,183,0,0.22)' : 'transparent', opacity: E(t, s(27) + i * 0.08, s(27) + 0.35 + i * 0.08)}}>
 										<div style={{display: 'flex', alignItems: 'center', gap: 16}}>
 											<span style={{fontFamily: MONO, fontWeight: 700, fontSize: 26, color: col, width: 46}}>{rk}</span>
 											<span style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 32, color: INK}}>{nm}</span>
@@ -703,25 +759,39 @@ export const LEEVideo: React.FC = () => {
 								))}
 							</div>
 							<div style={{position: 'absolute', left: 70, top: 755, width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 18, color: LEEDS_BLUE, zIndex: 4}}>
-								&ldquo;Get your passports out for Daniel Farke!&rdquo; · Lần cuối châu Âu: 12/2002
+								Tạm hạng 4 ngày 29/12 · Lần cuối châu Âu: 12/2002 (24 năm!)
 							</div>
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={300} y={1845} h={870} t={t} a={s(24) + 0.14} from="left" />
-							<Fig src="lee/lee_stach.png" sizeKey="lee_stach" x={780} y={1845} h={840} t={t} a={s(24) + 0.22} from="right" />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={300} y={1845} h={870} t={t} a={s(27) + 0.14} from="left" />
+							<Fig src="lee/lee_stach.png" sizeKey="lee_stach" x={780} y={1845} h={840} t={t} a={s(27) + 0.22} from="right" />
 						</>
 					)}
-					<Ground y={1845} t={t} a={s(21)} />
+
+					{t >= s(28) && (
+						<>
+							<S x={70} y={195} t={t} a={s(28)} size={42} align="center">
+								Khán đài mơ châu Âu — nhưng <B c={LEEDS_BLUE}>Farke</B> vẫn giữ đôi chân trên mặt đất!
+							</S>
+							<Clip x={70} y={395} t={t} a={s(28) + 0.12} src="DANIEL FARKE · SKY SPORTS (29/12/2026)" border={LEEDS_BLUE}>
+								&ldquo;Chúng tôi đang có <b>30 điểm</b>. Mục tiêu trước mắt vẫn là chạm <b>40 điểm để trụ hạng</b> — toàn đội phải khiêm tốn.&rdquo;
+							</Clip>
+							<Stamp x={205} y={760} t={t} a={s(28) + 0.34} text="MỤC TIÊU: 40 ĐIỂM!" c={GREEN} rot={-4} size={30} />
+							<Circle x={540} y={1425} r={255} c={LEEDS_BLUE} t={t} a={s(28) + 0.16} />
+							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={890} t={t} a={s(28) + 0.16} from="up" />
+						</>
+					)}
+					<Ground y={1845} t={t} a={s(23)} />
 				</Scene>
 
-				{/* SCENE 5 (lines 25–27): GIỚI HẠN, NHẬN ĐỊNH 90+ & TÁI NGỘ EVERTON */}
-				<Scene t={t} start={s(25)} end={D - 2.95}>
-					<ClubBadge x={70} y={88} t={t} a={s(25) + 0.04} name="NHẬN ĐỊNH CỦA 90+" c={INK} tc={LEEDS_GOLD_LT} crest size={20} />
+				{/* SCENE 5 (lines 29–31): GIỚI HẠN, NHẬN ĐỊNH 90+ & TÁI NGỘ EVERTON */}
+				<Scene t={t} start={s(29)} end={D - 2.95}>
+					<ClubBadge x={70} y={88} t={t} a={s(29) + 0.04} name="NHẬN ĐỊNH CỦA 90+" c={INK} tc={LEEDS_GOLD_LT} crest size={20} />
 
-					{t < s(26) && (
+					{t < s(30) && (
 						<>
-							<S x={70} y={195} t={t} a={s(25)} size={42} align="center">
+							<S x={70} y={195} t={t} a={s(29)} size={42} align="center">
 								Giới hạn phía trước: <B c={RED}>chiều sâu tháng 1</B> & lịch đấu tử thần!
 							</S>
-							<Clip x={70} y={380} t={t} a={s(25) + 0.12} src="LEE HENDRIE · BBC RADIO 5 LIVE" border={RED}>
+							<Clip x={70} y={380} t={t} a={s(29) + 0.12} src="LEE HENDRIE · BBC RADIO 5 LIVE" border={RED}>
 								&ldquo;Leeds đang quá ấn tượng — nhưng câu hỏi lớn nhất tháng 1 là <b>họ có đủ chiều sâu đội hình</b> để giữ đà này không?&rdquo;
 							</Clip>
 							<div style={{position: 'absolute', left: 70, top: 650, width: 940, display: 'flex', gap: 20, zIndex: 4}}>
@@ -734,21 +804,21 @@ export const LEEVideo: React.FC = () => {
 									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 36, marginTop: 4}}>VS MAN CITY</div>
 								</div>
 							</div>
-							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={860} t={t} a={s(25) + 0.18} from="up" />
+							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={540} y={1845} h={860} t={t} a={s(29) + 0.18} from="up" />
 						</>
 					)}
 
-					{t >= s(26) && t < s(27) && (
+					{t >= s(30) && t < s(31) && (
 						<>
-							<BigNum t={t} a={s(26)} txt="£0" y={180} size={320} c={LEEDS_GOLD_LT} op={0.32} />
-							<S x={70} y={220} t={t} a={s(26) + 0.08} size={42} align="center">
+							<BigNum t={t} a={s(30)} txt="£0" y={180} size={320} c={LEEDS_GOLD_LT} op={0.32} />
+							<S x={70} y={220} t={t} a={s(30) + 0.08} size={42} align="center">
 								Đừng vội gắn mác hết thời — đặt đúng <B c={LEEDS_BLUE}>hệ thống & thể trạng</B>, hàng £0 vẫn hóa vàng!
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 470, width: 940, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, zIndex: 4}}>
 								{[
 									['PHÍ MUA DCL', '£0', LEEDS_GOLD],
 									['BÀN NĂM 2026', '17 BÀN', LEEDS_BLUE],
-									['MỤC TIÊU FARKE', '40 ĐIỂM', GREEN],
+									['BÀN THUA / 18T', '14 BÀN', GREEN],
 								].map(([k, v, c]) => (
 									<div key={k} style={{background: '#faf8f2', borderTop: `8px solid ${c}`, padding: '18px 14px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.2)'}}>
 										<div style={{fontFamily: MONO, fontSize: 16, color: '#666'}}>{k}</div>
@@ -756,16 +826,16 @@ export const LEEVideo: React.FC = () => {
 									</div>
 								))}
 							</div>
-							<Circle x={315} y={1425} r={220} c={LEEDS_GOLD_LT} t={t} a={s(26) + 0.14} />
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={315} y={1845} h={910} t={t} a={s(26) + 0.14} from="left" />
-							<Circle x={775} y={1425} r={215} c={LEEDS_BLUE} t={t} a={s(26) + 0.22} />
-							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={775} y={1845} h={900} t={t} a={s(26) + 0.22} from="right" />
+							<Circle x={315} y={1425} r={220} c={LEEDS_GOLD_LT} t={t} a={s(30) + 0.14} />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={315} y={1845} h={910} t={t} a={s(30) + 0.14} from="left" />
+							<Circle x={775} y={1425} r={215} c={LEEDS_BLUE} t={t} a={s(30) + 0.22} />
+							<Fig src="lee/lee_farke.png" sizeKey="lee_farke" x={775} y={1845} h={900} t={t} a={s(30) + 0.22} from="right" />
 						</>
 					)}
 
-					{t >= s(27) && (
+					{t >= s(31) && (
 						<>
-							<S x={70} y={205} t={t} a={s(27)} size={43} align="center">
+							<S x={70} y={205} t={t} a={s(31)} size={43} align="center">
 								Ngày đầu năm mới tái ngộ <B c={EVERTON_BLUE}>Everton</B> — anh em nghĩ sao?
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 410, width: 940, display: 'flex', gap: 24, zIndex: 4}}>
@@ -781,13 +851,13 @@ export const LEEVideo: React.FC = () => {
 							<div style={{position: 'absolute', left: 70, top: 640, width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 22, color: INK, zIndex: 4}}>
 								01/01/2027 · ELLAND ROAD · LEEDS VS EVERTON
 							</div>
-							<Circle x={315} y={1425} r={225} c={LEEDS_GOLD_LT} t={t} a={s(27) + 0.1} />
-							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={315} y={1845} h={910} t={t} a={s(27) + 0.1} from="left" />
-							<Circle x={785} y={1425} r={215} c={EVERTON_BLUE} t={t} a={s(27) + 0.18} />
-							<Fig src="moy/moy_moyes.png" sizeKey="moy_moyes" x={785} y={1845} h={880} t={t} a={s(27) + 0.18} from="right" />
+							<Circle x={315} y={1425} r={225} c={LEEDS_GOLD_LT} t={t} a={s(31) + 0.1} />
+							<Fig src="lee/lee_dcl.png" sizeKey="lee_dcl" x={315} y={1845} h={910} t={t} a={s(31) + 0.1} from="left" />
+							<Circle x={785} y={1425} r={215} c={EVERTON_BLUE} t={t} a={s(31) + 0.18} />
+							<Fig src="moy/moy_moyes.png" sizeKey="moy_moyes" x={785} y={1845} h={880} t={t} a={s(31) + 0.18} from="right" />
 						</>
 					)}
-					<Ground y={1845} t={t} a={s(25)} />
+					<Ground y={1845} t={t} a={s(29)} />
 				</Scene>
 			</Paper>
 

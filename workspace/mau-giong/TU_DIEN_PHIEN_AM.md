@@ -257,4 +257,7 @@
 | João Pedro | `/ʒuˈɐ̃w ˈpeðɾu/` (Brazil) | Giô ao Pê đrô |
 | Lee Hendrie | `/liː ˈhɛndri/` (Anh) | Li Hen đri |
 | Mark Viduka | `/vɪˈduːkə/` (Úc) | Mác Vi đu ca |
+| Tony Yeboah | `/jəˈboʊə/` (Ghana) | Tô ni Dê bô a |
+| Jimmy Floyd Hasselbaink | `/ˈdʒɪmi flɔɪd ˈhæsəlbæŋk/` (Hà Lan) | Gim mi Phờ loi Hát xơn banh |
+| Thomas Tuchel | `[ˈtoːmas ˈtuːxl̩]` (Đức) | Tô mát Tu khen |
 

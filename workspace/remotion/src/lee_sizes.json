@@ -1,10 +1,34 @@
 {
-  "lee_dcl": [540, 1200],
-  "lee_dcl_everton": [540, 1200],
-  "lee_farke": [540, 1200],
-  "lee_stach": [540, 1200],
-  "lee_trafford": [540, 1200],
-  "hul_tzolakis": [607, 1100],
-  "mci_haaland": [499, 1193],
-  "moy_moyes": [379, 1232]
+  "lee_dcl": [
+    489,
+    1183
+  ],
+  "lee_dcl_everton": [
+    450,
+    1209
+  ],
+  "lee_farke": [
+    462,
+    1009
+  ],
+  "lee_stach": [
+    677,
+    802
+  ],
+  "lee_trafford": [
+    509,
+    1205
+  ],
+  "hul_tzolakis": [
+    607,
+    1100
+  ],
+  "mci_haaland": [
+    499,
+    1193
+  ],
+  "moy_moyes": [
+    379,
+    1232
+  ]
 }
