@@ -236,7 +236,7 @@ export const LEEVideo: React.FC = () => {
 	const D = LEE_DUR;
 
 	return (
-		<AbsoluteFill style={{background: '#e9e9e7', overflow: 'hidden'}}>
+		<AbsoluteFill style={{background: '#e9e9e7', overflow: 'hidden', fontVariantNumeric: 'lining-nums'}}>
 			<svg width={0} height={0} style={{position: 'absolute'}}>
 				<defs>
 					<filter id="rough">
