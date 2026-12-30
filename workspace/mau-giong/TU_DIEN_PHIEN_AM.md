@@ -245,4 +245,16 @@
 | MVP | Em Vi Pi |
 | World Cup | Guôn Cúp |
 | El Gráfico | En Gờ ra phi cô |
+| Leeds United | `/liːdz juːˈnaɪtɪd/` (Anh) | Lít Diu nai tựt |
+| Elland Road | `/ˈɛlənd roʊd/` (Anh) | E lân Rốt |
+| Norwich City | `/ˈnɒrɪtʃ ˈsɪti/` (Anh) | No rích Xi ti |
+| Dominic Calvert-Lewin | `/ˈdɒmɪnɪk ˈkælvərt ˈluːɪn/` (Anh) | Đô mi ních Can vớt Lu in |
+| Daniel Farke | `[ˈdaːni̯eːl ˈfaʁkə]` (Đức) | Đa ni en Phác kơ |
+| Anton Stach | `[ˈantoːn ˈʃtax]` (Đức) | An tôn Xtác |
+| Nico Elvedi | `[ˈniːko ɛlˈveːdi]` (Thụy Sĩ) | Ni cô En vê đi |
+| James Trafford | `/dʒeɪmz ˈtræfərd/` (Anh) | Giêm Tra phớt |
+| Carlo Ancelotti | `/ˌɑːntʃəˈlɒti/` (Ý) | Ca lô An xê lót ti |
+| João Pedro | `/ʒuˈɐ̃w ˈpeðɾu/` (Brazil) | Giô ao Pê đrô |
+| Lee Hendrie | `/liː ˈhɛndri/` (Anh) | Li Hen đri |
+| Mark Viduka | `/vɪˈduːkə/` (Úc) | Mác Vi đu ca |
 
