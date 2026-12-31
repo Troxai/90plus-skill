@@ -272,7 +272,7 @@ const TOT_THUMB_PROPS: ThumbProps = {
 	bigStat: '7%',
 	accent: '#4F6BED',
 	kicker: '£300M+ · 271 CÚ SÚT',
-	w1: 'De Zerbi',
+	w1: 'Spurs',
 	w2: 'thất bại?',
 	r1: '19 bàn ·',
 	r2: 'hạng 15!',
