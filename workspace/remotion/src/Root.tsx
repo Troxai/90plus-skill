@@ -21,6 +21,7 @@ import {MOYVideo, MOY_DUR} from './MOY';
 import {HKNVideo, HKN_DUR} from './HKN';
 import {PSGVideo, PSG_DUR} from './PSG';
 import {MSIVideo, MSI_DUR} from './MSI';
+import {LEEVideo, LEE_DUR} from './LEE';
 import {Thumb, ThumbProps} from './Thumbs';
 
 const ARS_THUMB_PROPS: ThumbProps = {
@@ -251,6 +252,20 @@ const MSI_THUMB_PROPS: ThumbProps = {
 	foot2: 'vẫn vượt cả thế hệ mới!',
 };
 
+const LEE_THUMB_PROPS: ThumbProps = {
+	variant: 'navy',
+	accent: '#D48806',
+	kicker: '£0 · 17 BÀN NĂM 2026',
+	w1: 'Bản HĐ',
+	w2: 'miễn phí!',
+	r1: '17 bàn =',
+	r2: '4 năm!',
+	strip: 'LEEDS HẠ HULL 5–0',
+	fig: 'lee/lee_dcl.png',
+	foot1: 'Kẻ hết thời ở Everton',
+	foot2: 'giờ chỉ kém Haaland!',
+};
+
 export const Root: React.FC = () => <>
   <Composition id="MUL" component={MULVideo} durationInFrames={Math.round(MUL_DUR*30)} fps={30} width={1920} height={1080} />
   <Composition id="MU2" component={MU2Video} durationInFrames={Math.round(MU2_DUR*30)} fps={30} width={1080} height={1920} />
@@ -273,6 +288,7 @@ export const Root: React.FC = () => <>
   <Composition id="HKN" component={HKNVideo} durationInFrames={Math.round(HKN_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="PSG" component={PSGVideo} durationInFrames={Math.round(PSG_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="MSI" component={MSIVideo} durationInFrames={Math.round(MSI_DUR*30)} fps={30} width={1080} height={1920} />
+  <Composition id="LEE" component={LEEVideo} durationInFrames={Math.round(LEE_DUR*30)} fps={30} width={1080} height={1920} />
   <Still id="TH-ARS-3x4" component={Thumb} width={1080} height={1440} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-ARS-9x16" component={Thumb} width={1080} height={1920} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-BHA-3x4" component={Thumb} width={1080} height={1440} defaultProps={BHA_THUMB_PROPS} />
@@ -305,4 +321,6 @@ export const Root: React.FC = () => <>
   <Still id="TH-PSG-9x16" component={Thumb} width={1080} height={1920} defaultProps={PSG_THUMB_PROPS} />
   <Still id="TH-MSI-3x4" component={Thumb} width={1080} height={1440} defaultProps={MSI_THUMB_PROPS} />
   <Still id="TH-MSI-9x16" component={Thumb} width={1080} height={1920} defaultProps={MSI_THUMB_PROPS} />
+  <Still id="TH-LEE-3x4" component={Thumb} width={1080} height={1440} defaultProps={LEE_THUMB_PROPS} />
+  <Still id="TH-LEE-9x16" component={Thumb} width={1080} height={1920} defaultProps={LEE_THUMB_PROPS} />
 </>;
