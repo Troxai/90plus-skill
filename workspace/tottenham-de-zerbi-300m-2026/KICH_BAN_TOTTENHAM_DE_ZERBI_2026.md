@@ -3,7 +3,7 @@
 - **Khung sườn sử dụng:** Khung #3 — "Bác bỏ một câu tuyên bố" (*HLV Online*) — xoay xa nhất (**10 tập rồi chưa lặp!** Lần cuối dùng ở Tập 8 `LAZ`; tuyệt đối không lặp 3 tập gần nhất: Khung #6 Tập 15 `PSG`, Khung #2 Tập 16 `MSI`, Khung #9 Tập 17 `LEE`).
 - **Câu tuyên bố cần bác bỏ:** *"Đổ hơn 300 triệu bảng, tổng cam kết gần 400 triệu và thuê Roberto De Zerbi mà vẫn hạng 12 (hạng 15 năm 2026) — dự án Tottenham đã thất bại?"*
 - **Khuôn thumbnail:** `bignum` (Con Số Khổng Lồ — tiếp nối đúng vòng xoay `navy` HUL → `bignum` MOY → `paper` HKN → `tactical` PSG → `versus` MSI → `navy` LEE → **`bignum`** TOT); `bigStat: '7%'`, màu nhấn `accent: '#4F6BED'` (xanh indigo–navy đặc trưng Spurs nổi bật trên nền than tối `#0E1015`).
-- **Định dạng:** 9:16 dọc (1080×1920, 30fps), `PLAYBACK = 1.0` (`SPD = 1.15×` chuẩn tự nhiên), **31 câu gọn**, mục tiêu **164–176 giây**.
+- **Định dạng:** 9:16 dọc (1080×1920, 30fps), `PLAYBACK = 1.0` (`SPD = 1.15×` chuẩn tự nhiên), **37 câu gọn** (mở rộng từ bản nháp 31 câu ~142s lên ~168–174s để nằm gọn trong khung 160–180s).
 - **Số đinh BigNum:** **`7%`** (tỷ lệ chuyển hóa 19 bàn / 271 cú sút — thấp nhất lịch sử ghi nhận của Spurs!) → **`15`** (hạng 15 BXH năm 2026, bằng đúng năm 2025) → **`£304M`** (4 tân binh trả trước; cam kết hè gần £400M) → **`18`** (chỉ thủng 18 bàn / 18 vòng, ít thứ 4 toàn giải) → **`#6`** (Opta xPts, kém Top 4 đúng 1 điểm).
 - **Nhân vật Phương án B (phông xanh `#00FF00`):** `tot_de_zerbi.png`, `tot_savinho.png`, `tot_tonali.png`, `tot_marmoush.png`, `tot_solanke.png` + tái sử dụng thư viện `bha/bha_hurzeler.png`, `moy/moy_moyes.png`, `mci/mci_haaland.png`, `ars/ars_saka.png`.
 

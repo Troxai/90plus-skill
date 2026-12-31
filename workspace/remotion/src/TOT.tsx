@@ -17,16 +17,17 @@ import '@fontsource/jetbrains-mono/latin-700.css';
 const PLAYBACK = 1.0;
 const SPD = 1.15 * PLAYBACK;
 const T0: [number, number][] = [
-	[0.0, 5.2], [5.5, 10.6], [10.9, 16.4], [16.7, 21.8], [22.1, 27.6],
-	[27.9, 33.4], [33.7, 39.2], [39.5, 45.4], [45.7, 51.4], [51.7, 57.2],
-	[57.5, 62.6], [62.9, 68.4], [68.7, 74.6], [74.9, 81.2], [81.5, 87.6],
-	[87.9, 93.4], [93.7, 99.6], [99.9, 105.6], [105.9, 111.8], [112.1, 118.2],
-	[118.5, 124.2], [124.5, 130.0], [130.3, 135.8], [136.1, 141.6], [141.9, 147.6],
-	[147.9, 153.8], [154.1, 159.4], [159.7, 165.8], [166.1, 171.8], [172.1, 178.0],
-	[178.3, 184.0],
+	[0.0, 4.606], [4.926, 8.62], [8.94, 14.073], [14.393, 18.646], [18.966, 25.073],
+	[25.392, 29.524], [29.844, 34.863], [35.183, 39.626], [39.946, 46.845], [47.165, 53.327],
+	[53.647, 58.414], [58.734, 63.515], [63.835, 68.505], [68.825, 72.44], [72.76, 78.434],
+	[78.754, 85.044], [85.364, 90.157], [90.477, 94.587], [94.907, 99.717], [100.037, 105.884],
+	[106.204, 111.151], [111.471, 116.198], [116.518, 121.896], [122.216, 126.953], [127.273, 131.186],
+	[131.506, 136.151], [136.471, 140.848], [141.168, 145.369], [145.689, 150.236], [150.556, 156.462],
+	[156.782, 161.951], [162.271, 166.734], [167.054, 172.786], [173.106, 177.522], [177.842, 183.098],
+	[183.418, 188.201], [188.521, 193.867],
 ];
 const T = T0.map(([a, b]) => [a / SPD, b / SPD]);
-export const TOT_DUR = Math.round((T0[T0.length - 1][1] / SPD + 3.3) * 30) / 30;
+export const TOT_DUR = Math.round((T0[T0.length - 1][1] / SPD + 3.5) * 30) / 30;
 
 const W = 1080, H = 1920;
 const SERIF = 'Playfair Display', MONO = 'JetBrains Mono';
@@ -201,8 +202,8 @@ export const TOTVideo: React.FC = () => {
 			</svg>
 
 			<Paper>
-				{/* SCENE 0 (lines 0–4): HOOK — 271 shots / 19 goals = 7%, calendar 2026 #15, claim card */}
-				<Scene t={t} start={s(0)} end={s(5)}>
+				{/* SCENE 0 (lines 0–5): HOOK — 271 shots / 19 goals = 7%, calendar 2026 #15, current #12, claim card */}
+				<Scene t={t} start={s(0)} end={s(6)}>
 					<ClubBadge x={70} y={84} t={t} a={s(0)} name="TOTTENHAM · 2026" c={SPURS_NAVY} crest size={22} />
 
 					{t < s(2) && (
@@ -225,12 +226,12 @@ export const TOTVideo: React.FC = () => {
 						</>
 					)}
 
-					{t >= s(2) && t < s(4) && (
+					{t >= s(2) && t < s(5) && (
 						<>
 							<S x={70} y={205} t={t} a={s(2)} size={45}>
-								Trên BXH năm <B c={SPURS_NAVY}>2026</B>, Spurs đứng thứ <B c={RED}>15</B> — bằng năm ngoái!
+								{t < s(4) ? <>Trên BXH năm <B c={SPURS_NAVY}>2026</B>, Spurs đứng thứ <B c={RED}>15</B> — bằng năm ngoái!</> : <>Sau vòng 18: hạng <B c={SPURS_NAVY}>12</B> · <B c={SPURS_INDIGO}>24 điểm</B> (6T–6H–6B)</>}
 							</S>
-							<BigNum t={t} a={s(2) + 0.1} txt="15" y={345} size={380} c={SPURS_NAVY} op={0.22} />
+							<BigNum t={t} a={s(2) + 0.1} txt={t >= s(4) ? '12' : '15'} y={345} size={380} c={SPURS_NAVY} op={0.2} />
 							<div style={{position: 'absolute', left: 70, top: 410, width: 940, zIndex: 4, fontFamily: MONO}}>
 								{[
 									['#1', 'ARSENAL', '37 trận · 81 điểm', '#1E293B', '#EF4444', false],
@@ -250,177 +251,200 @@ export const TOTVideo: React.FC = () => {
 									);
 								})}
 							</div>
-							{t >= s(3) && (
+							{t >= s(3) && t < s(4) && (
 								<Stamp x={170} y={1020} t={t} a={s(3) + 0.15} text="CHỈ HƠN FULHAM & PALACE" c={RED} rot={-3} size={27} />
 							)}
+							{t >= s(4) && (
+								<div style={{position: 'absolute', left: 70, top: 965, width: 940, background: SPURS_NAVY, color: '#fff', padding: '18px 26px', borderLeft: `10px solid ${SPURS_SKY}`, boxShadow: '8px 10px 0 rgba(0,0,0,.22)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 5, opacity: E(t, s(4), s(4) + 0.35)}}>
+									<span style={{fontFamily: MONO, fontSize: 22, fontWeight: 700}}>BXH 2026/27 (VÒNG 18)</span>
+									<span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 36, color: '#FBBF24'}}>#12 · 24đ (6T–6H–6B)</span>
+								</div>
+							)}
 							<div style={{position: 'absolute', left: 70, top: 1125, width: 940, fontFamily: MONO, fontSize: 17, color: '#555', opacity: E(t, s(2) + 0.3, s(2) + 0.7), zIndex: 4}}>
-								NHÓM 17 CLB ĐÁ TRỌN NĂM DƯƠNG LỊCH 2026 · NGUỒN: AS.COM
+								BXH NĂM 2026 (17 CLB TRỌN NĂM): AS.COM · MW18: NBC SPORTS / WIKIPEDIA
 							</div>
 							<Fig src="tot/tot_solanke.png" sizeKey="tot_solanke" x={540} y={1845} h={650} t={t} a={s(2) + 0.25} from="none" />
 						</>
 					)}
 
-					{t >= s(4) && (
+					{t >= s(5) && (
 						<>
-							<S x={70} y={205} t={t} a={s(4)} size={45} align="center">
+							<S x={70} y={205} t={t} a={s(5)} size={45} align="center">
 								Câu tuyên bố bủa vây Bắc Luân Đôn:
 							</S>
-							<Clip x={70} y={365} w={940} t={t} a={s(4) + 0.12} src="CÂU HỎI LỚN · KHUNG #3" rot={-1.5} border={RED}>
+							<Clip x={70} y={365} w={940} t={t} a={s(5) + 0.12} src="CÂU HỎI LỚN · KHUNG #3" rot={-1.5} border={RED}>
 								“Chi hơn 300 triệu bảng mà vẫn hạng 12 (hạng 15 cả năm) — <B c={RED}>Roberto De Zerbi đã thất bại</B>?”
 							</Clip>
-							<Stamp x={610} y={660} t={t} a={s(4) + 0.4} text="CÓ THẬT?" c={SPURS_NAVY} rot={6} size={30} />
-							<Circle x={540} y={1380} r={275} c={SPURS_NAVY} t={t} a={s(4) + 0.1} />
-							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={540} y={1845} h={1010} t={t} a={s(4) + 0.1} from="none" />
+							<Stamp x={610} y={660} t={t} a={s(5) + 0.4} text="CÓ THẬT?" c={SPURS_NAVY} rot={6} size={30} />
+							<Circle x={540} y={1380} r={275} c={SPURS_NAVY} t={t} a={s(5) + 0.1} />
+							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={540} y={1845} h={1010} t={t} a={s(5) + 0.1} from="none" />
 						</>
 					)}
 					<Ground y={1845} t={t} a={s(0)} />
 				</Scene>
 
-				{/* SCENE 1 (lines 5–9): PHASE 1 — What De Zerbi inherited on 31/03/2026 */}
-				<Scene t={t} start={s(5)} end={s(10)}>
-					<ClubBadge x={70} y={84} t={t} a={s(5)} name="GIAI ĐOẠN 1 · 31/03/2026" c={RED} size={21} />
+				{/* SCENE 1 (lines 6–11): PHASE 1 — What De Zerbi inherited on 31/03/2026 */}
+				<Scene t={t} start={s(6)} end={s(12)}>
+					<ClubBadge x={70} y={84} t={t} a={s(6)} name="GIAI ĐOẠN 1 · 31/03/2026" c={RED} size={21} />
 
-					{t < s(7) && (
+					{t < s(9) && (
 						<>
-							<S x={70} y={205} t={t} a={s(5)} size={44}>
-								Ngày <B c={RED}>31/03/2026</B>: De Zerbi thay Igor Tudor giữa đống tro tàn!
+							<S x={70} y={205} t={t} a={s(6)} size={44}>
+								{t < s(8) ? <>Ngày <B c={RED}>31/03/2026</B>: De Zerbi thay Igor Tudor giữa đống tro tàn!</> : <>Chỉ kém kỷ lục buồn <B c={RED}>16 trận</B> mùa <B c={SPURS_NAVY}>1934–35</B> đúng 1 trận!</>}
 							</S>
-							<BigNum t={t} a={s(6)} txt="15" y={365} size={380} c={RED} />
-							<div style={{position: 'absolute', left: 70, top: 765, width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 24, color: RED, letterSpacing: 2, opacity: E(t, s(6), s(6) + 0.4), zIndex: 4}}>
+							<BigNum t={t} a={s(7)} txt="15" y={365} size={380} c={RED} />
+							<div style={{position: 'absolute', left: 70, top: 765, width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 24, color: RED, letterSpacing: 2, opacity: E(t, s(7), s(7) + 0.4), zIndex: 4}}>
 								TRẬN ĐẦU NĂM 2026 KHÔNG BIẾT THẮNG (DÀI THỨ 2 LỊCH SỬ CLB)
 							</div>
-							{t >= s(6) && (
+							{t >= s(7) && (
 								<div style={{position: 'absolute', left: 70, top: 830, width: 940, display: 'grid', gridTemplateColumns: 'repeat(15, 1fr)', gap: 8, zIndex: 4}}>
 									{Array.from({length: 15}).map((_, i) => (
-										<div key={i} style={{height: 44, background: i % 3 === 0 ? '#9CA3AF' : RED, opacity: E(t, s(6) + i * 0.06, s(6) + i * 0.06 + 0.25), border: `2px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: MONO, fontSize: 16, fontWeight: 700, color: '#fff'}}>
+										<div key={i} style={{height: 44, background: i % 3 === 0 ? '#9CA3AF' : RED, opacity: E(t, s(7) + i * 0.06, s(7) + i * 0.06 + 0.25), border: `2px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: MONO, fontSize: 16, fontWeight: 700, color: '#fff'}}>
 											{i % 3 === 0 ? 'H' : 'B'}
 										</div>
 									))}
 								</div>
 							)}
-							<div style={{position: 'absolute', left: 70, top: 895, width: 940, textAlign: 'center', fontFamily: MONO, fontSize: 17, color: '#555', opacity: E(t, s(6) + 0.4, s(6) + 0.8), zIndex: 4}}>
-								KỶ LỤC BUỒN CŨ: 16 TRẬN (MÙA 1934–35) · MINH HOẠ DẢI TRẬN
-							</div>
-							<Circle x={540} y={1420} r={240} c={SPURS_NAVY} t={t} a={s(5) + 0.15} />
-							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={540} y={1845} h={910} t={t} a={s(5) + 0.15} from="left" />
+							{t >= s(8) && (
+								<Stamp x={200} y={895} t={t} a={s(8)} text="KỶ LỤC CŨ: 16 TRẬN (1934–35)" c={SPURS_NAVY} rot={-2} size={24} />
+							)}
+							{t < s(8) && (
+								<div style={{position: 'absolute', left: 70, top: 895, width: 940, textAlign: 'center', fontFamily: MONO, fontSize: 17, color: '#555', opacity: E(t, s(7) + 0.4, s(7) + 0.8), zIndex: 4}}>
+									KỶ LỤC BUỒN CŨ: 16 TRẬN (MÙA 1934–35) · MINH HOẠ DẢI TRẬN
+								</div>
+							)}
+							<Circle x={540} y={1420} r={240} c={SPURS_NAVY} t={t} a={s(6) + 0.15} />
+							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={540} y={1845} h={910} t={t} a={s(6) + 0.15} from="left" />
 						</>
 					)}
 
-					{t >= s(7) && (
+					{t >= s(9) && (
 						<>
-							<S x={70} y={205} t={t} a={s(7)} size={43}>
-								{t < s(9) ? <>Ngày cuối <B c={GREEN}>24/05/2026</B>: <B c={SPURS_NAVY}>João Palhinha (43')</B> cứu Spurs khỏi rớt hạng!</> : <>Lần đầu sau <B c={RED}>111 năm</B>, Spurs hạng <B c={SPURS_NAVY}>17</B> hai mùa liền!</>}
+							<S x={70} y={205} t={t} a={s(9)} size={43}>
+								{t < s(11) ? <>Ngày cuối <B c={GREEN}>24/05/2026</B>: <B c={SPURS_NAVY}>João Palhinha (43')</B> cứu Spurs khỏi rớt hạng!</> : <>Lần đầu sau <B c={RED}>111 năm</B>, Spurs hạng <B c={SPURS_NAVY}>17</B> hai mùa liền!</>}
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 375, width: 940, display: 'flex', gap: 22, zIndex: 4}}>
-								<div style={{flex: 1, background: SPURS_NAVY, color: '#fff', padding: '24px 20px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.22)', opacity: E(t, s(7), s(7) + 0.4)}}>
+								<div style={{flex: 1, background: SPURS_NAVY, color: '#fff', padding: '24px 20px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.22)', opacity: E(t, s(9), s(9) + 0.4)}}>
 									<div style={{fontFamily: MONO, fontSize: 18, color: '#BFDBFE'}}>TOTTENHAM 25/26</div>
 									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 56, marginTop: 6}}>#17 · 41đ</div>
 									<div style={{fontFamily: MONO, fontSize: 16, marginTop: 6}}>CHỈ 3 THẮNG SÂN NHÀ</div>
 								</div>
-								<div style={{flex: 1, background: '#7F1D1D', color: '#fff', padding: '24px 20px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.22)', opacity: E(t, s(7) + 0.15, s(7) + 0.5)}}>
+								<div style={{flex: 1, background: '#7F1D1D', color: '#fff', padding: '24px 20px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.22)', opacity: E(t, s(9) + 0.15, s(9) + 0.5)}}>
 									<div style={{fontFamily: MONO, fontSize: 18, color: '#FECACA'}}>WEST HAM (RỚT HẠNG)</div>
 									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 56, marginTop: 6}}>#18 · 39đ</div>
 									<div style={{fontFamily: MONO, fontSize: 16, marginTop: 6}}>CÁCH ĐÚNG 2 ĐIỂM</div>
 								</div>
 							</div>
-							{t >= s(8) && (
-								<Stamp x={200} y={625} t={t} a={s(8)} text="THẮNG EVERTON 1–0 · PHÚT 43'" c={GREEN} rot={-3} size={27} />
+							{t >= s(10) && (
+								<Stamp x={200} y={625} t={t} a={s(10)} text="THẮNG EVERTON 1–0 · PHÚT 43'" c={GREEN} rot={-3} size={27} />
 							)}
-							{t >= s(9) && (
-								<Clip x={70} y={735} w={940} t={t} a={s(9)} src="LỊCH SỬ CLB · WIKIPEDIA" rot={1} border={RED}>
+							{t >= s(11) && (
+								<Clip x={70} y={735} w={940} t={t} a={s(11)} src="LỊCH SỬ CLB · WIKIPEDIA" rot={1} border={RED}>
 									Lần đầu sau <B c={RED}>111 năm</B> kết thúc hạng 17 hai mùa liền (24/25 & 25/26) — suýt rớt hạng lần đầu từ <B c={SPURS_NAVY}>1977</B>.
 								</Clip>
 							)}
-							<Circle x={305} y={1440} r={210} c={SPURS_INDIGO} t={t} a={s(7) + 0.1} />
-							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={305} y={1845} h={840} t={t} a={s(7) + 0.1} from="left" />
-							<Circle x={775} y={1440} r={200} c={EVERTON_BLUE} t={t} a={s(8)} />
-							<Fig src="moy/moy_moyes.png" sizeKey="moy_moyes" x={775} y={1845} h={830} t={t} a={s(8)} from="right" />
+							<Circle x={305} y={1440} r={210} c={SPURS_INDIGO} t={t} a={s(9) + 0.1} />
+							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={305} y={1845} h={840} t={t} a={s(9) + 0.1} from="left" />
+							<Circle x={775} y={1440} r={200} c={EVERTON_BLUE} t={t} a={s(10)} />
+							<Fig src="moy/moy_moyes.png" sizeKey="moy_moyes" x={775} y={1845} h={830} t={t} a={s(10)} from="right" />
 						</>
 					)}
-					<Ground y={1845} t={t} a={s(5)} />
+					<Ground y={1845} t={t} a={s(6)} />
 				</Scene>
 
-				{/* SCENE 2 (lines 10–14): PHASE 2 — Summer 2026 £300M+ / ~£400M rebuild */}
-				<Scene t={t} start={s(10)} end={s(15)}>
-					<ClubBadge x={70} y={84} t={t} a={s(10)} name="HÈ 2026 · CUỘC ĐẠI TU" c={SPURS_NAVY} crest size={21} />
+				{/* SCENE 2 (lines 12–16): PHASE 2 — Summer 2026 £300M+ / ~£400M rebuild */}
+				<Scene t={t} start={s(12)} end={s(17)}>
+					<ClubBadge x={70} y={84} t={t} a={s(12)} name="HÈ 2026 · CUỘC ĐẠI TU" c={SPURS_NAVY} crest size={21} />
 
-					{t < s(13) && (
+					{t < s(15) && (
 						<>
-							<S x={70} y={205} t={t} a={s(10)} size={44}>
-								{t < s(11) ? <>Hè 2026 buộc phải là một cuộc <B c={SPURS_INDIGO}>đại tu</B> lịch sử!</> : <>Phá kỷ lục CLB <B c={RED}>2 lần trong 5 ngày</B> đầu tháng 7!</>}
+							<S x={70} y={205} t={t} a={s(12)} size={44}>
+								{t < s(13) ? <>Hè 2026 buộc phải là một cuộc <B c={SPURS_INDIGO}>đại tu</B> lịch sử!</> : <>Phá kỷ lục CLB <B c={RED}>2 lần trong 5 ngày</B> đầu tháng 7!</>}
 							</S>
-							<Stat x={70} y={370} label="SANDRO TONALI · TỪ NEWCASTLE" val="£92,5M–100M" t={t} a={s(11) + 0.25} vc={SPURS_NAVY} bar={SPURS_NAVY} pct={1.0} />
-							<Stat x={70} y={505} label="MATEUS FERNANDES · TỪ WEST HAM" val="£85M" t={t} a={s(12)} vc={SPURS_INDIGO} bar={SPURS_INDIGO} pct={0.85} />
-							<Stat x={70} y={640} label="SAVINHO · TỪ MAN CITY" val="£75M–85M" t={t} a={s(12) + 0.35} vc={CITY_SKY} bar={CITY_SKY} pct={0.85} />
-							<Stat x={70} y={775} label="JAN PAUL VAN HECKE · TỪ BRIGHTON" val="£52M" t={t} a={s(12) + 0.6} vc={BRIGHTON_BLUE} bar={BRIGHTON_BLUE} pct={0.52} />
-							<div style={{position: 'absolute', left: 70, top: 910, width: 940, fontFamily: MONO, fontSize: 17, color: '#555', opacity: E(t, s(11) + 0.4, s(11) + 0.8), zIndex: 4}}>
+							<Stat x={70} y={370} label="SANDRO TONALI · TỪ NEWCASTLE" val="£92,5M–100M" t={t} a={s(13) + 0.25} vc={SPURS_NAVY} bar={SPURS_NAVY} pct={1.0} />
+							<Stat x={70} y={505} label="MATEUS FERNANDES · TỪ WEST HAM" val="£85M" t={t} a={s(14)} vc={SPURS_INDIGO} bar={SPURS_INDIGO} pct={0.85} />
+							<Stat x={70} y={640} label="SAVINHO · TỪ MAN CITY" val="£75M–85M" t={t} a={s(14) + 0.35} vc={CITY_SKY} bar={CITY_SKY} pct={0.85} />
+							<Stat x={70} y={775} label="JAN PAUL VAN HECKE · TỪ BRIGHTON" val="£52M" t={t} a={s(14) + 0.6} vc={BRIGHTON_BLUE} bar={BRIGHTON_BLUE} pct={0.52} />
+							<div style={{position: 'absolute', left: 70, top: 910, width: 940, fontFamily: MONO, fontSize: 17, color: '#555', opacity: E(t, s(13) + 0.4, s(13) + 0.8), zIndex: 4}}>
 								NGUỒN: AP NEWS, IRISH EXAMINER / PA, INDEPENDENT (07–08/2026)
 							</div>
-							<Circle x={540} y={1440} r={240} c={SPURS_INDIGO} t={t} a={s(11)} />
-							<Fig src="tot/tot_tonali.png" sizeKey="tot_tonali" x={540} y={1845} h={870} t={t} a={s(11)} from="none" />
+							<Circle x={540} y={1440} r={240} c={SPURS_INDIGO} t={t} a={s(13)} />
+							<Fig src="tot/tot_tonali.png" sizeKey="tot_tonali" x={540} y={1845} h={870} t={t} a={s(13)} from="none" />
 						</>
 					)}
 
-					{t >= s(13) && (
+					{t >= s(15) && (
 						<>
-							<S x={70} y={205} t={t} a={s(13)} size={43} align="center">
-								{t < s(14) ? <>Bốn tân binh ngốn <B c={SPURS_NAVY}>£304,5 triệu</B> trả trước!</> : <>Cộng <B c={SPURS_INDIGO}>Omar Marmoush</B>: tổng cam kết gần <B c={RED}>£400M</B>!</>}
+							<S x={70} y={205} t={t} a={s(15)} size={43} align="center">
+								{t < s(16) ? <>Bốn tân binh ngốn <B c={SPURS_NAVY}>£304,5 triệu</B> trả trước!</> : <>Cộng <B c={SPURS_INDIGO}>Omar Marmoush</B>: tổng cam kết gần <B c={RED}>£400M</B>!</>}
 							</S>
-							<BigNum t={t} a={s(13) + 0.08} txt={t >= s(14) ? '£400M' : '£304M'} y={360} size={270} c={t >= s(14) ? RED : SPURS_INDIGO} />
-							<div style={{position: 'absolute', left: 70, top: 690, width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 20, color: '#444', opacity: E(t, s(13) + 0.3, s(13) + 0.6), zIndex: 4}}>
-								{t >= s(14) ? 'KÈM PHỤ PHÍ & NGHĨA VỤ MUA ĐỨT MARMOUSH (~£60M, TFE TIMES)' : 'TONALI + FERNANDES + SAVINHO + VAN HECKE (TRẢ TRƯỚC)'}
+							<BigNum t={t} a={s(15) + 0.08} txt={t >= s(16) ? '£400M' : '£304M'} y={360} size={270} c={t >= s(16) ? RED : SPURS_INDIGO} />
+							<div style={{position: 'absolute', left: 70, top: 690, width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 20, color: '#444', opacity: E(t, s(15) + 0.3, s(15) + 0.6), zIndex: 4}}>
+								{t >= s(16) ? 'KÈM PHỤ PHÍ & NGHĨA VỤ MUA ĐỨT MARMOUSH (~£60M, TFE TIMES)' : 'TONALI + FERNANDES + SAVINHO + VAN HECKE (TRẢ TRƯỚC)'}
 							</div>
-							<Circle x={315} y={1435} r={215} c={CITY_SKY} t={t} a={s(13) + 0.12} />
-							<Fig src="tot/tot_savinho.png" sizeKey="tot_savinho" x={315} y={1845} h={910} t={t} a={s(13) + 0.12} from="left" />
-							<Circle x={775} y={1435} r={215} c={SPURS_NAVY} t={t} a={s(14) + 0.05} />
-							<Fig src="tot/tot_marmoush.png" sizeKey="tot_marmoush" x={775} y={1845} h={910} t={t} a={s(14) + 0.05} from="right" />
+							<Circle x={315} y={1435} r={215} c={CITY_SKY} t={t} a={s(15) + 0.12} />
+							<Fig src="tot/tot_savinho.png" sizeKey="tot_savinho" x={315} y={1845} h={910} t={t} a={s(15) + 0.12} from="left" />
+							<Circle x={775} y={1435} r={215} c={SPURS_NAVY} t={t} a={s(16) + 0.05} />
+							<Fig src="tot/tot_marmoush.png" sizeKey="tot_marmoush" x={775} y={1845} h={910} t={t} a={s(16) + 0.05} from="right" />
 						</>
 					)}
-					<Ground y={1845} t={t} a={s(10)} />
+					<Ground y={1845} t={t} a={s(12)} />
 				</Scene>
 
-				{/* SCENE 3 (lines 15–22): PHASE 3 — Why the attack collapsed */}
-				<Scene t={t} start={s(15)} end={s(23)}>
-					<ClubBadge x={70} y={84} t={t} a={s(15)} name="HÀNG CÔNG TÊ LIỆT" c={RED} size={21} />
+				{/* SCENE 3 (lines 17–26): PHASE 3 — Why the attack collapsed */}
+				<Scene t={t} start={s(17)} end={s(27)}>
+					<ClubBadge x={70} y={84} t={t} a={s(17)} name="HÀNG CÔNG TÊ LIỆT" c={RED} size={21} />
 
-					{t < s(18) && (
+					{t < s(20) && (
 						<>
-							<S x={70} y={205} t={t} a={s(15)} size={43}>
-								{t < s(16) ? <>Nghịch lý nổ ra: hàng công đắt giá <B c={RED}>đứng hình</B>!</> : <><B c={SPURS_NAVY}>Savinho</B> (áo 17): <B c={RED}>0 bàn · 0 kiến tạo</B> tại Ngoại hạng Anh!</>}
+							<S x={70} y={205} t={t} a={s(17)} size={43}>
+								{t < s(18) ? <>Nghịch lý nổ ra: hàng công đắt giá <B c={RED}>đứng hình</B>!</> : <><B c={SPURS_NAVY}>Savinho</B> (áo 17): <B c={RED}>0 bàn · 0 kiến tạo</B> tại Ngoại hạng Anh!</>}
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 375, width: 940, display: 'flex', gap: 22, zIndex: 4}}>
-								<div style={{flex: 1, background: '#faf8f2', borderTop: `10px solid ${RED}`, padding: '22px 18px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.18)', opacity: E(t, s(16), s(16) + 0.35)}}>
+								<div style={{flex: 1, background: '#faf8f2', borderTop: `10px solid ${RED}`, padding: '22px 18px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.18)', opacity: E(t, s(18), s(18) + 0.35)}}>
 									<div style={{fontFamily: MONO, fontSize: 18, color: '#666'}}>BÀN THẮNG PL</div>
 									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 78, color: RED}}>0</div>
 								</div>
-								<div style={{flex: 1, background: '#faf8f2', borderTop: `10px solid ${RED}`, padding: '22px 18px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.18)', opacity: E(t, s(16) + 0.12, s(16) + 0.45)}}>
+								<div style={{flex: 1, background: '#faf8f2', borderTop: `10px solid ${RED}`, padding: '22px 18px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.18)', opacity: E(t, s(18) + 0.12, s(18) + 0.45)}}>
 									<div style={{fontFamily: MONO, fontSize: 18, color: '#666'}}>KIẾN TẠO PL</div>
 									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 78, color: RED}}>0</div>
 								</div>
-								<div style={{flex: 1, background: SPURS_NAVY, borderTop: `10px solid ${AMBER}`, padding: '22px 18px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.18)', opacity: E(t, s(16) + 0.24, s(16) + 0.55)}}>
+								<div style={{flex: 1, background: SPURS_NAVY, borderTop: `10px solid ${AMBER}`, padding: '22px 18px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.18)', opacity: E(t, s(18) + 0.24, s(18) + 0.55)}}>
 									<div style={{fontFamily: MONO, fontSize: 18, color: '#CBD5E1'}}>PHÍ CHUYỂN NHƯỢNG</div>
 									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 56, color: '#FBBF24', marginTop: 12}}>£75M+</div>
 								</div>
 							</div>
-							{t >= s(17) && (
-								<Clip x={70} y={625} w={940} t={t} a={s(17)} src="NHẬN ĐỊNH BÁO HÀ LAN · QUA DONGQIUDI (31/12)" rot={-1} border={RED}>
+							{t >= s(19) && (
+								<Clip x={70} y={625} w={940} t={t} a={s(19)} src="NHẬN ĐỊNH BÁO HÀ LAN · QUA DONGQIUDI (31/12)" rot={-1} border={RED}>
 									Ruben Winkels & Lars Teunissen: “Savinho sang Tottenham là <B c={RED}>bản hợp đồng tệ nhất năm 2026</B>.”
 								</Clip>
 							)}
-							<Stamp x={620} y={890} t={t} a={s(16) + 0.4} text="TÁI PHÁT CHẤN THƯƠNG" c={RED} rot={5} size={23} />
-							<Circle x={540} y={1425} r={245} c={CITY_SKY} t={t} a={s(15) + 0.1} />
-							<Fig src="tot/tot_savinho.png" sizeKey="tot_savinho" x={540} y={1845} h={910} t={t} a={s(15) + 0.1} from="none" />
+							<Stamp x={620} y={890} t={t} a={s(18) + 0.4} text="TÁI PHÁT CHẤN THƯƠNG" c={RED} rot={5} size={23} />
+							<Circle x={540} y={1425} r={245} c={CITY_SKY} t={t} a={s(17) + 0.1} />
+							<Fig src="tot/tot_savinho.png" sizeKey="tot_savinho" x={540} y={1845} h={910} t={t} a={s(17) + 0.1} from="none" />
 						</>
 					)}
 
-					{t >= s(18) && t < s(20) && (
+					{t >= s(20) && t < s(23) && (
 						<>
-							<S x={70} y={205} t={t} a={s(18)} size={43}>
+							<S x={70} y={205} t={t} a={s(20)} size={43}>
 								<B c={SPURS_NAVY}>Dominic Solanke</B>: chỉ <B c={RED}>5 bàn / 32 trận</B> PL cả năm 2026!
 							</S>
-							<Stat x={70} y={385} label="SOLANKE · PL NĂM 2026 (25/26: 3 · 26/27: 2)" val="5 / 32 trận" t={t} a={s(18) + 0.1} vc={RED} bar={RED} pct={0.22} />
-							{t >= s(19) && (
-								<Clip x={70} y={530} w={940} t={t} a={s(19)} src="PREMIERLEAGUE.COM · 31/12/2026" rot={1} border={SPURS_NAVY}>
+							<Stat x={70} y={375} label="SOLANKE · PL NĂM 2026" val="5 / 32 trận" t={t} a={s(20) + 0.1} vc={RED} bar={RED} pct={0.22} />
+							{t >= s(21) && (
+								<div style={{position: 'absolute', left: 70, top: 495, width: 940, display: 'flex', gap: 20, zIndex: 4, opacity: E(t, s(21), s(21) + 0.35)}}>
+									<div style={{flex: 1, background: '#faf8f2', borderLeft: `8px solid ${GRAY}`, padding: '14px 20px', boxShadow: '6px 8px 0 rgba(0,0,0,.15)', display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+										<span style={{fontFamily: MONO, fontSize: 18, color: '#555'}}>MÙA 2025/26</span>
+										<span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 34, color: RED}}>3 bàn</span>
+									</div>
+									<div style={{flex: 1, background: '#faf8f2', borderLeft: `8px solid ${RED}`, padding: '14px 20px', boxShadow: '6px 8px 0 rgba(0,0,0,.15)', display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+										<span style={{fontFamily: MONO, fontSize: 18, color: '#555'}}>MÙA 2026/27</span>
+										<span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 34, color: RED}}>2 bàn</span>
+									</div>
+								</div>
+							)}
+							{t >= s(22) && (
+								<Clip x={70} y={605} w={940} t={t} a={s(22)} src="PREMIERLEAGUE.COM · 31/12/2026" rot={1} border={SPURS_NAVY}>
 									<div style={{fontSize: 34, marginBottom: 10}}>
 										Tam tấu <B c={SPURS_NAVY}>Solanke · Mathys Tel · Kudus</B>
 									</div>
@@ -430,18 +454,18 @@ export const TOTVideo: React.FC = () => {
 									</div>
 								</Clip>
 							)}
-							<Stamp x={100} y={795} t={t} a={s(19) + 0.35} text="0,13 BÀN / LẦN ĐÁ CHÍNH" c={RED} rot={-4} size={26} />
-							<Circle x={540} y={1425} r={245} c={SPURS_NAVY} t={t} a={s(18) + 0.1} />
-							<Fig src="tot/tot_solanke.png" sizeKey="tot_solanke" x={540} y={1845} h={910} t={t} a={s(18) + 0.1} from="none" />
+							<Stamp x={100} y={845} t={t} a={s(22) + 0.35} text="0,13 BÀN / LẦN ĐÁ CHÍNH" c={RED} rot={-4} size={26} />
+							<Circle x={540} y={1425} r={245} c={SPURS_NAVY} t={t} a={s(20) + 0.1} />
+							<Fig src="tot/tot_solanke.png" sizeKey="tot_solanke" x={540} y={1845} h={910} t={t} a={s(20) + 0.1} from="none" />
 						</>
 					)}
 
-					{t >= s(20) && (
+					{t >= s(23) && (
 						<>
-							<S x={70} y={205} t={t} a={s(20)} size={42}>
-								{t < s(22) ? <><B c={SPURS_NAVY}>Marmoush</B> mở tỷ số phút 4, rồi sút hỏng trước <B c={BRIGHTON_BLUE}>Brighton</B>!</> : <>Nhìn qua, ai cũng gật đầu: <B c={RED}>De Zerbi thất bại?</B></>}
+							<S x={70} y={205} t={t} a={s(23)} size={42}>
+								{t < s(25) ? <><B c={SPURS_NAVY}>Marmoush</B> mở tỷ số phút 4, rồi sút hỏng trước <B c={BRIGHTON_BLUE}>Brighton</B>!</> : t < s(26) ? <>Trớ trêu: <B c={SPURS_INDIGO}>12 / 12 bàn PL</B> đều đến trên <B c={GREEN}>sân nhà</B>!</> : <>Nhìn qua, ai cũng gật đầu: <B c={RED}>De Zerbi thất bại?</B></>}
 							</S>
-							<div style={{position: 'absolute', left: 70, top: 375, width: 940, background: '#0E2E24', border: `6px solid ${INK}`, padding: '26px 28px', boxShadow: '10px 12px 0 rgba(0,0,0,.22)', zIndex: 4, opacity: E(t, s(20), s(20) + 0.4)}}>
+							<div style={{position: 'absolute', left: 70, top: 375, width: 940, background: '#0E2E24', border: `6px solid ${INK}`, padding: '26px 28px', boxShadow: '10px 12px 0 rgba(0,0,0,.22)', zIndex: 4, opacity: E(t, s(23), s(23) + 0.4)}}>
 								<div style={{display: 'flex', justifyContent: 'space-between', fontFamily: MONO, fontWeight: 700, color: '#fff', fontSize: 22}}>
 									<span>TOTTENHAM 1–1 BRIGHTON</span>
 									<span style={{color: '#FBBF24'}}>29/12/2026</span>
@@ -449,109 +473,122 @@ export const TOTVideo: React.FC = () => {
 								<svg viewBox="0 0 800 180" style={{width: '100%', height: 150, marginTop: 14}}>
 									<rect x="140" y="30" width="520" height="140" fill="none" stroke="#FFFFFF" strokeWidth="10" />
 									<line x1="80" y1="170" x2="720" y2="170" stroke="rgba(255,255,255,0.45)" strokeWidth="4" />
-									<circle cx="230" cy="115" r="18" fill="#22C55E" opacity={E(t, s(21), s(21) + 0.35)} />
+									<circle cx="230" cy="115" r="18" fill="#22C55E" opacity={E(t, s(24), s(24) + 0.35)} />
 									<text x="230" y="156" textAnchor="middle" fill="#22C55E" fontFamily={MONO} fontSize="22" fontWeight="700">4' VÀO</text>
-									<circle cx="480" cy="30" r="20" fill={RED} opacity={E(t, s(21) + 0.5, s(21) + 0.85)} />
+									<circle cx="480" cy="30" r="20" fill={RED} opacity={E(t, s(24) + 0.5, s(24) + 0.85)} />
 									<text x="480" y="88" textAnchor="middle" fill="#FCA5A5" fontFamily={MONO} fontSize="22" fontWeight="700">H2 TRÚNG XÀ!</text>
 								</svg>
 								<div style={{fontFamily: MONO, fontSize: 18, color: '#CBD5E1', textAlign: 'center', marginTop: 6}}>
-									12 / 12 BÀN PL CỦA MARMOUSH ĐỀU Ở SÂN NHÀ · MINH HOẠ KHUNG THÀNH
+									10 BÀN CHO MAN CITY + 2 BÀN CHO SPURS · 0 BÀN SÂN KHÁCH
 								</div>
 							</div>
-							{t >= s(22) && (
-								<Stamp x={250} y={715} t={t} a={s(22)} text="KẾT LUẬN VỘI VÀNG?" c={RED} rot={-5} size={32} />
+							{t >= s(25) && t < s(26) && (
+								<Stamp x={155} y={715} t={t} a={s(25)} text="12/12 BÀN PL ĐỀU SÂN NHÀ!" c={SPURS_INDIGO} rot={-3} size={28} />
 							)}
-							<Circle x={310} y={1440} r={210} c={SPURS_INDIGO} t={t} a={s(20) + 0.1} />
-							<Fig src="tot/tot_marmoush.png" sizeKey="tot_marmoush" x={310} y={1845} h={840} t={t} a={s(20) + 0.1} from="left" />
-							<Circle x={775} y={1440} r={200} c={BRIGHTON_BLUE} t={t} a={s(20) + 0.2} />
-							<Fig src="bha/bha_hurzeler.png" sizeKey="bha_hurzeler" x={775} y={1845} h={830} t={t} a={s(20) + 0.2} from="right" />
+							{t >= s(26) && (
+								<Stamp x={250} y={715} t={t} a={s(26)} text="KẾT LUẬN VỘI VÀNG?" c={RED} rot={-5} size={32} />
+							)}
+							<Circle x={310} y={1440} r={210} c={SPURS_INDIGO} t={t} a={s(23) + 0.1} />
+							<Fig src="tot/tot_marmoush.png" sizeKey="tot_marmoush" x={310} y={1845} h={840} t={t} a={s(23) + 0.1} from="left" />
+							<Circle x={775} y={1440} r={200} c={BRIGHTON_BLUE} t={t} a={s(23) + 0.2} />
+							<Fig src="bha/bha_hurzeler.png" sizeKey="bha_hurzeler" x={775} y={1845} h={830} t={t} a={s(23) + 0.2} from="right" />
 						</>
 					)}
-					<Ground y={1845} t={t} a={s(15)} />
+					<Ground y={1845} t={t} a={s(17)} />
 				</Scene>
 
-				{/* SCENE 4 (lines 23–27): THE REBUTTAL TWIST (~2/3) — Defense #4 + xG 25.02 */}
-				<Scene t={t} start={s(23)} end={s(28)}>
-					<ClubBadge x={70} y={84} t={t} a={s(23)} name="BÁC BỎ · MẶT SAU BẢNG TỶ SỐ" c={GREEN} size={21} />
+				{/* SCENE 4 (lines 27–32): THE REBUTTAL TWIST (~2/3) — Defense #4 + xG 25.02 */}
+				<Scene t={t} start={s(27)} end={s(33)}>
+					<ClubBadge x={70} y={84} t={t} a={s(27)} name="BÁC BỎ · MẶT SAU BẢNG TỶ SỐ" c={GREEN} size={21} />
 
-					{t < s(26) && (
+					{t < s(31) && (
 						<>
-							<S x={70} y={205} t={t} a={s(23)} size={44}>
-								{t < s(24) ? <>Lật mặt sau bảng tỷ số — <B c={GREEN}>sự thật ngược hẳn</B>!</> : <>Mới thủng <B c={GREEN}>18 bàn / 18 vòng</B> — tốt thứ <B c={SPURS_NAVY}>4</B> toàn giải!</>}
+							<S x={70} y={205} t={t} a={s(27)} size={44}>
+								{t < s(28) ? <>Lật mặt sau bảng tỷ số — <B c={GREEN}>sự thật ngược hẳn</B>!</> : <>Mới thủng <B c={GREEN}>18 bàn / 18 vòng</B> — tốt thứ <B c={SPURS_NAVY}>4</B> toàn giải!</>}
 							</S>
-							{t < s(24) && <BigNum t={t} a={s(23) + 0.12} txt="LẬT!" y={420} size={300} c={GREEN} />}
-							{t >= s(24) && (
+							{t < s(28) && <BigNum t={t} a={s(27) + 0.12} txt="LẬT!" y={420} size={300} c={GREEN} />}
+							{t >= s(28) && (
 								<>
-									<Stat x={70} y={370} label="BRIGHTON (TỐT NHẤT GIẢI)" val="12 bàn thua" t={t} a={s(24)} vc={BRIGHTON_BLUE} bar={BRIGHTON_BLUE} pct={0.67} />
-									<Stat x={70} y={495} label="LEEDS UNITED (HẠNG 2 THỦ)" val="14 bàn thua" t={t} a={s(24) + 0.1} vc={LEEDS_GOLD} bar={LEEDS_GOLD} pct={0.78} />
-									<Stat x={70} y={620} label="ARSENAL (ĐẦU BẢNG)" val="16 bàn thua" t={t} a={s(24) + 0.2} vc={ARSENAL_RED} bar={ARSENAL_RED} pct={0.89} />
-									<Stat x={70} y={745} label="TOTTENHAM (TỐT THỨ 4 GIẢI!)" val="18 bàn thua" t={t} a={s(24) + 0.3} vc={GREEN} bar={GREEN} pct={1.0} />
+									<Stat x={70} y={370} label="BRIGHTON (TỐT NHẤT GIẢI)" val="12 bàn thua" t={t} a={s(29)} vc={BRIGHTON_BLUE} bar={BRIGHTON_BLUE} pct={0.67} />
+									<Stat x={70} y={495} label="LEEDS UNITED (HẠNG 2 THỦ)" val="14 bàn thua" t={t} a={s(29) + 0.15} vc={LEEDS_GOLD} bar={LEEDS_GOLD} pct={0.78} />
+									<Stat x={70} y={620} label="ARSENAL (ĐẦU BẢNG)" val="16 bàn thua" t={t} a={s(29) + 0.3} vc={ARSENAL_RED} bar={ARSENAL_RED} pct={0.89} />
+									<Stat x={70} y={745} label="TOTTENHAM (TỐT THỨ 4 GIẢI!)" val="18 bàn thua" t={t} a={s(28)} vc={GREEN} bar={GREEN} pct={1.0} />
 								</>
 							)}
-							{t >= s(25) && (
-								<Stamp x={115} y={890} t={t} a={s(25)} text="THUA 2/14 SÂN NHÀ · 2–0 CHELSEA!" c={CHELSEA_BLUE} rot={-3} size={26} />
+							{t >= s(30) && (
+								<Stamp x={115} y={890} t={t} a={s(30)} text="THUA 2/14 SÂN NHÀ · 2–0 CHELSEA!" c={CHELSEA_BLUE} rot={-3} size={26} />
 							)}
-							<Circle x={540} y={1425} r={245} c={GREEN} t={t} a={s(23) + 0.12} />
-							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={540} y={1845} h={910} t={t} a={s(23) + 0.12} from="none" />
+							<Circle x={540} y={1425} r={245} c={GREEN} t={t} a={s(27) + 0.12} />
+							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={540} y={1845} h={910} t={t} a={s(27) + 0.12} from="none" />
 						</>
 					)}
 
-					{t >= s(26) && (
+					{t >= s(31) && (
 						<>
-							<S x={70} y={205} t={t} a={s(26)} size={42}>
-								{t < s(27) ? <>Hòa <B c={ARSENAL_RED}>Arsenal 1–1</B>: Spurs còn <B c={SPURS_NAVY}>dứt điểm nhiều hơn</B>!</> : <>Bàn thắng kỳ vọng <B c={SPURS_INDIGO}>25,02 xG</B> — kém thực tế <B c={RED}>6 bàn</B>!</>}
+							<S x={70} y={205} t={t} a={s(31)} size={42}>
+								{t < s(32) ? <>Hòa <B c={ARSENAL_RED}>Arsenal 1–1</B>: Spurs còn <B c={SPURS_NAVY}>dứt điểm nhiều hơn</B>!</> : <>Bàn thắng kỳ vọng <B c={SPURS_INDIGO}>25,02 xG</B> — kém thực tế <B c={RED}>6 bàn</B>!</>}
 							</S>
-							<Stat x={70} y={375} label="BÀN THẮNG KỲ VỌNG (xG · 18 VÒNG)" val="25,02" t={t} a={s(27)} vc={SPURS_INDIGO} bar={SPURS_INDIGO} pct={1.0} />
-							<Stat x={70} y={505} label="BÀN THẮNG THỰC TẾ (CHÊNH −6,02)" val="19 bàn" t={t} a={s(27) + 0.15} vc={RED} bar={RED} pct={0.76} />
-							{t < s(27) && (
-								<Stamp x={205} y={655} t={t} a={s(26) + 0.15} text="DERBY 1–1 · HƠN CÚ SÚT" c={ARSENAL_RED} rot={-4} size={27} />
+							<Stat x={70} y={375} label="BÀN THẮNG KỲ VỌNG (xG · 18 VÒNG)" val="25,02" t={t} a={s(32)} vc={SPURS_INDIGO} bar={SPURS_INDIGO} pct={1.0} />
+							<Stat x={70} y={505} label="BÀN THẮNG THỰC TẾ (CHÊNH −6,02)" val="19 bàn" t={t} a={s(32) + 0.15} vc={RED} bar={RED} pct={0.76} />
+							{t < s(32) && (
+								<Stamp x={205} y={655} t={t} a={s(31) + 0.15} text="DERBY 1–1 · HƠN CÚ SÚT" c={ARSENAL_RED} rot={-4} size={27} />
 							)}
-							{t >= s(27) && (
-								<div style={{position: 'absolute', left: 70, top: 655, width: 940, background: '#faf8f2', padding: '18px 24px', borderLeft: `10px solid ${GREEN}`, fontFamily: MONO, fontSize: 22, color: INK, boxShadow: '8px 10px 0 rgba(0,0,0,.18)', opacity: E(t, s(27) + 0.2, s(27) + 0.5), zIndex: 4}}>
+							{t >= s(32) && (
+								<div style={{position: 'absolute', left: 70, top: 655, width: 940, background: '#faf8f2', padding: '18px 24px', borderLeft: `10px solid ${GREEN}`, fontFamily: MONO, fontSize: 22, color: INK, boxShadow: '8px 10px 0 rgba(0,0,0,.18)', opacity: E(t, s(32) + 0.2, s(32) + 0.5), zIndex: 4}}>
 									NGUỒN: PREMIERLEAGUE.COM / OPTA (31/12/2026) · VẪN TẠO ĐỦ CƠ HỘI!
 								</div>
 							)}
-							<DashArrow d="M 320 645 Q 490 790 610 920" t={t} a={s(27) + 0.3} c={GREEN} />
-							<Circle x={315} y={1425} r={220} c={SPURS_NAVY} t={t} a={s(26) + 0.1} />
-							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={315} y={1845} h={865} t={t} a={s(26) + 0.1} from="left" />
-							<Circle x={775} y={1425} r={210} c={ARSENAL_RED} t={t} a={s(26) + 0.2} />
-							<Fig src="ars/ars_saka.png" sizeKey="ars_saka" x={775} y={1845} h={735} t={t} a={s(26) + 0.2} from="right" />
+							<DashArrow d="M 320 645 Q 490 790 610 920" t={t} a={s(32) + 0.3} c={GREEN} />
+							<Circle x={315} y={1425} r={220} c={SPURS_NAVY} t={t} a={s(31) + 0.1} />
+							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={315} y={1845} h={865} t={t} a={s(31) + 0.1} from="left" />
+							<Circle x={775} y={1425} r={210} c={ARSENAL_RED} t={t} a={s(31) + 0.2} />
+							<Fig src="ars/ars_saka.png" sizeKey="ars_saka" x={775} y={1845} h={735} t={t} a={s(31) + 0.2} from="right" />
 						</>
 					)}
-					<Ground y={1845} t={t} a={s(23)} />
+					<Ground y={1845} t={t} a={s(27)} />
 				</Scene>
 
-				{/* SCENE 5 (lines 28–30): OPTA xPTS #6 + CHANNEL VERDICT + POLL */}
-				<Scene t={t} start={s(28)} end={D - 2.6}>
-					<ClubBadge x={70} y={84} t={t} a={s(28)} name="NHẬN ĐỊNH 90+" c={SPURS_NAVY} crest size={21} />
+				{/* SCENE 5 (lines 33–36): OPTA xPTS #6 + TABLE GAP + CHANNEL VERDICT + POLL */}
+				<Scene t={t} start={s(33)} end={D - 2.6}>
+					<ClubBadge x={70} y={84} t={t} a={s(33)} name="NHẬN ĐỊNH 90+" c={SPURS_NAVY} crest size={21} />
 
-					{t < s(29) && (
+					{t < s(35) && (
 						<>
-							<S x={70} y={205} t={t} a={s(28)} size={45} align="center">
-								Bảng điểm kỳ vọng <B c={GREEN}>Opta xPts</B>: Spurs hạng <B c={SPURS_INDIGO}>#6</B>!
+							<S x={70} y={205} t={t} a={s(33)} size={44} align="center">
+								{t < s(34) ? <>Bảng điểm kỳ vọng <B c={GREEN}>Opta xPts</B>: Spurs hạng <B c={SPURS_INDIGO}>#6</B>!</> : <>Kém Arsenal <B c={RED}>17 điểm</B> — nhưng xa nhóm rớt hạng <B c={GREEN}>11 điểm</B>!</>}
 							</S>
-							<BigNum t={t} a={s(28) + 0.08} txt="#6" y={365} size={420} c={GREEN} />
-							<div style={{position: 'absolute', left: 70, top: 825, width: 940, display: 'flex', gap: 22, zIndex: 4}}>
-								<div style={{flex: 1, background: '#faf8f2', borderTop: `8px solid ${GRAY}`, padding: '20px 14px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.18)'}}>
+							<BigNum t={t} a={s(33) + 0.08} txt="#6" y={345} size={370} c={GREEN} />
+							<div style={{position: 'absolute', left: 70, top: 735, width: 940, display: 'flex', gap: 22, zIndex: 4}}>
+								<div style={{flex: 1, background: '#faf8f2', borderTop: `8px solid ${GRAY}`, padding: '18px 14px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.18)'}}>
 									<div style={{fontFamily: MONO, fontSize: 18, color: '#666'}}>BXH THỰC TẾ</div>
-									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 54, color: GRAY}}>#12</div>
+									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 52, color: GRAY}}>#12</div>
 								</div>
-								<div style={{flex: 1, background: SPURS_NAVY, borderTop: `8px solid ${GREEN}`, padding: '20px 14px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.18)'}}>
+								<div style={{flex: 1, background: SPURS_NAVY, borderTop: `8px solid ${GREEN}`, padding: '18px 14px', textAlign: 'center', boxShadow: '8px 10px 0 rgba(0,0,0,.18)'}}>
 									<div style={{fontFamily: MONO, fontSize: 18, color: '#BFDBFE'}}>OPTA xPTS</div>
-									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 54, color: '#4ADE80'}}>#6 (−1đ C1)</div>
+									<div style={{fontFamily: SERIF, fontWeight: 700, fontStyle: 'italic', fontSize: 52, color: '#4ADE80'}}>#6 (−1đ C1)</div>
 								</div>
 							</div>
-							<Circle x={540} y={1450} r={220} c={SPURS_INDIGO} t={t} a={s(28) + 0.12} />
-							<Fig src="tot/tot_tonali.png" sizeKey="tot_tonali" x={540} y={1845} h={820} t={t} a={s(28) + 0.12} from="none" />
+							{t >= s(34) && (
+								<div style={{position: 'absolute', left: 70, top: 890, width: 940, display: 'flex', gap: 22, zIndex: 5, opacity: E(t, s(34), s(34) + 0.35)}}>
+									<div style={{flex: 1, background: '#7F1D1D', color: '#fff', padding: '14px 18px', textAlign: 'center', fontFamily: MONO, fontSize: 20, fontWeight: 700}}>
+										KÉM ARSENAL (#1 · 41đ): −17đ
+									</div>
+									<div style={{flex: 1, background: GREEN, color: '#fff', padding: '14px 18px', textAlign: 'center', fontFamily: MONO, fontSize: 20, fontWeight: 700}}>
+										HƠN RỚT HẠNG (13đ): +11đ
+									</div>
+								</div>
+							)}
+							<Circle x={540} y={1450} r={220} c={SPURS_INDIGO} t={t} a={s(33) + 0.12} />
+							<Fig src="tot/tot_tonali.png" sizeKey="tot_tonali" x={540} y={1845} h={820} t={t} a={s(33) + 0.12} from="none" />
 						</>
 					)}
 
-					{t >= s(29) && t < s(30) && (
+					{t >= s(35) && t < s(36) && (
 						<>
-							<S x={70} y={205} t={t} a={s(29)} size={42} align="center">
+							<S x={70} y={205} t={t} a={s(35)} size={42} align="center">
 								Hệ thống phòng ngự <B c={GREEN}>ổn</B> — cái thiếu duy nhất là <B c={RED}>thước ngắm</B>!
 							</S>
-							<div style={{position: 'absolute', left: 70, top: 390, width: 940, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 18, zIndex: 4, opacity: E(t, s(29) + 0.1, s(29) + 0.45)}}>
+							<div style={{position: 'absolute', left: 70, top: 390, width: 940, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 18, zIndex: 4, opacity: E(t, s(35) + 0.1, s(35) + 0.45)}}>
 								{[
 									['THỦNG LƯỚI', '18 (#4)', GREEN],
 									['CHUYỂN HÓA', '7% (TỆ)', RED],
@@ -563,16 +600,16 @@ export const TOTVideo: React.FC = () => {
 									</div>
 								))}
 							</div>
-							<Circle x={315} y={1425} r={220} c={SPURS_INDIGO} t={t} a={s(29) + 0.12} />
-							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={315} y={1845} h={910} t={t} a={s(29) + 0.12} from="left" />
-							<Circle x={775} y={1425} r={215} c={SPURS_NAVY} t={t} a={s(29) + 0.2} />
-							<Fig src="tot/tot_tonali.png" sizeKey="tot_tonali" x={775} y={1845} h={880} t={t} a={s(29) + 0.2} from="right" />
+							<Circle x={315} y={1425} r={220} c={SPURS_INDIGO} t={t} a={s(35) + 0.12} />
+							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={315} y={1845} h={910} t={t} a={s(35) + 0.12} from="left" />
+							<Circle x={775} y={1425} r={215} c={SPURS_NAVY} t={t} a={s(35) + 0.2} />
+							<Fig src="tot/tot_tonali.png" sizeKey="tot_tonali" x={775} y={1845} h={880} t={t} a={s(35) + 0.2} from="right" />
 						</>
 					)}
 
-					{t >= s(30) && (
+					{t >= s(36) && (
 						<>
-							<S x={70} y={205} t={t} a={s(30)} size={43} align="center">
+							<S x={70} y={205} t={t} a={s(36)} size={43} align="center">
 								Cuối tuần gặp <B c={CITY_SKY}>Man City</B> (vắng Marmoush) — lỗi tại ai?
 							</S>
 							<div style={{position: 'absolute', left: 70, top: 410, width: 940, display: 'flex', gap: 24, zIndex: 4}}>
@@ -588,13 +625,13 @@ export const TOTVideo: React.FC = () => {
 							<div style={{position: 'absolute', left: 70, top: 640, width: 940, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 22, color: INK, zIndex: 4}}>
 								03/01/2027 · ETIHAD · MAN CITY VS TOTTENHAM
 							</div>
-							<Circle x={315} y={1425} r={220} c={SPURS_INDIGO} t={t} a={s(30) + 0.1} />
-							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={315} y={1845} h={910} t={t} a={s(30) + 0.1} from="left" />
-							<Circle x={785} y={1425} r={215} c={CITY_SKY} t={t} a={s(30) + 0.18} />
-							<Fig src="mci/mci_haaland.png" sizeKey="mci_haaland" x={785} y={1845} h={880} t={t} a={s(30) + 0.18} from="right" />
+							<Circle x={315} y={1425} r={220} c={SPURS_INDIGO} t={t} a={s(36) + 0.1} />
+							<Fig src="tot/tot_de_zerbi.png" sizeKey="tot_de_zerbi" x={315} y={1845} h={910} t={t} a={s(36) + 0.1} from="left" />
+							<Circle x={785} y={1425} r={215} c={CITY_SKY} t={t} a={s(36) + 0.18} />
+							<Fig src="mci/mci_haaland.png" sizeKey="mci_haaland" x={785} y={1845} h={880} t={t} a={s(36) + 0.18} from="right" />
 						</>
 					)}
-					<Ground y={1845} t={t} a={s(28)} />
+					<Ground y={1845} t={t} a={s(33)} />
 				</Scene>
 			</Paper>
 
