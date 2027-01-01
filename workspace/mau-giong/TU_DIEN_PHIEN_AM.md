@@ -260,4 +260,17 @@
 | Tony Yeboah | `/jəˈboʊə/` (Ghana) | Tô ni Dê bô a |
 | Jimmy Floyd Hasselbaink | `/ˈdʒɪmi flɔɪd ˈhæsəlbæŋk/` (Hà Lan) | Gim mi Phờ loi Hát xơn banh |
 | Thomas Tuchel | `[ˈtoːmas ˈtuːxl̩]` (Đức) | Tô mát Tu khen |
+| Spurs | `/spɜːrz/` (Anh) | Xpơ |
+| Fulham | `/ˈfʊləm/` (Anh) | Phun ham |
+| Roberto De Zerbi | `[roˈbɛrto de dˈdzɛrbi]` (Ý) | Rô béc tô Đê Déc bi |
+| Igor Tudor | `[îɡor tûdor]` (Croatia) | I go Tu đo |
+| João Palhinha | `[ʒuˈɐ̃w pɐˈʎiɲɐ]` (Bồ Đào Nha) | Giô ao Pa li nha |
+| Sandro Tonali | `[ˈsandro toˈnaːli]` (Ý) | Xan đrô Tô na li |
+| Mateus Fernandes | `[mɐˈtewʃ fɨɾˈnɐ̃dɨʃ]` (Bồ Đào Nha) | Ma tê út Phéc nan đét |
+| Savinho | `[saˈviɲu]` (Brazil) | Xa vi nhô |
+| Jan Paul van Hecke | `[jɑn pʌul vɑn ˈɦɛkə]` (Hà Lan) | Yan Pon van Héc kơ |
+| Omar Marmoush | `[ˈʕomɑɾ mɑɾˈmuːʃ]` (Ai Cập) | Ô ma Mác mút |
+| Dominic Solanke | `/ˈdɒmɪnɪk səˈlæŋki/` (Anh/Nigeria) | Đô mi ních Xô lan ki |
+| Mathys Tel | `[matis tɛl]` (Pháp) | Ma tít Ten |
+| Mohammed Kudus | `/kuˈduːs/` (Ghana) | Mô ha mét Cu đút |
 
