@@ -23,6 +23,7 @@ import {PSGVideo, PSG_DUR} from './PSG';
 import {MSIVideo, MSI_DUR} from './MSI';
 import {LEEVideo, LEE_DUR} from './LEE';
 import {TOTVideo, TOT_DUR} from './TOT';
+import {NAPVideo, NAP_DUR} from './NAP';
 import {Thumb, ThumbProps} from './Thumbs';
 
 const ARS_THUMB_PROPS: ThumbProps = {
@@ -282,6 +283,19 @@ const TOT_THUMB_PROPS: ThumbProps = {
 	foot2: '1 điểm!',
 };
 
+const NAP_THUMB_PROPS: ThumbProps = {
+	variant: 'paper',
+	accent: '#0077C8',
+	kicker: '100 NĂM · ÁC MỘNG SERIE A',
+	w1: 'De Bruyne',
+	w2: 'bị đuổi?',
+	r1: 'Giá €5 triệu?',
+	strip: 'HẠNG 10 · -21Đ LAZIO',
+	fig: 'nap/nap_de_bruyne.png',
+	foot1: 'ĐKVĐ năm 100 tuổi',
+	foot2: 'sao tan vỡ nhanh thế?',
+};
+
 export const Root: React.FC = () => <>
   <Composition id="MUL" component={MULVideo} durationInFrames={Math.round(MUL_DUR*30)} fps={30} width={1920} height={1080} />
   <Composition id="MU2" component={MU2Video} durationInFrames={Math.round(MU2_DUR*30)} fps={30} width={1080} height={1920} />
@@ -306,6 +320,7 @@ export const Root: React.FC = () => <>
   <Composition id="MSI" component={MSIVideo} durationInFrames={Math.round(MSI_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="LEE" component={LEEVideo} durationInFrames={Math.round(LEE_DUR*30)} fps={30} width={1080} height={1920} />
   <Composition id="TOT" component={TOTVideo} durationInFrames={Math.round(TOT_DUR*30)} fps={30} width={1080} height={1920} />
+  <Composition id="NAP" component={NAPVideo} durationInFrames={Math.round(NAP_DUR*30)} fps={30} width={1080} height={1920} />
   <Still id="TH-ARS-3x4" component={Thumb} width={1080} height={1440} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-ARS-9x16" component={Thumb} width={1080} height={1920} defaultProps={ARS_THUMB_PROPS} />
   <Still id="TH-BHA-3x4" component={Thumb} width={1080} height={1440} defaultProps={BHA_THUMB_PROPS} />
@@ -342,4 +357,6 @@ export const Root: React.FC = () => <>
   <Still id="TH-LEE-9x16" component={Thumb} width={1080} height={1920} defaultProps={LEE_THUMB_PROPS} />
   <Still id="TH-TOT-3x4" component={Thumb} width={1080} height={1440} defaultProps={TOT_THUMB_PROPS} />
   <Still id="TH-TOT-9x16" component={Thumb} width={1080} height={1920} defaultProps={TOT_THUMB_PROPS} />
+  <Still id="TH-NAP-3x4" component={Thumb} width={1080} height={1440} defaultProps={NAP_THUMB_PROPS} />
+  <Still id="TH-NAP-9x16" component={Thumb} width={1080} height={1920} defaultProps={NAP_THUMB_PROPS} />
 </>;
