@@ -16,9 +16,17 @@ import '@fontsource/jetbrains-mono/latin-700.css';
 // QUY TẮC TỐC ĐỘ: KHÓA CỨNG PLAYBACK = 1.0 (SPD = 1.15x từ tts_build.py)
 const PLAYBACK = 1.0;
 const SPD = 1.15 * PLAYBACK;
-const T0: [number, number][] = Array.from({length: 32}, (_, i) => [i * 6.0, i * 6.0 + 5.68]);
+const T0: [number, number][] = [
+	[0.0, 5.583], [5.903, 11.0], [11.32, 16.634], [16.954, 21.833], [22.153, 29.375],
+	[29.695, 35.295], [35.615, 40.594], [40.914, 46.745], [47.066, 53.026], [53.346, 59.157],
+	[59.477, 64.084], [64.404, 68.839], [69.159, 75.199], [75.519, 80.963], [81.283, 87.605],
+	[87.925, 93.003], [93.323, 97.928], [98.248, 104.731], [105.051, 113.381], [113.701, 119.896],
+	[120.216, 124.297], [124.617, 130.646], [130.966, 136.037], [136.357, 141.254], [141.574, 147.482],
+	[147.802, 152.64], [152.96, 157.833], [158.153, 164.678], [164.998, 169.843], [170.163, 175.982],
+	[176.302, 181.889], [182.209, 187.351],
+];
 const T = T0.map(([a, b]) => [a / SPD, b / SPD]);
-export const NAP_DUR = Math.round((T0[T0.length - 1][1] / SPD + 3.4) * 30) / 30;
+export const NAP_DUR = Math.round((T0[T0.length - 1][1] / SPD + 3.4) * 30) / 30; // ~166.33s (160-180s Shorts, PLAYBACK=1.0)
 
 const W = 1080, H = 1920;
 const SERIF = 'Playfair Display', MONO = 'JetBrains Mono';
@@ -285,7 +293,7 @@ export const NAPVideo: React.FC = () => {
 									NAPLES ✈ LOS ANGELES · “Allegri vẫn ở lại!”
 								</div>
 							</div>
-							<DashArrow d="M 330 1160 Q 540 940 720 1140" t={t} a={s(3) + 0.4} dur={0.65} c={AMBER} w={8} />
+							<DashArrow d="M 320 885 Q 535 675 745 845" t={t} a={s(3) + 0.4} dur={0.65} c={AMBER} w={8} />
 							<Circle x={295} y={1425} r={205} c={NAP_BLUE} t={t} a={s(3) + 0.1} />
 							<Fig src="nap/nap_allegri.png" sizeKey="nap_allegri" x={295} y={1845} h={870} t={t} a={s(3) + 0.1} from="left" />
 							<Circle x={765} y={1425} r={220} c={RED} t={t} a={s(3) + 0.25} />
@@ -521,7 +529,7 @@ export const NAPVideo: React.FC = () => {
 							<S x={70} y={208} t={t} a={s(17)} size={42}>
 								8 mùa qua (<em>TuttoMercatoWeb</em>, 01/01/2027), Napoli <B c={RED}>chi ròng €204M:</B>
 							</S>
-							<BigNum t={t} a={s(17) + 0.1} txt="-€204M" y={365} size={250} c={RED} />
+							<BigNum t={t} a={s(17) + 0.1} txt="-€204M" y={385} size={215} c={RED} />
 							<Stat x={70} y={695} w={940} label="Tổng chi chuyển nhượng (8 mùa)" val="€895,3M" t={t} a={s(17) + 0.2} vc={RED} bar={RED} pct={0.95} />
 							<Stat x={70} y={825} w={940} label="Tổng thu bán cầu thủ (8 mùa)" val="€691,3M" t={t} a={s(17) + 0.35} vc={GREEN} bar={GREEN} pct={0.73} />
 							<Circle x={540} y={1445} r={215} c={NAP_NAVY} t={t} a={s(17) + 0.15} />
