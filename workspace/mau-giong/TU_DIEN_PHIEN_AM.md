@@ -273,4 +273,30 @@
 | Dominic Solanke | `/ˈdɒmɪnɪk səˈlæŋki/` (Anh/Nigeria) | Đô mi ních Xô lan ki |
 | Mathys Tel | `[matis tɛl]` (Pháp) | Ma tít Ten |
 | Mohammed Kudus | `/kuˈduːs/` (Ghana) | Mô ha mét Cu đút |
+| Kevin De Bruyne | `[ˈkɛvɪn də ˈbrœynə]` (Hà Lan / Bỉ) | Kê vin Đơ Bờ roi nơ |
+| Antonio Conte | `/anˈtɔːnjo ˈkonte/` (Ý) | An tô ni ô Côn tê |
+| Massimiliano Allegri | `/massimiˈljaːno alˈleːɡri/` (Ý) | Mát xi mi li a nô A lê gri |
+| Aurelio De Laurentiis | `/auˈrɛːljo de lauˈrɛntjis/` (Ý) | Au rê li ô Đê Lau ren tít |
+| Giovanni Manna | `/dʒoˈvanni ˈmanna/` (Ý) | Giô van ni Man na |
+| Scott McTominay | `/skɒt məkˈtɒmɪni/` (Scotland/Anh) | Xờ cót Mắc tô mi nây |
+| Rasmus Højlund | `/ˈʁɑsmus ˈhʌjˌlɔnˀ/` (Đan Mạch) | Rát mút Hoi lun |
+| Lorenzo Lucca | `/loˈrɛntso ˈlukka/` (Ý) | Lô ren xô Lúc ca |
+| Amir Rrahmani | `/aˈmiɾ raˈhmani/` (Kosovo / Albania) | A mia Ra ma ni |
+| Dries Mertens | `/ˈdris ˈmɛrtəns/` (Bỉ) | Đrít Méc ten |
+| Romelu Lukaku | `/ˈroːməlu luˈkaːku/` (Bỉ) | Lu ca cu |
+| Victor Osimhen | `/ˈvɪktɔːr ˈoʊsɪmhɛn/` (Nigeria) | Ô xi men |
+| Alessandro Buongiorno | `/bwɔnˈdʒorno/` (Ý) | Bu ông gio nó |
+| David Neres | `/ˈnɛɾis/` (Brazil) | Nê rét |
+| PSV Eindhoven | `/ˌpeː.ɛsˈfeː ˈɛi̯nt.ɦoː.və(n)/` (Hà Lan) | Pê Ét Vê Ai hô vơn |
+| Bergamo | `/ˈbɛrɡamo/` (Ý) | Béc ga mô |
+| Bologna | `/boˈloɲɲa/` (Ý) | Bô lô nha |
+| Genoa | `/ˈdʒɛːnova/` (Ý) | Giê nô a |
+| Parma | `/ˈparma/` (Ý) | Pác ma |
+| Porto | `/ˈpoɾtu/` (Bồ Đào Nha) | Póc tô |
+| Beşiktaş | `/beˈʃiktaʃ/` (Thổ Nhĩ Kỳ) | Bê xích tát |
+| Limburg | `/ˈlɪmbʏr(ə)x/` (Bỉ / Hà Lan) | Lim buốc |
+| Los Angeles | `/lɔːs ˈændʒələs/` | Lốt An giơ lét |
+| Riyadh | `/riˈjɑːd/` | Ri át |
+| Scudetto | `/skuˈdetto/` (Ý) | Xcu đét tô |
+| TuttoMercatoWeb | — | Tu tô Méc ca tô Oép |
 
