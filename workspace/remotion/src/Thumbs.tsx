@@ -240,7 +240,8 @@ const ThumbPaper: React.FC<ThumbProps> = ({kicker, w1, w2, r1, r2, strip, fig, f
 					fontWeight: 700,
 					fontStyle: 'italic',
 					fontSize: headSize,
-					lineHeight: 1.06,
+					lineHeight: 1.15,
+					fontVariantNumeric: 'lining-nums',
 					zIndex: 4,
 				}}
 			>
@@ -322,6 +323,7 @@ const ThumbPaper: React.FC<ThumbProps> = ({kicker, w1, w2, r1, r2, strip, fig, f
 					style={{
 						fontFamily: 'Playfair Display',
 						fontSize: isTall ? 46 : 40,
+						fontVariantNumeric: 'lining-nums',
 						color: '#FFFFFF',
 						textAlign: 'center',
 					}}
