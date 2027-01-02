@@ -1,1 +1,12 @@
-{"ok": true, "posted": [], "message": "No new finished matches found."}
+{
+  "ok": true,
+  "total_matches": 1,
+  "results": [
+    {
+      "league": "epl",
+      "post_id": "109774625447799_1124142897347950",
+      "url": "https://facebook.com/109774625447799_1124142897347950",
+      "photos": 1
+    }
+  ]
+}
